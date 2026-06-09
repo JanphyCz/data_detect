@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "python scripts/cursor_agent_security_hook.py"
+      }
+    ]
+  }
+}

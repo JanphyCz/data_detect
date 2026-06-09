@@ -1,0 +1,41 @@
+{
+  "cross_source_edges": [
+    {
+      "from_source": "DS-20260403-B4160994",
+      "to_source": "DS-20260419-B74C1072",
+      "from_table": "PROJECT_RECORD_INFO",
+      "to_table": "PROJECT_INFO",
+      "field_pair": "PROJECT_ID->SEQ_ID",
+      "relation_type": "FK_SUBSET_OF_PK",
+      "relation_score": 0.670027
+    },
+    {
+      "from_source": "DS-20260403-B4160994",
+      "to_source": "DS-20260419-B74C1072",
+      "from_table": "DC_PROJECT",
+      "to_table": "PROJECT_INFO",
+      "field_pair": "SYNC_SEQ_ID->SEQ_ID",
+      "relation_type": "PARTIAL_OVERLAP",
+      "relation_score": 0.654936
+    },
+    {
+      "from_source": "DS-20260403-B4160994",
+      "to_source": "DS-20260419-B74C1072",
+      "from_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "to_table": "PROJECT_INFO",
+      "field_pair": "PROJECT_ID->SEQ_ID",
+      "relation_type": "PARTIAL_OVERLAP",
+      "relation_score": 0.644205
+    },
+    {
+      "from_source": "DS-20260403-B4160994",
+      "to_source": "DS-20260419-B74C1072",
+      "from_table": "COM_DISPATCH_TASK_ISSUED_PROJECT",
+      "to_table": "PROJECT_INFO",
+      "field_pair": "SOURCE_ID->SEQ_ID",
+      "relation_type": "PARTIAL_OVERLAP",
+      "relation_score": 0.637163
+    }
+  ],
+  "count": 4
+}

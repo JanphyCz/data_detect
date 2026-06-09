@@ -1,0 +1,1153 @@
+{
+  "sources": [
+    {
+      "source_id": "DS-20260529-64C42D58",
+      "source_name": "发改-公共资源服务和监管平台"
+    },
+    {
+      "source_id": "DS-20260413-0C11638D",
+      "source_name": "发改-公共资源交易中心"
+    },
+    {
+      "source_id": "DS-20260513-F1173D7C",
+      "source_name": "发改-价格综合管理系统"
+    },
+    {
+      "source_id": "DS-20260526-1131B50E",
+      "source_name": "发改-江西省经济运行监测预警平台"
+    },
+    {
+      "source_id": "DS-20260428-4A4716A8",
+      "source_name": "发改-评估督导系统"
+    },
+    {
+      "source_id": "DS-20260415-554C5153",
+      "source_name": "发改-省公共信用平台"
+    },
+    {
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统"
+    },
+    {
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库"
+    },
+    {
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统"
+    },
+    {
+      "source_id": "DS-20260403-3F7E888F",
+      "source_name": "发改-投资项目系统库"
+    },
+    {
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统"
+    },
+    {
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库"
+    }
+  ],
+  "mapping": [
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "DEPARTMENT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "DEPARTMENT",
+      "table_name_cn": "部门表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_TERM",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_TERM",
+      "table_name_cn": "超长期调度表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_INFO",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_INFO",
+      "table_name_cn": "储备项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "AREA",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "AREA",
+      "table_name_cn": "地区表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_CAPITAL",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_CAPITAL",
+      "table_name_cn": "调度项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "table_name_cn": "调度主表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "DC_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_COUNTRY_PROJECT_INFO",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_COUNTRY_PROJECT_INFO",
+      "table_name_cn": "国家项目信息表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "AREA_TEMP",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "AREA_TEMP",
+      "table_name_cn": "区域_地点表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_COUNTRY_TERM_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_COUNTRY_TERM_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务长期国债项目信息扩展表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_COUNTRY_CENTRAL_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_COUNTRY_CENTRAL_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务中央项目信息扩展表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_INDUSTRY",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_INDUSTRY",
+      "table_name_cn": "省产业调度进展表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_INDUSTRY_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_INDUSTRY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省产业项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "table_name_cn": "省大中型项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_MAJOR_PLAN_TASK_PROJECT_ADJUST",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省大中型项目调整表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_POINT_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT",
+      "table_name_cn": "省重点项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_LARGE",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_LARGE",
+      "table_name_cn": "省大中型调度进展表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "table_name_cn": "省重点调度进展表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_FACILITY_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_FACILITY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省基础设施项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_INFRASTRUCTURE_PLAN_TASK",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_INFRASTRUCTURE_PLAN_TASK",
+      "table_name_cn": "省基建任务表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_INFRASTRUCTURE_PROJECT_INFO",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_INFRASTRUCTURE_PROJECT_INFO",
+      "table_name_cn": "省基建项目信息表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_POINT_PLAN_TASK_PROJECT_ADJUST",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省重点项目调整表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "DATA_RECORD",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "DATA_RECORD",
+      "table_name_cn": "数据记录表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "SZDZ_UNIT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "SZDZ_UNIT",
+      "table_name_cn": "数字底座平台部门表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_CARBON_DOUBLE_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_CARBON_DOUBLE_PLAN_TASK_PROJECT",
+      "table_name_cn": "双碳专项资金项目"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PALN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PALN_TASK_PROJECT",
+      "table_name_cn": "项目任务下发表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PLAN_TASK_PROJECT_FUNDS",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PLAN_TASK_PROJECT_FUNDS",
+      "table_name_cn": "项目资金表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "USER_CONTACT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "USER_CONTACT",
+      "table_name_cn": "用户联系人表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "PRE_REVIEW_RECORD",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "PRE_REVIEW_RECORD",
+      "table_name_cn": "预审记录表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "LARGE_PROJECT_PROGRESS",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "LARGE_PROJECT_PROGRESS",
+      "table_name_cn": "云图调度信息表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_PROJECT_DISPATCH_IMPL_CENTRAL",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CENTRAL",
+      "table_name_cn": "中央预算内调度表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "PROJECT_RECORD_INFO",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "资金信息表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "LARGE_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "LARGE_PROJECT",
+      "table_name_cn": "云图项目表"
+    },
+    {
+      "system": "江西省重大建设项目管理调度平台",
+      "table_excel": "COM_RESERVE_PLAN_TASK_PROJECT",
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "found": true,
+      "table_name": "COM_RESERVE_PLAN_TASK_PROJECT",
+      "table_name_cn": "十五五规划项目表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "FINANCIAL_REVIEW_DATA",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "FINANCIAL_REVIEW_DATA",
+      "table_name_cn": "财评数据记录表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_CONSTRUCTION_FUND_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_CONSTRUCTION_FUND_INFO",
+      "table_name_cn": "地方项目建设资金表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "TZ_INDUSTRY_PROPOSED",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "TZ_INDUSTRY_PROPOSED",
+      "table_name_cn": "分行业新增拟建项目情况统计表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_MEETING_INFO_LC",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_MEETING_INFO_LC",
+      "table_name_cn": "决策事项"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PERMIT_ITEM_BASE_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PERMIT_ITEM_BASE_INFO",
+      "table_name_cn": "目录信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PERMIT_ITEM_RELATION",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PERMIT_ITEM_RELATION",
+      "table_name_cn": "目录与各部门审批事项对应关系表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_DEPT_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_DEPT_INFO",
+      "table_name_cn": "审批部门表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_APPROVE_DOC_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_APPROVE_DOC_INFO",
+      "table_name_cn": "审批事项批复文件信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_APPLY_PROJECT_SUB",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_APPLY_PROJECT_SUB",
+      "table_name_cn": "项目基本信息副表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_DOC_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_DOC_INFO",
+      "table_name_cn": "项目批复表 （审批系统及项目系统补录办件）"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_BUDGET_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_BUDGET_INFO",
+      "table_name_cn": "项目资金下达信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_FUNDS_PAY_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_FUNDS_PAY_INFO",
+      "table_name_cn": "项目资金支付信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_DIVISION_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_DIVISION_INFO",
+      "table_name_cn": "行政区划表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_INSPECTION_INFO_LC",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_INSPECTION_INFO_LC",
+      "table_name_cn": "巡查事项"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_TENDERING_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_TENDERING_INFO",
+      "table_name_cn": "招标采购表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_TENDERING_BID_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_TENDERING_BID_INFO",
+      "table_name_cn": "招标采购投标信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "TZ_ZZ_INDUSTRY_PROPOSED",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "TZ_ZZ_INDUSTRY_PROPOSED",
+      "table_name_cn": "制造业版块细分行业新增拟建项目情况统计表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "PROJECT_RELEASE_PAY_INFO_LC",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "PROJECT_RELEASE_PAY_INFO_LC",
+      "table_name_cn": "资金下达及使用事项"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_CONSTRUCTION_PROJECT_ATT_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_CONSTRUCTION_PROJECT_ATT_INFO",
+      "table_name_cn": "地方项目建设工程附件表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PROMOTION_APPROVE_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PROMOTION_APPROVE_INFO",
+      "table_name_cn": "项目推介进展信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PROMOTION_ENTERPRISE_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PROMOTION_ENTERPRISE_INFO",
+      "table_name_cn": "REGION_PROMOTION_ENTERPRISE_INFO2.25表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PROJECT_LEREP_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PROJECT_LEREP_INFO",
+      "table_name_cn": "项目单位信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "T_APPLY_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "T_APPLY_INFO",
+      "table_name_cn": "交换中间表(评估、全生命)"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_APPROVE_ITEM_BASE_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_APPROVE_ITEM_BASE_INFO",
+      "table_name_cn": "各部门审批事项信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_APPROVE_DOC_ATT_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_APPROVE_DOC_ATT_INFO",
+      "table_name_cn": "审批事项批复文件附件信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_APPROVE_ITEM_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_APPROVE_ITEM_INFO",
+      "table_name_cn": "审批事项办理状态信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_CONTRIBUTION_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_CONTRIBUTION_INFO",
+      "table_name_cn": "项目（外商投资）出资情况信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PROJECT_BUILD_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PROJECT_BUILD_INFO",
+      "table_name_cn": "地方项目建设情况信息表"
+    },
+    {
+      "system": "投资平台归档系统",
+      "table_excel": "REGION_PROMOTION_INFO",
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "found": true,
+      "table_name": "REGION_PROMOTION_INFO",
+      "table_name_cn": "项目推介信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "SPECIAL_PROJECT_BASIC_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "SPECIAL_PROJECT_BASIC_INFO",
+      "table_name_cn": "超长期特别国债项目基本信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "SPECIAL_PROJECT_FUND_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "SPECIAL_PROJECT_FUND_INFO",
+      "table_name_cn": "超长期特别国债项目资金信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_TASK_REPORT",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_TASK_REPORT",
+      "table_name_cn": "工程招标_项目上报表 (省级）"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_PROJECT",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_PROJECT",
+      "table_name_cn": "工程招投标专项整治台账清单表 (省级）"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "BID_PROJECT_SPECIAL_ACTION",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "BID_PROJECT_SPECIAL_ACTION",
+      "table_name_cn": "工程招投标专项整治项目信息表设计"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "APPROVE_DOC_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "APPROVE_DOC_INFO",
+      "table_name_cn": "审批事项批复文件信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_APPROVAL_BUSINESS",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_APPROVAL_BUSINESS",
+      "table_name_cn": "审批业务表(国家)"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_PROBLEM_PROJECT",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_PROBLEM_PROJECT",
+      "table_name_cn": "问题项目整改信息表 (省级）"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "FINANCIAL_AUDIT_RECORD",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "FINANCIAL_AUDIT_RECORD",
+      "table_name_cn": "项目财务审计记录表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_PROJECT_BASIC_INFO_BAK",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_PROJECT_BASIC_INFO_BAK",
+      "table_name_cn": "项目基本信息表(整治 线索)(国家)"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_PROJECT_BASIC_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_PROJECT_BASIC_INFO",
+      "table_name_cn": "项目基本信息表(整治 线索)国家"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "REGION_APPLY_PROJECT_SUB",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "REGION_APPLY_PROJECT_SUB",
+      "table_name_cn": "项目基本信息副表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PRJ_CONSTRUCTION_WARNING",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PRJ_CONSTRUCTION_WARNING",
+      "table_name_cn": "项目建设预警线索信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "RISK_PROJECT_INDICATOR_WARNING",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "RISK_PROJECT_INDICATOR_WARNING",
+      "table_name_cn": "巡查任务执行结果表（预警清单）"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "BID_ACTION_BIDDING_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "BID_ACTION_BIDDING_INFO",
+      "table_name_cn": "招投标专项整治招投标信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_FEEDBACK_DISPOSAL_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_FEEDBACK_DISPOSAL_INFO",
+      "table_name_cn": "整治-线索台账情况表（国家）"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "INVESTMENT_PROJECT_BASIC_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+      "table_name_cn": "中央预算内投资项目调度详情表项目基本信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "INVESTMENT_PROJECT_FUND_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "INVESTMENT_PROJECT_FUND_INFO",
+      "table_name_cn": "中央预算内投资项目调度详情表资金信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "TZSP_INDUSTRY_UNIT_RELATION",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "TZSP_INDUSTRY_UNIT_RELATION",
+      "table_name_cn": "行业单位关联表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_TENDERING_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_TENDERING_INFO",
+      "table_name_cn": "招标采购表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "INFRASTRUCTURE_PROJECTS",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "INFRASTRUCTURE_PROJECTS",
+      "table_name_cn": "江西省基建建设项目调度情况表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_DECISION_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_DECISION_INFO",
+      "table_name_cn": "决策环节信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_INFO",
+      "table_name_cn": "项目申报基本信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_INSPECTION_PROBLEM",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_INSPECTION_PROBLEM",
+      "table_name_cn": "巡查记录问题表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_JOIN_UNIT",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_JOIN_UNIT",
+      "table_name_cn": "建设监管环节项目单位表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_TENDERING_BID_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_TENDERING_BID_INFO",
+      "table_name_cn": "招标采购投标信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "ZX_PROBLEM_FEEDBACK",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "ZX_PROBLEM_FEEDBACK",
+      "table_name_cn": "整治-进展台账表 (国家)"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_FUNDS_PAY_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_FUNDS_PAY_INFO",
+      "table_name_cn": "竣工验收环节项目资金支付信息表"
+    },
+    {
+      "system": "投资平台全生命周期",
+      "table_excel": "PROJECT_BUDGET_INFO",
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "found": true,
+      "table_name": "PROJECT_BUDGET_INFO",
+      "table_name_cn": "竣工验收环节项目预算信息表"
+    },
+    {
+      "system": "投资项目审核备子系统",
+      "table_excel": "BUSINESS_RESULT_FILE",
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "found": true,
+      "table_name": "BUSINESS_RESULT_FILE",
+      "table_name_cn": null
+    },
+    {
+      "system": "投资项目审核备子系统",
+      "table_excel": "BUSINESS_CORRECTION_FILE",
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "found": true,
+      "table_name": "BUSINESS_CORRECTION_FILE",
+      "table_name_cn": null
+    },
+    {
+      "system": "投资项目审核备子系统",
+      "table_excel": "BUSINESS_REVIEW_RESULT",
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "found": true,
+      "table_name": "BUSINESS_REVIEW_RESULT",
+      "table_name_cn": null
+    },
+    {
+      "system": "投资项目审核备子系统",
+      "table_excel": "BUSINESS_SPECIAL",
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "found": true,
+      "table_name": "BUSINESS_SPECIAL",
+      "table_name_cn": null
+    },
+    {
+      "system": "投资项目审核备子系统",
+      "table_excel": "BUSINESS_APPLY_EXT",
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "found": true,
+      "table_name": "BUSINESS_APPLY_EXT",
+      "table_name_cn": "业务申请扩展表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_PROMOTION_ENTERPRISE_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_PROMOTION_ENTERPRISE_INFO",
+      "table_name_cn": "2.25地方项目推介进展信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_BUSINESS_FILE",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_BUSINESS_FILE",
+      "table_name_cn": "办件材料信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_REGION_CONSTRUCTION_FUND_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_REGION_CONSTRUCTION_FUND_INFO",
+      "table_name_cn": "地方项目建设资金信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_ORGAN_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_ORGAN_INFO",
+      "table_name_cn": "区划部门信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_FOLKKEYPOINT",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_FOLKKEYPOINT",
+      "table_name_cn": "省重点民间重点投资项目库表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_BASIC_UNIT_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_BASIC_UNIT_INFO",
+      "table_name_cn": "数字底座机构信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_PERMIT_ITEM_BASE_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_PERMIT_ITEM_BASE_INFO",
+      "table_name_cn": "投资目录信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_DOC_ATT_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_DOC_ATT_INFO",
+      "table_name_cn": "投资审批事项批复文件附件信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_PROMOTION_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_PROMOTION_INFO",
+      "table_name_cn": "投资推介信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_CONTRIBUTION_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_CONTRIBUTION_INFO",
+      "table_name_cn": "投资项目（外商投资）出资情况信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_REGION_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_REGION_INFO",
+      "table_name_cn": "投资项目区划信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_PROMOTION_PROCESS",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_PROMOTION_PROCESS",
+      "table_name_cn": "推介信息进展信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_REPLY_FORM",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_REPLY_FORM",
+      "table_name_cn": "项目表单信息的表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_NOTICE_MODEL",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_NOTICE_MODEL",
+      "table_name_cn": "项目公告模型表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "REGION_APPLY_PROJECT_SUB",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "REGION_APPLY_PROJECT_SUB",
+      "table_name_cn": "项目基本信息副表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_RECORD_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "项目备案操作记录表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_RECORD_INFO_DETAIL",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_RECORD_INFO_DETAIL",
+      "table_name_cn": "项目备案表单详情信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_INFO",
+      "table_name_cn": "投资项目申报基本信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_MEETING_INFO_LC",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_MEETING_INFO_LC",
+      "table_name_cn": "决策事项"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_DOC_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_DOC_INFO",
+      "table_name_cn": "投资批复文件信息的表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_GG_APPROVE_ITEM_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_GG_APPROVE_ITEM_INFO",
+      "table_name_cn": "工改手动解析信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_REPORT_INFO_FOR_FGW",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_REPORT_INFO_FOR_FGW",
+      "table_name_cn": "审核备数据行业统计(意向、拟建)表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_LEREP_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_LEREP_INFO",
+      "table_name_cn": "申报单位表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_REGION_PROJECT_BUILD_INFO",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_REGION_PROJECT_BUILD_INFO",
+      "table_name_cn": "投资地方项目建设情况信息表"
+    },
+    {
+      "system": "投资项目信息管理系统",
+      "table_excel": "PROJECT_RELEASE_PAY_INFO_LC",
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "found": true,
+      "table_name": "PROJECT_RELEASE_PAY_INFO_LC",
+      "table_name_cn": "资金下达及使用事项"
+    }
+  ],
+  "missing": []
+}

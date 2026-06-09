@@ -1,0 +1,64 @@
+recall:
+  max_tables: 120
+  threshold: 0.22
+  w_stage: 0.25
+  w_bag: 0.35
+  w_core: 0.40
+
+table_score:
+  w_field_coverage: 0.40
+  w_stage: 0.18
+  w_probe: 0.12
+  w_tags: 0.10
+  w_data: 0.08
+  w_graph: 0.07
+  noise_penalty: 0.35
+  min_score_top3: 0.18
+  field_min_ratio: 0.15
+  cap_non_stats: 0.35
+
+primary_table:
+  w_field_coverage: 0.38
+  w_row_count: 0.22
+  w_table_completeness: 0.18
+  w_stage: 0.12
+  w_graph: 0.10
+
+field_score:
+  w_sem: 0.42
+  w_type: 0.14
+  w_qual: 0.18
+  w_role: 0.14
+  w_ctx: 0.12
+  pk_placeholder_penalty: 0.42
+  bundle_bonus: 0.08
+  extend_threshold: 0.52
+  extend_max_tables: 5
+  hard_conflict_cap: 0.30
+  cross_table_semantic_min: 0.88
+  completeness_gap_min: 0.30
+  row_ratio_penalty_factor: 0.75
+  row_ratio_vs_primary: 0.05
+
+model_change:
+  delete_max_score: 0.52
+  delete_core_min_score: 0.55
+  noise_mapping_max_score: 0.40
+  core_roles: ["project_code", "project_name", "approval_doc", "investment_amount", "date_start", "date_finish", "legal_entity_credit", "permit_no"]
+  supplement_min_sem: 0.75
+  audit_weight_max: 0.5
+
+mapping_type:
+  direct: 0.85
+  synonym: 0.72
+  review: 0.55
+
+confidence_level:
+  high: 0.78
+  mid: 0.58
+
+distinct:
+  per_field_limit: 0
+  fk_field_limit: 2000
+  relation_field_cap: 260
+  pk_only: true

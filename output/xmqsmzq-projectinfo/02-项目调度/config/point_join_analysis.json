@@ -1,0 +1,630 @@
+{
+  "fields": {
+    "COM_POINT_PLAN_TASK_PROJECT.ID": {
+      "cn": "主键ID",
+      "total": 3939,
+      "unique": 3939,
+      "completeness": 100.0,
+      "sample": [
+        "006742c9-9b18-11ef-8cea-fa163e5a3c1f",
+        "008C515F726E3B2E5B0FDAA0E92DCEC4",
+        "00984BFB9C797E46E0E438C685A51FAE",
+        "00A87C59356E6E89703FBEDE66FC0C7C",
+        "00aa4853-83a2-11ee-90f2-fa163e5a3c1f",
+        "00C77C505C5BD57FF1EEB7B44B5ECC8A",
+        "00f37203-5303-11ef-8cea-fa163e5a3c1f",
+        "010ff92c-4344-11ef-8cea-fa163e5a3c1f"
+      ]
+    },
+    "COM_POINT_PLAN_TASK_PROJECT.SOURCE_PROJECT_ID": {
+      "cn": "储备库id",
+      "total": 3939,
+      "unique": 2265,
+      "completeness": 100.0,
+      "sample": [
+        "0005136AFA6246AA9EA1BFEDC54F0AAB",
+        "0005136AFA6246AA9EA1BFEDC54F0AAB",
+        "003DAAEBCBD64467A7FAC275D477E4EA",
+        "003DAAEBCBD64467A7FAC275D477E4EA",
+        "003DAAEBCBD64467A7FAC275D477E4EA",
+        "003DAAEBCBD64467A7FAC275D477E4EA",
+        "00414EB1679447A3BE1E6A651CB01A63",
+        "00670645E7AF4944B87E26FC972C3367"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_POINT.PROJECT_ID": {
+      "cn": "储备项目id",
+      "total": 555,
+      "unique": 555,
+      "completeness": 100.0,
+      "sample": [
+        "8a88aa8b9a06e316019a097b66c807ab",
+        "8a88aa8b9b08355d019b0b6804510983",
+        "2FE07830F72F077E7083FA28E79A5B1C",
+        "BA411438AD6F6025E197107ADFB6D86B",
+        "C7DB63DDAC8C3EE70BEBF39A529EBB31",
+        "8a88aa8b9a586ff3019a5c4fa595051f",
+        "FCC467001C9EBB8208CA3652471BBA58",
+        "8a88aa8b9a774d76019a7b30f803087e"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_POINT.SOURCE_ID": {
+      "cn": "来源项目id",
+      "total": 555,
+      "unique": 555,
+      "completeness": 100.0,
+      "sample": [
+        "2F6FDBE78BAEEE7D4E66321069113933",
+        "9EAE35DC10507446993D79D91AE7E862",
+        "EA266E7A6297FEDA08E8051F660AFC18",
+        "18791cb3-82d4-11ee-90f2-fa163e5a3c1f",
+        "cfe3934a-a12e-11ed-b0fd-fa163e5a3c1f",
+        "8446D7453256AB817B5C83BBEBD5820D",
+        "28f84374-82d4-11ee-90f2-fa163e5a3c1f",
+        "BC452FB953EAF27650BE4D96E2F16388"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.PROJECT_ID": {
+      "cn": "储备项目id",
+      "total": 20945,
+      "unique": 2161,
+      "completeness": 100.0,
+      "sample": [
+        "a5e077f6-828b-11ee-90f2-fa163e5a3c1f",
+        "44bd0e79-8397-11ee-90f2-fa163e5a3c1f",
+        "85eb6931-8447-11ee-90f2-fa163e5a3c1f",
+        "9d36a3ac-847d-11ee-90f2-fa163e5a3c1f",
+        "a81ab9e3-835e-11ee-90f2-fa163e5a3c1f",
+        "dbef4be8-7ba0-11ee-90f2-fa163e5a3c1f",
+        "dbef9925-7ba0-11ee-90f2-fa163e5a3c1f",
+        "dbf2d949-7ba0-11ee-90f2-fa163e5a3c1f"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.SOURCE_ID": {
+      "cn": "来源项目id",
+      "total": 20945,
+      "unique": 20945,
+      "completeness": 100.0,
+      "sample": [
+        "00DABCD72DAC08211E08F40F4F26EC71",
+        "0BF580E99E345CCC862720255BBFBD97",
+        "719543355C379663478C879E4F4BFB6A",
+        "9A146D92156E72E257A347969229918B",
+        "FC6FF7592FADFDCBFC2FF612ECA97FB2",
+        "7F18E975FD3882920DD3AA88392134E8",
+        "47EA4523F2C6C7D5169260A4ABD9794A",
+        "DC6D5D05CEC7CEDA972C8D13DBC324FD"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.TASK_NUMBER": {
+      "cn": null,
+      "total": 20945,
+      "unique": 31,
+      "completeness": 100.0,
+      "sample": [
+        "202303",
+        "202303",
+        "202303",
+        "202303",
+        "202303",
+        "202303",
+        "202303",
+        "202303"
+      ]
+    },
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.TASK_ISSUED_ID": {
+      "cn": "调度任务下发id",
+      "total": 20945,
+      "unique": 31,
+      "completeness": 100.0,
+      "sample": [
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad",
+        "d0c2fb92-fa90-4830-860c-38c0443d1bad"
+      ]
+    },
+    "COM_DISPATCH_TASK_ISSUED_PROJECT.SOURCE_ID": {
+      "cn": "项目来源id",
+      "total": 850937,
+      "unique": 66127,
+      "completeness": 100.0,
+      "sample": [
+        "844447E0ADE7494FA36B21D5866CF50F",
+        "27D1D3D836944AA7B558C4218AD2BD9C",
+        "84A44107A2594CA2960B901A3A3F9FB1",
+        "74C93B91F75E484888833F5EA6A5865D",
+        "36DFFFE0A96B44EDA142E0B83EF5CA6D",
+        "4B9389EF03024E418DF56BAC4CFB3B3F",
+        "D481B26A1D564BDDBACA912D99F67527",
+        "556B8F3D90ED463A9E3A638C9812A616"
+      ]
+    },
+    "COM_DISPATCH_TASK_ISSUED_PROJECT.DISPATCH_TASK_ISSUED_ID": {
+      "cn": "调度计划id",
+      "total": 850937,
+      "unique": 224,
+      "completeness": 100.0,
+      "sample": [
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0",
+        "dae66733-540f-48e1-b8e5-2264f4e950f0"
+      ]
+    }
+  },
+  "enums": {
+    "COM_POINT_PLAN_TASK_PROJECT.SOURCE_PROJECT_ID": [
+      {
+        "v": "0BA2036D3D7B4D4391E0B8EC5081C87A",
+        "c": 4
+      },
+      {
+        "v": "4CB84F9CD7514951B6F061A83FCEE411",
+        "c": 4
+      },
+      {
+        "v": "C774D8AB77F5498BB6E93DA3AAD55417",
+        "c": 4
+      },
+      {
+        "v": "C2AADFCFF99E486B92B9AA9155F779D7",
+        "c": 4
+      },
+      {
+        "v": "8a8597cc8a8cebe3018a926067c40386",
+        "c": 4
+      },
+      {
+        "v": "0EB18F4B5A8542EFBD4FB7AC984AAFD7",
+        "c": 4
+      },
+      {
+        "v": "148A16AF9D414A0894E8288DEF491FB7",
+        "c": 4
+      },
+      {
+        "v": "F926EB0E27676DD8F3EBE2BE6BAC333D",
+        "c": 4
+      },
+      {
+        "v": "EF548BD17AE44C74A7536BEA9936A9FE",
+        "c": 4
+      },
+      {
+        "v": "866212DEB31F4F92A5BC51C1D59A4155",
+        "c": 4
+      },
+      {
+        "v": "21CED68368E84434B2B573B412E402EB",
+        "c": 4
+      },
+      {
+        "v": "EE21E3525AE248478B7787356AE148CC",
+        "c": 4
+      },
+      {
+        "v": "0CEB780D94E24F3A8D4FEC989C129A8E",
+        "c": 4
+      },
+      {
+        "v": "C167BC774EC24319B6D50B81E76DA4A9",
+        "c": 4
+      },
+      {
+        "v": "E80DD1FFF8C94C589C39F6FB61244631",
+        "c": 4
+      }
+    ],
+    "COM_PROJECT_DISPATCH_IMPL_POINT.PROJECT_ID": [
+      {
+        "v": "8a88aa8b9aed9107019b012970f42d52",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b9aed9107019b012c18d32d5b",
+        "c": 1
+      },
+      {
+        "v": "FF8397EFC631E50D9E755A7883D6127D",
+        "c": 1
+      },
+      {
+        "v": "6DAA77CAF3F7F309D943FF0DEE391619",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b9b59d295019b67c0cb580abd",
+        "c": 1
+      },
+      {
+        "v": "42212E7217C01347B57292A1EDB53C2D",
+        "c": 1
+      },
+      {
+        "v": "50F83D9FF1EDF45F98B5505BEEF8D06E",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b9b08355d019b0b6804510983",
+        "c": 1
+      },
+      {
+        "v": "414C7B0940AE65FBBB1956B518C6718D",
+        "c": 1
+      },
+      {
+        "v": "99216D660BAE42DE2F3CAE9D241D346F",
+        "c": 1
+      },
+      {
+        "v": "390BD62E28F55C50FC9F8B9E1B437CFF",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b9a13e43f019a246e48dd1835",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b99f19a3e019a00f685b64d61",
+        "c": 1
+      },
+      {
+        "v": "76F4F47E2B3B93BFB41B1D3A8B4BB6FB",
+        "c": 1
+      },
+      {
+        "v": "8a88aa8b9a2f4149019a3816f2322f8d",
+        "c": 1
+      }
+    ],
+    "COM_PROJECT_DISPATCH_IMPL_POINT.SOURCE_ID": [
+      {
+        "v": "4DAE5ACF47ED0C41CB549D0232C47677",
+        "c": 1
+      },
+      {
+        "v": "cfe35649-a12e-11ed-b0fd-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "7862789CC35932D6AF758415A0DA0405",
+        "c": 1
+      },
+      {
+        "v": "4EE2779F1C162B895DFE789A544369A1",
+        "c": 1
+      },
+      {
+        "v": "EB17A327198B2B53A70770697AD2BAB6",
+        "c": 1
+      },
+      {
+        "v": "b962a0fb-c58f-11ee-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "8936ada9-8234-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "b96233cb-c58f-11ee-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "b9651bdd-c58f-11ee-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "C66FE17979247F1A3989EA142F388F6D",
+        "c": 1
+      },
+      {
+        "v": "cfe75766-a12e-11ed-b0fd-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "7aa6a1ec-b63c-11ec-b0fd-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "a79c3108-21e1-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "07C37FDC06DF6F68F489BDC8FFF504C5",
+        "c": 1
+      },
+      {
+        "v": "B189BD1C350B73F3EEB9E934152CDB7E",
+        "c": 1
+      }
+    ],
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.PROJECT_ID": [
+      {
+        "v": "e8225cfe-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e825f159-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e8212e50-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e8241877-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e823359f-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e8246baf-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e82317ad-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e825b5f7-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e825c58b-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e824abbb-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e8259b97-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e820be60-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e822ed51-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e822b7b7-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      },
+      {
+        "v": "e82425cd-cb17-11ed-b0fd-fa163e5a3c1f",
+        "c": 11
+      }
+    ],
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.SOURCE_ID": [
+      {
+        "v": "94038a0f-9204-11ef-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "fe58fe17-1322-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "7cbade4a-2aa1-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "3CA18EDCA57CFE84023F0C49A61CFD9E",
+        "c": 1
+      },
+      {
+        "v": "0288fd7e-5b3c-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "626B51637C1E64AF8EC7A24F583D264C",
+        "c": 1
+      },
+      {
+        "v": "9ac15e3e-8cca-11ee-90f2-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "0814BCA3A896C64DD339DB6788C32812",
+        "c": 1
+      },
+      {
+        "v": "7356CE701770CF130E0519CDD1F7F3AD",
+        "c": 1
+      },
+      {
+        "v": "9705f344-c58f-11ee-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "D3FA4DCC568853993AAE6426B2EA0DFF",
+        "c": 1
+      },
+      {
+        "v": "57B1B76679CBB02071C8E601846F49E4",
+        "c": 1
+      },
+      {
+        "v": "ff853bb3-7a64-11ef-8cea-fa163e5a3c1f",
+        "c": 1
+      },
+      {
+        "v": "72AC4E51B73D5AFC3D26C8037AFBB1E7",
+        "c": 1
+      },
+      {
+        "v": "968F4D23EA6564C323F67EBC7EF9697D",
+        "c": 1
+      }
+    ],
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.TASK_NUMBER": [
+      {
+        "v": "202410",
+        "c": 741
+      },
+      {
+        "v": "202411",
+        "c": 741
+      },
+      {
+        "v": "202412",
+        "c": 741
+      },
+      {
+        "v": "202409",
+        "c": 741
+      },
+      {
+        "v": "202309",
+        "c": 737
+      },
+      {
+        "v": "202310",
+        "c": 733
+      },
+      {
+        "v": "202312",
+        "c": 733
+      },
+      {
+        "v": "202311",
+        "c": 733
+      },
+      {
+        "v": "202401",
+        "c": 733
+      },
+      {
+        "v": "202404",
+        "c": 687
+      },
+      {
+        "v": "202407",
+        "c": 687
+      },
+      {
+        "v": "202403",
+        "c": 687
+      },
+      {
+        "v": "202406",
+        "c": 687
+      },
+      {
+        "v": "202408",
+        "c": 687
+      },
+      {
+        "v": "202405",
+        "c": 687
+      }
+    ],
+    "COM_DISPATCH_TASK_ISSUED_PROJECT.SOURCE_ID": [
+      {
+        "v": "BBC6FEC5C47E4CA78C88D1892BEB1BA1",
+        "c": 166
+      },
+      {
+        "v": "BBC6FEC5C47E4CA78C88D1892BEB1BA1",
+        "c": 166
+      },
+      {
+        "v": "35B089E8656A4BFFBF5816254C1C6C32",
+        "c": 146
+      },
+      {
+        "v": "35B089E8656A4BFFBF5816254C1C6C32",
+        "c": 146
+      },
+      {
+        "v": "57A8053534F14A0091227473AEBBE65E",
+        "c": 141
+      },
+      {
+        "v": "57A8053534F14A0091227473AEBBE65E",
+        "c": 141
+      },
+      {
+        "v": "0C13E17852924D6EBE7D9F54A6133FF0",
+        "c": 140
+      },
+      {
+        "v": "0C13E17852924D6EBE7D9F54A6133FF0",
+        "c": 140
+      },
+      {
+        "v": "4B9DCC7815FB42CCA8DEA17C7ABA9525",
+        "c": 138
+      },
+      {
+        "v": "4B9DCC7815FB42CCA8DEA17C7ABA9525",
+        "c": 138
+      },
+      {
+        "v": "016E03077D4740B991B38668B269054A",
+        "c": 134
+      },
+      {
+        "v": "F926EB0E27676DD8F3EBE2BE6BAC333D",
+        "c": 134
+      },
+      {
+        "v": "F926EB0E27676DD8F3EBE2BE6BAC333D",
+        "c": 134
+      },
+      {
+        "v": "016E03077D4740B991B38668B269054A",
+        "c": 134
+      },
+      {
+        "v": "E77B927F3C0247AE8BD2EF7425FF640A",
+        "c": 130
+      }
+    ]
+  },
+  "notes": [],
+  "row_counts": {
+    "COM_POINT_PLAN_TASK_PROJECT": {
+      "row_count": 3949,
+      "table_name_cn": "省重点项目表"
+    },
+    "COM_PROJECT_DISPATCH_IMPL_POINT": {
+      "row_count": 555,
+      "table_name_cn": "省重点调度进展表"
+    },
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT": {
+      "row_count": 21500,
+      "table_name_cn": "省重点调度历史进展表"
+    },
+    "COM_DISPATCH_TASK_ISSUED_PROJECT": {
+      "row_count": 884755,
+      "table_name_cn": "调度项目下发表"
+    }
+  },
+  "history_point_task_fields": [
+    {
+      "field_name": "TASK_ISSUED_ID",
+      "field_name_cn": "调度任务下发id"
+    },
+    {
+      "field_name": "TASK_NUMBER",
+      "field_name_cn": null
+    }
+  ],
+  "impl_point_has_task_number": false
+}

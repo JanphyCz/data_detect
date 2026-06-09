@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期数据集 — 招投中标模型 · 综合报告</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#0f766e;--accent2:#1e40af}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:2rem 2.5rem 1.75rem}
+header h1{margin:0 0 .5rem;font-size:1.65rem;font-weight:700}
+header .meta{margin:0;opacity:.92;font-size:.9rem;max-width:900px}
+.layout{display:flex;max-width:1680px;margin:0 auto;gap:0}
+nav.toc{width:220px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--border);padding:1rem .75rem;font-size:.78rem}
+nav.toc a{display:block;padding:.35rem .5rem;color:#334155;text-decoration:none;border-radius:4px}
+nav.toc a:hover{background:#f1f5f9;color:var(--accent)}
+nav.toc .grp{font-weight:700;color:var(--muted);margin:.75rem .5rem .25rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+main{flex:1;min-width:0;padding:1.5rem 2rem 3rem}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h2{margin:0 0 .85rem;font-size:1.2rem;border-bottom:2px solid var(--border);padding-bottom:.45rem;color:#0f172a}
+h3{margin:1.1rem 0 .5rem;font-size:1rem;color:#334155}
+.note,.warn,.ok{padding:.7rem 1rem;font-size:.86rem;border-radius:0 8px 8px 0;margin:.65rem 0}
+.note{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+.ok{background:#f0fdf4;border-left:4px solid #10b981}
+.stats{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+.stat{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-size:.82rem;min-width:120px}
+.stat b{display:block;font-size:1.25rem;color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.5rem 0}
+th,td{border:1px solid var(--border);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even){background:#fafbfc}
+code{background:#f1f5f9;padding:.12em .35em;border-radius:3px;font-size:.78em;font-family:Consolas,"Cascadia Mono",monospace}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;border:1px solid var(--border);margin:.75rem 0}
+.diagram-wrap.fit-chart{display:flex;justify-content:center;align-items:flex-start;min-height:140px}
+.diagram-wrap.fit-chart .mermaid{width:100%;max-width:826px;margin:0 auto}
+.diagram-wrap.fit-chart svg{max-width:100%!important;height:auto!important}
+.diagram-wrap.fit-chart .nodeLabel,.diagram-wrap.fit-chart .edgeLabel{font-size:11px!important}
+.diagram-wrap.fit-chart .cluster-label{font-size:10px!important}
+.diagram-wrap.fit-chart.fhd-wide .mermaid,.diagram-wrap.fit-chart.fhd-lineage .mermaid{max-width:826px}
+@media(min-width:1600px){
+  .layout{max-width:1760px}
+  nav.toc{width:210px}
+  main{padding:1.5rem 2.5rem 3rem}
+  .diagram-wrap.fit-chart .mermaid{max-width:854px}
+  .diagram-wrap.fit-chart .nodeLabel,.diagram-wrap.fit-chart .edgeLabel{font-size:11px!important}
+  .diagram-wrap.fit-chart .cluster-label{font-size:11px!important}
+}
+.badge{display:inline-block;padding:.12em .5em;border-radius:4px;font-size:.68rem;font-weight:600;margin-left:.25rem}
+.b-done{background:#dcfce7;color:#166534}.b-wip{background:#fef3c7;color:#92400e}
+.timeline{border-left:3px solid var(--border);margin:1rem 0 0 1rem;padding-left:1.25rem}
+.timeline li{margin-bottom:.85rem;font-size:.88rem}
+.timeline strong{color:var(--accent)}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.65rem;margin-top:.75rem}
+.file-card{border:1px solid var(--border);border-radius:8px;padding:.75rem;font-size:.8rem;background:#fafbfc}
+.file-card a{color:var(--accent2);font-weight:600;text-decoration:none}
+.file-card a:hover{text-decoration:underline}
+.file-card .desc{color:var(--muted);margin-top:.25rem;font-size:.75rem}
+.file-card .tag{display:inline-block;margin-top:.35rem;padding:.1em .4em;background:#e2e8f0;border-radius:3px;font-size:.68rem}
+ol.steps{margin:.5rem 0;padding-left:1.25rem;font-size:.88rem}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1.5rem}
+@media(max-width:960px){.layout{flex-direction:column}nav.toc{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--border)}}
+@media print{nav.toc{display:none}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期数据集 — 招投中标模型 · 综合报告</h1>
+  <p class="meta">
+    逻辑域：项目全生命周期 · 立项审批-项目招投标（招/投/中标）<br/>
+    数据源：<strong>发改-公共资源交易中心</strong>（<code>DS-20260413-0C11638D</code>，源库 <code>GGJY</code>）<br/>
+    数据分层：<code>SRC/GGJY</code> → <code>ods_tdld.*</code> → <code>ods.ods_xmqsmzq_*</code> → <code>dwd.dwd_xmqsmzq_*</code> · 生成日期 2026-06-01
+  </p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="grp">概览</div>
+  <a href="#status">1. 整体现状</a>
+  <a href="#process">2. 分析过程</a>
+  <a href="#lineage">3. 三层血缘</a>
+  <div class="grp">ER 图</div>
+  <a href="#er-src">4. 源库 SRC ER</a>
+  <a href="#er-ods">5. ODS 模型 ER</a>
+  <a href="#er-dwd">6. DWD 模型 ER</a>
+  <a href="#er-ods-dwd">7. ODS→DWD 血缘图</a>
+  <div class="grp">交付</div>
+  <a href="#etl">8. 加工与落地</a>
+  <a href="#files">9. 附件与链接</a>
+</nav>
+
+<main>
+
+<section id="status">
+  <h2>1. 整体现状</h2>
+  <div class="ok">模型设计、贴源/宽表加工 SQL、DWD 物理 DDL、码表与类型复核均已完成，可进入目标库建 schema、执行 DDL 与分段 INSERT 试跑阶段。</div>
+  <div class="stats">
+    <div class="stat"><b>41</b> 张 ODS 贴源表</div>
+    <div class="stat"><b>1</b> 张 ODS 码表</div>
+    <div class="stat"><b>6</b> 张 DWD 宽表</div>
+    <div class="stat"><b>225</b> 项 DDL 类型复核修正</div>
+    <div class="stat"><b>0</b> 处 DWD 无效字段引用</div>
+  </div>
+
+  <h3>1.1 分层交付物</h3>
+  <table>
+    <thead><tr><th>层级</th><th>Schema / 命名</th><th>表规模</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>SRC</strong></td>
+        <td>GGJY · <code>cg_*</code> / <code>zhgl_*</code> / <code>huiyuan_*</code></td>
+        <td>41 张纳入范围</td>
+        <td><span class="badge b-done">已探查</span></td>
+        <td>表级语义卡、枚举探查、主链路 ER 已输出（见 <a href="公共资源交易中心-招投中标关键表ER分析.html">源库 ER 分析</a>）</td>
+      </tr>
+      <tr>
+        <td><strong>同步落地</strong></td>
+        <td><code>ods_tdld.ods_tdld_*</code></td>
+        <td>41 张 1:1</td>
+        <td><span class="badge b-done">规则就绪</span></td>
+        <td>与源表结构一致，仅作贴源同步入口（加工规则 §第一部分）</td>
+      </tr>
+      <tr>
+        <td><strong>ODS</strong></td>
+        <td><code>ods.ods_xmqsmzq_*</code></td>
+        <td>41 + 码表</td>
+        <td><span class="badge b-done">规则就绪</span></td>
+        <td>源表全字段 + <code>etl_time</code>；码表由 <code>public.standard_code_*</code> 刷新</td>
+      </tr>
+      <tr>
+        <td><strong>DWD</strong></td>
+        <td><code>dwd.dwd_xmqsmzq_*</code></td>
+        <td>6 张宽表</td>
+        <td><span class="badge b-done">规则+DDL</span></td>
+        <td>按招标/投标/中标三阶段；统一 <strong>项目+标段</strong> 粒度；代码原值 + <code>*_desc</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 核心设计决策（已落地）</h3>
+  <ul style="font-size:.88rem;margin:.5rem 0;padding-left:1.2rem">
+    <li><strong>不按勘察/设计/施工/监理拆表</strong>：<code>bdfirsttype</code> 仅 4 码且无中文标签，无法映射四主体（见枚举审计）。</li>
+    <li><strong>项目标段枢纽</strong>：<code>cg_biaoduaninfo.biaoduanguid</code> 为 DWD 主关联键；项目键优先标段表回补（完整率 100% vs 开评标表 0%）。</li>
+    <li><strong>跨模型关联键</strong>：<code>project_code</code> = <code>cg_projectinfo.investprojectcode</code>（非 <code>projectno</code>）。</li>
+    <li><strong>四字段 + 发包类型</strong>：码表 <code>ods.ods_xmqsmzq_code_field_mapping</code>；<code>fabaotype</code> 为条件映射（随 <code>projectjiaoyitype</code> 变化），<strong>全部 6 张 DWD</strong> 输出 <code>fabaotype</code> / <code>fabaotype_desc</code>。</li>
+    <li><strong>桥表去重</strong>：<code>*_andbd</code> 表须 <code>ROW_NUMBER</code> 后再 JOIN，避免扇出。</li>
+  </ul>
+
+  <h3>1.3 DWD 宽表一览</h3>
+  <table>
+    <thead><tr><th>DWD 表</th><th>中文名</th><th>阶段</th><th>颗粒度</th><th>主要 ODS 来源</th></tr></thead>
+    <tbody>
+      <tr><td><code>dwd.dwd_xmqsmzq_xmbdjbxxb</code></td><td>项目标段基本信息表</td><td>招标准备</td><td>biaoduanguid</td><td>biaoduaninfo, projectinfo, chubufabao, code_mapping</td></tr>
+      <tr><td><code>dwd.dwd_xmqsmzq_zbggwjxxkb</code></td><td>招标公告文件宽表</td><td>招标</td><td>biaoduanguid</td><td>zhaobiaogginfo, zhaobiaofilebeian, zbggandbd, zbfileandbd, chengqing, biaoduaninfo</td></tr>
+      <tr><td><code>dwd.dwd_xmqsmzq_tbxxkb</code></td><td>投标报名宽表</td><td>投标</td><td>biaoduanguid + danweiguid</td><td>toubiaodanwei, tbbm_danwei_multi, biaoduaninfo, chubufabao</td></tr>
+      <tr><td><code>dwd.dwd_xmqsmzq_kpbjgxxkb</code></td><td>开评标结果宽表</td><td>评标</td><td>biaoduanguid</td><td>kaipingbiaoresult, pingweibeian, pwbeianandbd, biaoduaninfo</td></tr>
+      <tr><td><code>dwd.dwd_xmqsmzq_zbgsmxkb</code></td><td>中标公示明细宽表</td><td>中标</td><td>biaoduanguid（最新明细）</td><td>zhongbiaodetail, zhongbiaogs, biaoduaninfo, chubufabao</td></tr>
+      <tr><td><code>dwd.dwd_xmqsmzq_zbtzsjgkb</code></td><td>中标通知书结果宽表</td><td>中标</td><td>biaoduanguid + danweiguid</td><td>zhongbiaotzs, zhongbiaojieguo, tzszhongbiaodetail, biaoduaninfo</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="process">
+  <h2>2. 分析过程</h2>
+  <p style="font-size:.88rem;color:var(--muted)">从源库探查 → 主体类型判定 → 四字段码表 → 物理模型与加工规则 → 元数据/类型复核，形成可执行交付链。</p>
+  <ol class="timeline">
+    <li><strong>源库范围圈定</strong> — 在 data_detect 中绑定数据源 <code>DS-20260413-0C11638D</code>（GGJY），按生命周期「立项审批-项目招投标」筛选 41 张 <code>cg_*</code> 及相关表；输出 <a href="公共资源交易中心-招投中标关键表ER分析.html">源库关键表 ER 分析</a>（P0/P1/P2 分级、主链路 flowchart）。</li>
+    <li><strong>枚举与主体类型审计</strong> — 对 <code>bdfirsttype</code> / <code>bdsecondtype</code> / <code>bdthirdtype</code> 等做 DISTINCT 探查，导出 <a href="config/cg_ggjy_enum_map.yaml">cg_ggjy_enum_map.yaml</a>、<a href="_cg_bid_probe_export.json">探查原始 JSON</a>；结论：不按四主体拆 DWD，按招/投/中标阶段建 6 宽表。</li>
+    <li><strong>四字段业务码表对齐</strong> — 业务方 <a href="四个字段取值字典.xlsx">四个字段取值字典.xlsx</a> + 系统 <code>standard_code_info/items</code> 合并；种子脚本 <code>scripts/_seed_ggjy_four_fields_standard_codes.py</code>；落地 <a href="config/four_fields_value_dict.yaml">four_fields_value_dict.yaml</a> 与 ODS 码表 DDL。</li>
+    <li><strong>物理模型设计</strong> — 编写 <a href="项目全生命周期-招投中标模型-物理模型设计.md">物理模型设计.md</a>：ODS 41+1、DWD 6 张、字段域、加工约束、ODS→DWD 引用矩阵。</li>
+    <li><strong>加工规则 SQL</strong> — <a href="项目全生命周期-招投中标模型-加工规则.sql">加工规则.sql</a>：§1 贴源、§1.5 码表刷新、§2 六段 DWD <code>INSERT … WITH … SELECT</code>、§3 校验 SQL；表名已加 schema 前缀（<code>ods_tdld</code> / <code>ods</code> / <code>dwd</code> / <code>public</code>）。</li>
+    <li><strong>DWD 字段元数据审计</strong> — <code>scripts/_audit_dwd_field_metadata.py</code> → <a href="config/dwd_field_metadata_audit.md">无效引用 0 处</a>；核心键完整率对比 <a href="config/dwd_field_quality_compare.md">dwd_field_quality_compare.md</a>。</li>
+    <li><strong>DWD DDL 生成与类型复核</strong> — <code>scripts/generate_dwd_ddl_from_rules.py</code> 依据 <code>datasource_fields</code> 生成 <a href="项目全生命周期-招投中标模型-DWD物理模型DDL.sql">DWD物理模型DDL.sql</a>；复核报告 <a href="config/dwd_ddl_type_audit.md">dwd_ddl_type_audit.md</a>，前后差异 <a href="config/dwd_ddl_type_diff.md">225 项</a>（如 <code>operatedate</code> → timestamp，<code>highprice</code> → double precision）。</li>
+  </ol>
+  <div class="warn"><strong>待环境落地：</strong>在 PostgreSQL 目标库创建 schema（<code>ods_tdld</code>、<code>ods</code>、<code>dwd</code>），执行 DWD/码表 DDL，按顺序跑 ODS 贴源 → §1.5 码表 → DWD INSERT（重跑前 <code>TRUNCATE</code> 目标表）。</div>
+</section>
+
+<section id="lineage">
+  <h2>3. 数据血缘：SRC → ODS → DWD</h2>
+  <div class="note">实线表示加工 SQL 中的取数路径；虚线表示码表/标准码依赖。同步层 <code>ods_tdld</code> 与 GGJY 源表 1:1，不在此展开 41 张明细。</div>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    subgraph src["SRC · 发改-公共资源交易中心 GGJY"]
+        SC["cg_* / zhgl_* / huiyuan_*&lt;br/&gt;41 张业务表"]
+        STD["public.standard_code_info&lt;br/&gt;public.standard_code_items"]
+    end
+    subgraph sync["同步落地 ods_tdld"]
+        TD["ods_tdld.ods_tdld_*&lt;br/&gt;结构≈源表"]
+    end
+    subgraph ods["ODS · ods schema"]
+        O41["ods.ods_xmqsmzq_* ×41&lt;br/&gt;+ etl_time"]
+        OMAP["ods.ods_xmqsmzq_code_field_mapping"]
+    end
+    subgraph dwd["DWD · dwd schema"]
+        D1["dwd.dwd_xmqsmzq_xmbdjbxxb"]
+        D2["dwd.dwd_xmqsmzq_zbggwjxxkb"]
+        D3["dwd.dwd_xmqsmzq_tbxxkb"]
+        D4["dwd.dwd_xmqsmzq_kpbjgxxkb"]
+        D5["dwd.dwd_xmqsmzq_zbgsmxkb"]
+        D6["dwd.dwd_xmqsmzq_zbtzsjgkb"]
+    end
+    SC -->|"数据同步"| TD
+    TD -->|"§1 贴源 INSERT"| O41
+    STD -->|"§1.5 全量刷新"| OMAP
+    O41 --> D1 & D2 & D3 & D4 & D5 & D6
+    OMAP -.->|"LEFT JOIN *_desc"| D1 & D2 & D3 & D4 & D5 & D6
+    D1 -.->|"逻辑关联 biaoduanguid"| D2 & D3 & D4 & D5 & D6
+    style D1 fill:#fef3c7,stroke:#d97706
+    style SC fill:#dbeafe,stroke:#2563eb
+    style OMAP fill:#ede9fe,stroke:#7c3aed
+    </pre>
+  </div>
+
+  <h3>3.1 加工执行顺序</h3>
+  <ol class="steps">
+    <li>源表同步至 <code>ods_tdld.ods_tdld_{源表名}</code>（与 GGJY 同结构）。</li>
+    <li>执行加工规则 <strong>§第一部分</strong>：41 段 <code>INSERT INTO ods.ods_xmqsmzq_*</code>。</li>
+    <li>（可选）<code>python scripts/_seed_ggjy_four_fields_standard_codes.py</code> 刷新标准码表。</li>
+    <li>执行 <strong>§1.5</strong>：<code>TRUNCATE</code> + 刷新 <code>ods.ods_xmqsmzq_code_field_mapping</code>。</li>
+    <li>执行 <strong>§第二部分</strong>：6 段 DWD <code>INSERT INTO dwd.dwd_*</code>（全量重跑前先 <code>TRUNCATE</code> 对应 DWD 表）。</li>
+    <li>执行 <strong>§第三部分</strong> 注释中的颗粒度/行数校验 SQL。</li>
+  </ol>
+</section>
+
+<section id="er-src">
+  <h2>4. 源库（SRC）业务 ER</h2>
+  <p style="font-size:.88rem">发改-公共资源交易中心库内招/投/中标主链路，以 <code>CG_BIAODUANINFO</code>（标段）为枢纽。完整 P0 证据卡、桥接表清单见独立报告。</p>
+  <p><a href="公共资源交易中心-招投中标关键表ER分析.html">→ 打开《公共资源交易中心-招投中标关键表ER分析》全文</a></p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    subgraph prep [招标准备]
+        PI["CG_PROJECTINFO&lt;br/&gt;项目信息表"]
+        CF["CG_CHUBUFABAO&lt;br/&gt;初步发包方案表"]
+    end
+    subgraph hub [标段枢纽]
+        BD["CG_BIAODUANINFO&lt;br/&gt;标段信息表"]
+    end
+    subgraph zb [招标]
+        GG["CG_ZHAOBIAOGGINFO"]
+        ZB["CG_ZHAOBIAOFILEBEIAN"]
+        GAB["CG_ZBGGANDBD"]
+        FAB["CG_ZBFILEANDBD"]
+    end
+    subgraph tb [投标评标]
+        TD["CG_TOUBIAODANWEI"]
+        KP["CG_KAIPINGBIAORESULT"]
+    end
+    subgraph win [中标]
+        ZD["CG_ZHONGBIAODETAIL"]
+        ZS["CG_ZHONGBIAOGS"]
+        TZ["CG_ZHONGBIAOTZS"]
+        JG["CG_ZHONGBIAOJIEGUO"]
+    end
+    PI -->|projectguid| CF
+    CF -->|fabaoguid| BD
+    PI -->|projectguid| BD
+    GG --- GAB --- BD
+    ZB --- FAB --- BD
+    BD -->|biaoduanguid| TD
+    BD -->|biaoduanguid| KP
+    BD -->|biaoduanguid| ZD
+    BD -->|biaoduanguid| TZ
+    BD -->|biaoduanguid| JG
+    GG --> ZS
+    style BD fill:#fef3c7,stroke:#d97706,stroke-width:3px
+    style PI fill:#dbeafe,stroke:#2563eb
+    </pre>
+  </div>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    CG_PROJECTINFO {
+        string projectguid PK
+        string investprojectcode
+    }
+    CG_CHUBUFABAO {
+        string fabaoguid PK
+        string projectguid FK
+        string fabaotype
+    }
+    CG_BIAODUANINFO {
+        string biaoduanguid PK
+        string projectguid FK
+        string fabaoguid FK
+        string projectjiaoyitype
+    }
+    CG_ZHAOBIAOGGINFO {
+        string gonggaoguid
+        string fabaoguid FK
+    }
+    CG_TOUBIAODANWEI {
+        string biaoduanguid FK
+        string danweiguid
+    }
+    CG_ZHONGBIAODETAIL {
+        string biaoduanguid FK
+        string danweiguid
+    }
+    CG_PROJECTINFO ||--o{ CG_CHUBUFABAO : projectguid
+    CG_CHUBUFABAO ||--o{ CG_BIAODUANINFO : fabaoguid
+    CG_PROJECTINFO ||--o{ CG_BIAODUANINFO : projectguid
+    CG_BIAODUANINFO ||--o{ CG_TOUBIAODANWEI : biaoduanguid
+    CG_BIAODUANINFO ||--o{ CG_ZHONGBIAODETAIL : biaoduanguid
+    </pre>
+  </div>
+</section>
+
+<section id="er-ods">
+  <h2>5. ODS 模型层 ER</h2>
+  <p style="font-size:.88rem">ODS 贴源 41 表与源表 1:1（前缀 <code>ods_xmqsmzq_</code>）；码表独立维护，供全部 DWD 代码翻译。下图为逻辑分组（非全部 41 节点）。</p>
+  <div class="diagram-wrap fit-chart fhd-wide">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px', 'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif'}, 'flowchart': {'nodeSpacing': 36, 'rankSpacing': 20, 'padding': 14, 'curve': 'basis'}}}%%
+flowchart TB
+    subgraph R1["第一层 · 同步与贴源（横向展开，适配 1920 宽屏）"]
+        direction LR
+        T["ods_tdld&lt;br/&gt;41张同步"] -->|§1| O41["ods.ods_xmqsmzq_*&lt;br/&gt;41张贴源"]
+        STD["public.standard_code_*"] -->|§1.5| MAP["code_field_mapping"]
+        MAP -.->|代码翻译| O41
+    end
+    subgraph R2["第二层 · 入 DWD 的 ODS 约18张"]
+        direction LR
+        U1["枢纽 3张&lt;br/&gt;标段·项目·发包"]
+        U2["招标 5张&lt;br/&gt;公告·文件·桥接·澄清"]
+        U3["投标 2张&lt;br/&gt;投标·联合体"]
+        U4["评标 3张&lt;br/&gt;开评标·评委"]
+        U5["中标 6张&lt;br/&gt;公示·明细·通知书"]
+    end
+    subgraph R3["第三层 · ODS 保留约20张"]
+        direction LR
+        K1["扩展 / 权限 / 采购等 · 首版未入 DWD"]
+    end
+    R1 --> R2
+    O41 --> R3
+    style U1 fill:#fef3c7,stroke:#d97706
+    style MAP fill:#ede9fe,stroke:#7c3aed
+    </pre>
+  </div>
+  <p style="font-size:.82rem;color:var(--muted)">ODS 全量映射清单（源表↔ODS↔DWD 引用关系）见 <a href="项目全生命周期-招投中标模型-物理模型设计.md#31-ods-贴源41-张1-1">物理模型设计 · 附录 A</a>。</p>
+</section>
+
+<section id="er-dwd">
+  <h2>6. DWD 模型层 ER</h2>
+  <p style="font-size:.88rem">6 张宽表以 <code>dwd_xmqsmzq_xmbdjbxxb</code> 为项目+标段维度枢纽；投标/通知书表粒度含 <code>danweiguid</code>。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmbdjbxxb["dwd_xmqsmzq_xmbdjbxxb"] {
+        string biaoduanguid PK
+        string projectguid FK
+        string project_code
+        string fabaotype
+        string fabaotype_desc
+    }
+    dwd_zbgg["dwd_xmqsmzq_zbggwjxxkb"] {
+        string biaoduanguid PK
+        string projectguid FK
+        string project_code
+    }
+    dwd_tb["dwd_xmqsmzq_tbxxkb"] {
+        string biaoduanguid FK
+        string danweiguid
+        string project_code
+    }
+    dwd_kp["dwd_xmqsmzq_kpbjgxxkb"] {
+        string biaoduanguid PK
+        string projectguid FK
+    }
+    dwd_zbgs["dwd_xmqsmzq_zbgsmxkb"] {
+        string biaoduanguid PK
+        string iszhongbiao
+    }
+    dwd_zbtzs["dwd_xmqsmzq_zbtzsjgkb"] {
+        string biaoduanguid FK
+        string danweiguid
+    }
+    dwd_xmbdjbxxb ||--o| dwd_zbgg : biaoduanguid
+    dwd_xmbdjbxxb ||--o{ dwd_tb : biaoduanguid
+    dwd_xmbdjbxxb ||--o| dwd_kp : biaoduanguid
+    dwd_xmbdjbxxb ||--o| dwd_zbgs : biaoduanguid
+    dwd_xmbdjbxxb ||--o{ dwd_zbtzs : biaoduanguid
+    </pre>
+  </div>
+</section>
+
+<section id="er-ods-dwd">
+  <h2>7. ODS → DWD 表级血缘</h2>
+  <div class="diagram-wrap fit-chart fhd-lineage">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px', 'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif'}, 'flowchart': {'nodeSpacing': 39, 'rankSpacing': 18, 'padding': 14, 'curve': 'basis'}}}%%
+flowchart LR
+    subgraph ODS["ODS 来源（三列 · 降低纵向高度）"]
+        direction LR
+        subgraph OC1["码表与枢纽"]
+            direction TB
+            MAP["码表 mapping"]
+            CORE["枢纽 3表&lt;br/&gt;projectinfo·biaoduaninfo·chubufabao"]
+        end
+        subgraph OC2["招标与投标"]
+            direction TB
+            ZB["招标 5表&lt;br/&gt;gg·file·桥接×2·澄清"]
+            TB["投标 2表&lt;br/&gt;toubiao·multi"]
+        end
+        subgraph OC3["评标与中标"]
+            direction TB
+            KP["评标 3表&lt;br/&gt;kaipingbiao·评委×2"]
+            WIN["中标 6表&lt;br/&gt;detail·gs·tzs·jieguo等"]
+        end
+    end
+    subgraph DWD["DWD 宽表（两列 · 6 表）"]
+        direction LR
+        subgraph DC1[" "]
+            direction TB
+            D1["xmbdjbxxb&lt;br/&gt;项目标段"]
+            D2["zbggwjxxkb&lt;br/&gt;招标公告文件"]
+            D3["tbxxkb&lt;br/&gt;投标报名"]
+        end
+        subgraph DC2[" "]
+            direction TB
+            D4["kpbjgxxkb&lt;br/&gt;开评标"]
+            D5["zbgsmxkb&lt;br/&gt;中标公示"]
+            D6["zbtzsjgkb&lt;br/&gt;通知书"]
+        end
+    end
+    CORE --> D1
+    MAP -.-> D1
+    CORE --> D2
+    ZB --> D2
+    MAP -.-> D2
+    CORE --> D3
+    TB --> D3
+    CORE --> D4
+    KP --> D4
+    CORE --> D5
+    WIN --> D5
+    CORE --> D6
+    WIN --> D6
+    D1 -.->|biaoduanguid 逻辑关联| DC2
+    style D1 fill:#fef3c7,stroke:#d97706
+    style MAP fill:#ede9fe,stroke:#7c3aed
+    </pre>
+  </div>
+  <p class="note" style="margin-top:.5rem">1920×1080 视口：内容区宽约 1220px，六张 DWD 宽表均经 <code>biaoduanguid</code> 与 <code>xmbdjbxxb</code> 同粒度关联（上图虚线表示）。</p>
+  <table style="font-size:.82rem;margin-top:.5rem">
+    <thead><tr><th>DWD 表</th><th>ODS 表明细</th></tr></thead>
+    <tbody>
+      <tr><td>xmbdjbxxb</td><td>biaoduaninfo, projectinfo, chubufabao, code_field_mapping</td></tr>
+      <tr><td>zbggwjxxkb</td><td>+ zhaobiaogginfo, zhaobiaofilebeian, zbggandbd, zbfileandbd, chengqing</td></tr>
+      <tr><td>tbxxkb</td><td>+ toubiaodanwei, tbbm_danwei_multi</td></tr>
+      <tr><td>kpbjgxxkb</td><td>+ kaipingbiaoresult, pingweibeian, pwbeianandbd</td></tr>
+      <tr><td>zbgsmxkb</td><td>+ zhongbiaodetail, zhongbiaogs</td></tr>
+      <tr><td>zbtzsjgkb</td><td>+ zhongbiaotzs, zhongbiaojieguo, tzszhongbiaodetail</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.82rem;color:var(--muted)">节点名为逻辑表名；执行时均带 schema：<code>ods.*</code>、<code>dwd.*</code>。另见精简版 <a href="项目全生命周期-招投中标模型-ER与血缘.html">ER与血缘.html</a>。</p>
+</section>
+
+<section id="etl">
+  <h2>8. 加工与落地要点</h2>
+  <table>
+    <thead><tr><th>主题</th><th>约定</th></tr></thead>
+    <tbody>
+      <tr><td>Schema</td><td><code>ods_tdld</code>（同步）、<code>ods</code>（贴源+码表）、<code>dwd</code>（宽表）、<code>public</code>（标准码表）</td></tr>
+      <tr><td>JOIN 键</td><td>仅用 <code>projectguid</code> / <code>fabaoguid</code> / <code>biaoduanguid</code> / <code>gonggaoguid</code> / <code>beianguid</code>，不用 <code>rowguid</code> 关联</td></tr>
+      <tr><td>最新记录</td><td>按 <code>operatedate DESC</code> + <code>ROW_NUMBER()</code>；投标表按 <code>(biaoduanguid, danweiguid)</code></td></tr>
+      <tr><td>代码翻译</td><td>原列保留 + <code>{field}_desc</code>；<code>fabaotype</code> 需 <code>context_field=projectjiaoyitype</code></td></tr>
+      <tr><td>DDL 类型</td><td>以 <code>datasource_fields.data_type</code> 为准；225 项已复核（见 type_diff）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="files">
+  <h2>9. 附件与相关文件链接</h2>
+
+  <h3>9.1 核心交付（可执行 / 设计）</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="项目全生命周期-招投中标模型-物理模型设计.md">物理模型设计.md</a><div class="desc">分层命名、ODS/DWD 清单、字段域、加工约束</div><span class="tag">设计</span></div>
+    <div class="file-card"><a href="项目全生命周期-招投中标模型-加工规则.sql">加工规则.sql</a><div class="desc">ODS 贴源 + 码表 §1.5 + DWD 六段 INSERT + 校验 SQL</div><span class="tag">ETL</span></div>
+    <div class="file-card"><a href="项目全生命周期-招投中标模型-DWD物理模型DDL.sql">DWD物理模型DDL.sql</a><div class="desc">6 张 DWD 宽表 CREATE TABLE（类型已复核）</div><span class="tag">DDL</span></div>
+    <div class="file-card"><a href="ddl/ods_xmqsmzq_code_field_mapping.sql">ods_xmqsmzq_code_field_mapping.sql</a><div class="desc">ODS 代码映射码表 DDL</div><span class="tag">DDL</span></div>
+    <div class="file-card"><a href="项目全生命周期-招投中标模型-ER与血缘.html">ER与血缘.html</a><div class="desc">ODS→DWD 精简血缘（本报告已整合扩展）</div><span class="tag">HTML</span></div>
+    <div class="file-card"><a href="公共资源交易中心-招投中标关键表ER分析.html">源库关键表ER分析.html</a><div class="desc">GGJY 源表 P0/P1/P2、主链路 ER、证据卡</div><span class="tag">HTML</span></div>
+  </div>
+
+  <h3>9.2 审计与复核报告</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="config/dwd_ddl_type_audit.md">dwd_ddl_type_audit.md</a><div class="desc">DWD 列类型 vs datasource_fields 逐项复核</div><span class="tag">审计</span></div>
+    <div class="file-card"><a href="config/dwd_ddl_type_diff.md">dwd_ddl_type_diff.md</a><div class="desc">DDL 复核前后 225 项类型差异清单</div><span class="tag">审计</span></div>
+    <div class="file-card"><a href="config/dwd_field_metadata_audit.md">dwd_field_metadata_audit.md</a><div class="desc">DWD 字段元数据有效性（0 无效引用）</div><span class="tag">审计</span></div>
+    <div class="file-card"><a href="config/dwd_field_quality_compare.md">dwd_field_quality_compare.md</a><div class="desc">核心键 data_quality 完整率对比</div><span class="tag">审计</span></div>
+    <div class="file-card"><a href="config/dwd_field_quality_compare.json">dwd_field_quality_compare.json</a><div class="desc">完整率对比机器可读版</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="config/dwd_field_metadata_audit.json">dwd_field_metadata_audit.json</a><div class="desc">元数据审计 JSON</div><span class="tag">JSON</span></div>
+  </div>
+
+  <h3>9.3 码表与枚举配置</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="config/four_fields_value_dict.yaml">four_fields_value_dict.yaml</a><div class="desc">四字段 + fabaotype 业务字典（权威映射）</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="四个字段取值字典.xlsx">四个字段取值字典.xlsx</a><div class="desc">业务方原始 Excel 字典</div><span class="tag">业务</span></div>
+    <div class="file-card"><a href="config/cg_ggjy_enum_map.yaml">cg_ggjy_enum_map.yaml</a><div class="desc">GGJY 库内枚举探查（bdfirsttype 等）</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="config/four_fields_merged_mappings.json">four_fields_merged_mappings.json</a><div class="desc">标准码表与 yaml 合并结果</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="config/standard_code_four_fields_export.json">standard_code_four_fields_export.json</a><div class="desc">标准码表四字段导出</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="config/standard_code_four_fields_merged.json">standard_code_four_fields_merged.json</a><div class="desc">标准码表合并版</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="config/_four_fields_enum_sql_snippet.sql">_four_fields_enum_sql_snippet.sql</a><div class="desc">四字段枚举 SQL 片段</div><span class="tag">SQL</span></div>
+  </div>
+
+  <h3>9.4 探查原始数据</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="_cg_bid_probe_export.json">_cg_bid_probe_export.json</a><div class="desc">招投中标探查原始导出（大文件）</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="config/cg_ggjy_enum_map.json">cg_ggjy_enum_map.json</a><div class="desc">枚举 map JSON 版</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="config/_standard_code_probe.json">_standard_code_probe.json</a><div class="desc">标准码表探查</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="config/_four_fields_dict_raw.json">_four_fields_dict_raw.json</a><div class="desc">四字段字典解析原始 JSON</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="config/_fabaotype_sheet_raw.json">_fabaotype_sheet_raw.json</a><div class="desc">fabaotype 条件映射 sheet 原始数据</div><span class="tag">探查</span></div>
+  </div>
+
+  <h3>9.5 仓库脚本（相对路径指向项目根）</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="../../scripts/_seed_ggjy_four_fields_standard_codes.py">_seed_ggjy_four_fields_standard_codes.py</a><div class="desc">四字段 + fabaotype 写入标准码表</div><span class="tag">scripts</span></div>
+    <div class="file-card"><a href="../../scripts/_merge_four_fields_from_standard_code.py">_merge_four_fields_from_standard_code.py</a><div class="desc">标准码表合并导出</div><span class="tag">scripts</span></div>
+    <div class="file-card"><a href="../../scripts/generate_dwd_ddl_from_rules.py">generate_dwd_ddl_from_rules.py</a><div class="desc">从加工规则生成 DWD DDL</div><span class="tag">scripts</span></div>
+    <div class="file-card"><a href="../../scripts/_apply_schema_prefix_to_rules_sql.py">_apply_schema_prefix_to_rules_sql.py</a><div class="desc">加工 SQL 表名加 schema 前缀</div><span class="tag">scripts</span></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  项目全生命周期数据集 — 招投中标模型综合报告 · output/AI_ASK · 数据源 DS-20260413-0C11638D
+</footer>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'loose',
+  theme: 'neutral',
+  themeVariables: { fontSize: '11px', fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif' },
+  flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 35, rankSpacing: 20 },
+  er: { useMaxWidth: true, fontSize: 10 }
+});
+</script>
+</body>
+</html>

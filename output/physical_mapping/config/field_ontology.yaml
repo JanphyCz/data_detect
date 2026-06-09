@@ -1,0 +1,67 @@
+# 发改项目全生命周期核心字段语义簇（逻辑字段名/中文注释匹配）
+roles:
+  project_code:
+    weight: 3.0
+    en_patterns: ["project_code", "projectcode", "fgwcode", "fgwcscode", "xmdm", "xmbh", "project_num", "projectno", "unified_code"]
+    cn_patterns: ["项目代码", "项目编号", "项目赋码", "统一项目代码", "项目统一代码", "赋码"]
+  project_name:
+    weight: 2.5
+    en_patterns: ["project_name", "xmmc"]
+    cn_patterns: ["项目名称", "工程名称"]
+  approval_doc:
+    weight: 2.0
+    en_patterns: ["approval_doc", "approval_no", "doc_no", "pfwh", "reply_no"]
+    cn_patterns: ["批复文号", "批文", "文号", "发文字号", "核准文号", "备案文号"]
+  investment_amount:
+    weight: 2.0
+    en_patterns: ["investment", "total_invest", "invest_amount", "bid_amount", "fund"]
+    cn_patterns: ["投资", "总投资", "投资额", "中标金额", "资金", "万元"]
+  date_start:
+    weight: 2.0
+    en_patterns: ["start_date", "start_year", "start_month", "kg", "commence"]
+    cn_patterns: ["开工", "开工日期", "开工年月", "计划开工"]
+  date_finish:
+    weight: 2.0
+    en_patterns: ["finish_date", "end_year", "end_month", "completion", "jg"]
+    cn_patterns: ["竣工", "竣工日期", "竣工年月", "完工", "计划竣工"]
+  legal_entity_credit:
+    weight: 2.0
+    en_patterns: ["credit_code", "lerep_certno", "social_credit", "certno"]
+    cn_patterns: ["统一社会信用代码", "社会信用代码", "信用代码", "法人代码", "证照"]
+  legal_entity_name:
+    weight: 1.8
+    en_patterns: ["lerep", "enterprise_name", "legal_entity", "construct_per"]
+    cn_patterns: ["项目法人", "建设单位", "企业名称", "申报单位", "法人"]
+  location:
+    weight: 1.5
+    en_patterns: ["address", "location", "place_code", "adress"]
+    cn_patterns: ["建设地点", "项目地址", "地址", "地点", "位置"]
+  permit_no:
+    weight: 1.8
+    en_patterns: ["permit_no", "license", "sgxk"]
+    cn_patterns: ["施工许可证", "许可证号", "许可编号"]
+  status:
+    weight: 1.0
+    en_patterns: ["status", "state", "zt"]
+    cn_patterns: ["状态", "办理状态", "项目状态"]
+  contact:
+    weight: 1.0
+    en_patterns: ["contact", "phone", "mobile", "link_man"]
+    cn_patterns: ["联系人", "联系电话", "手机"]
+
+noise_table_tokens:
+  - bak
+  - backup
+  - del
+  - tmp
+  - temp
+  - log
+  - history
+  - his
+  - _bak
+  - archive
+  - productcode
+  - net_set
+  - wj_jgjc
+  - show_price
+  - parent_goods

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>语义注释任务 — 数据探查后端数据库表说明</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--p0:#1d4ed8;--p0bg:#dbeafe;--p1:#7c3aed;--p1bg:#ede9fe;--p2:#64748b;--p2bg:#f1f5f9;--accent:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:linear-gradient(135deg,#4338ca,#2563eb);color:#fff;padding:1.75rem 2rem}
+header h1{margin:0 0 .4rem;font-size:1.5rem}header p{margin:.2rem 0;opacity:.92;font-size:.9rem}
+main{max-width:1280px;margin:0 auto;padding:1.5rem 2rem 3rem}
+section{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{margin:0 0 .75rem;font-size:1.2rem;border-bottom:2px solid #e2e8f0;padding-bottom:.4rem}
+h3{margin:1.25rem 0 .5rem;font-size:1rem;color:#334155}
+h3:first-of-type{margin-top:.5rem}
+p{margin:.5rem 0}
+.note{background:#f0fdf4;border-left:4px solid #10b981;padding:.65rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.75rem 0}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:.65rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.75rem 0}
+.meta{color:var(--muted);font-size:.88rem;margin-bottom:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin:.65rem 0}
+th,td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even){background:#fafbfc}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:.8rem}
+code{background:#f1f5f9;padding:.12em .35em;border-radius:3px}
+pre{background:#0f172a;color:#e2e8f0;padding:.85rem 1rem;border-radius:8px;overflow-x:auto;margin:.65rem 0;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+ul,ol{margin:.4rem 0;padding-left:1.4rem}
+li{margin:.25rem 0}
+.badge{display:inline-block;padding:.12em .5em;border-radius:4px;font-size:.72rem;font-weight:600}
+.b-p0{background:var(--p0bg);color:var(--p0)}.b-p1{background:var(--p1bg);color:var(--p1)}.b-p2{background:var(--p2bg);color:var(--p2)}
+.diagram-wrap{overflow:auto;padding:1rem;background:#fafbfc;border-radius:8px;border:1px solid var(--border);margin:.75rem 0}
+.mermaid{display:flex;justify-content:center;min-width:min-content}
+.tree{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:Consolas,monospace;font-size:.82rem;line-height:1.6;overflow-x:auto;white-space:pre}
+.table-card{border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;background:#fefefe}
+.table-card h3{margin-top:0;border-bottom:1px dashed var(--border);padding-bottom:.4rem}
+.table-card .pk{color:#7c3aed;font-size:.85rem;margin-bottom:.5rem}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1rem 2rem 2rem}
+strong{font-weight:600}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <h1>语义注释任务 — 数据探查后端数据库表说明</h1>
+  <p>数据库：<code style="background:rgba(255,255,255,.15);color:#fff">data_detect</code>（PostgreSQL）</p>
+  <p>提取时间：2026-06-03 · 文档定位：字段语义注释通用方法说明（适用于任意已注册数据源下的业务表）</p>
+</header>
+<main>
+
+<section>
+  <h2>1. 任务与数据流概览</h2>
+  <p>语义注释生成<strong>不直接读取业务源库</strong>，而是从数据探查工具的后端元数据库中取数，经脚本加工后输出 Markdown / Excel。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart LR
+  subgraph 业务源库
+    SRC[各发改业务系统源库]
+  end
+  subgraph 探查后端库 data_detect
+    DS[data_sources]
+    DT[datasource_tables]
+    DF[datasource_fields]
+    DQ[data_quality_results]
+    CR[code_field_probe_results]
+    EV[code_field_enum_values]
+    SC[standard_code_info / items]
+  end
+  subgraph 脚本
+    EXP[_export_*_semantic.py]
+    BLD[_build_*_semantic.py]
+  end
+  subgraph 产物
+    MD[字段语义注释.md/xlsx]
+  end
+  SRC -->|元数据同步/质量探查/代码探查| DS
+  DS --> DT --> DF
+  DF --> DQ
+  DF --> CR --> EV
+  SC -.->|码表翻译辅助| BLD
+  DS & DT & DF & DQ & CR & EV --> EXP --> BLD --> MD
+    </pre>
+  </div>
+
+  <h3>1.1 全部已注册数据源</h3>
+  <p>语义注释脚本通过 <code>data_sources.source_id</code> 定位目标系统，再按 <code>source_id + table_name</code> 关联元数据与探查结果。下表为探查库当前全部 ACTIVE 数据源（2026-06-03 统计）：</p>
+  <table>
+    <thead><tr><th>source_id</th><th>数据源名称</th><th>类型</th><th>状态</th><th>同步表数</th><th>同步字段数</th></tr></thead>
+    <tbody>
+      <tr><td><code>DS-20260529-64C42D58</code></td><td>发改-公共资源服务和监管平台</td><td>POSTGRESQL</td><td>ACTIVE</td><td>443</td><td>12,826</td></tr>
+      <tr><td><code>DS-20260413-0C11638D</code></td><td>发改-公共资源交易中心</td><td>POSTGRESQL</td><td>ACTIVE</td><td>134</td><td>6,666</td></tr>
+      <tr><td><code>DS-20260513-F1173D7C</code></td><td>发改-价格综合管理系统</td><td>POSTGRESQL</td><td>ACTIVE</td><td>500</td><td>5,802</td></tr>
+      <tr><td><code>DS-20260526-1131B50E</code></td><td>发改-江西省经济运行监测预警平台</td><td>POSTGRESQL</td><td>ACTIVE</td><td>176</td><td>1,822</td></tr>
+      <tr><td><code>DS-20260428-4A4716A8</code></td><td>发改-评估督导系统</td><td>POSTGRESQL</td><td>ACTIVE</td><td>178</td><td>2,869</td></tr>
+      <tr><td><code>DS-20260415-554C5153</code></td><td>发改-省公共信用平台</td><td>POSTGRESQL</td><td>ACTIVE</td><td>2,155</td><td>35,194</td></tr>
+      <tr><td><code>DS-20260427-827E4348</code></td><td>发改-投资平台归档系统</td><td>POSTGRESQL</td><td>ACTIVE</td><td>184</td><td>2,304</td></tr>
+      <tr><td><code>DS-20260415-8C59AFD7</code></td><td>发改-投资项目全生命周期库</td><td>POSTGRESQL</td><td>ACTIVE</td><td>245</td><td>3,571</td></tr>
+      <tr><td><code>DS-20260419-69641EBF</code></td><td>发改-投资项目审核备子系统</td><td>POSTGRESQL</td><td>ACTIVE</td><td>178</td><td>2,301</td></tr>
+      <tr><td><code>DS-20260403-3F7E888F</code></td><td>发改-投资项目系统库</td><td>POSTGRESQL</td><td>ACTIVE</td><td>184</td><td>2,098</td></tr>
+      <tr><td><code>DS-20260419-B74C1072</code></td><td>发改-投资项目信息管理系统</td><td>POSTGRESQL</td><td>ACTIVE</td><td>208</td><td>2,710</td></tr>
+      <tr><td><code>DS-20260403-B4160994</code></td><td>发改-重大项目调度管理系统库</td><td>POSTGRESQL</td><td>ACTIVE</td><td>760</td><td>5,877</td></tr>
+    </tbody>
+  </table>
+  <div class="note">任意数据源的任意业务表均可按同一方法生成语义注释：在脚本中指定 <code>source_id</code> 与表名清单即可。</div>
+
+  <h3>1.2 探查后端库整体规模（2026-06-03 统计）</h3>
+  <table>
+    <thead><tr><th>后端表</th><th>全库记录量</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>data_sources</code></td><td>12</td><td>已注册数据源</td></tr>
+      <tr><td><code>datasource_tables</code></td><td>5,345</td><td>已同步业务表目录</td></tr>
+      <tr><td><code>datasource_fields</code></td><td>84,040</td><td>已同步字段元数据</td></tr>
+      <tr><td><code>data_quality_results</code></td><td>41,006</td><td>字段质量探查结果（含 sample_data）</td></tr>
+      <tr><td><code>code_field_probe_results</code></td><td>41,400</td><td>代码字段探查结果</td></tr>
+      <tr><td><code>code_field_enum_values</code></td><td>6,196,821+</td><td>枚举值明细（按频次排序）</td></tr>
+      <tr><td><code>table_level_probe_results</code></td><td>1,586</td><td>表级探查（可选参考）</td></tr>
+      <tr><td><code>standard_code_info / standard_code_items</code></td><td>19 / 6,065</td><td>标准码表（辅助翻译）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>2. 核心表清单（直接参与语义注释）</h2>
+  <p>以下 <strong>6 张表</strong> 是语义注释脚本的<strong>必读表</strong>；另 <strong>3 张表</strong> 为辅助/扩展。</p>
+  <table>
+    <thead><tr><th>优先级</th><th>表名</th><th>全库行数</th><th>角色</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>data_sources</code></td><td>12</td><td>数据源注册</td></tr>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>datasource_tables</code></td><td>5,345</td><td>业务表目录</td></tr>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>datasource_fields</code></td><td>84,040</td><td>字段元数据（中文名/类型/描述）</td></tr>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>data_quality_results</code></td><td>41,006</td><td>质量探查 + <strong>样例值</strong></td></tr>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>code_field_probe_results</code></td><td>41,400</td><td>代码字段判定 + 枚举摘要</td></tr>
+      <tr><td><span class="badge b-p0">P0</span></td><td><code>code_field_enum_values</code></td><td>619万+</td><td><strong>枚举值明细</strong>（按频次排序）</td></tr>
+      <tr><td><span class="badge b-p1">P1</span></td><td><code>standard_code_info</code></td><td>19</td><td>标准码表主表</td></tr>
+      <tr><td><span class="badge b-p1">P1</span></td><td><code>standard_code_items</code></td><td>6,065</td><td>标准码表项（code→name）</td></tr>
+      <tr><td><span class="badge b-p1">P1</span></td><td><code>probe_tasks</code></td><td>6,465</td><td>探查任务调度记录</td></tr>
+      <tr><td><span class="badge b-p2">P2</span></td><td><code>table_level_probe_results</code></td><td>1,586</td><td>表级探查（上下文参考，脚本未直接读取）</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><strong>未直接使用：</strong><code>datasource_fields_distinct_values</code>（2,367万行）、<code>code_field_probe_tasks</code>（0 行）、<code>code_field_rules_config</code>（0 行）、<code>table_relations</code>（0 行）。</div>
+</section>
+
+<section>
+  <h2>3. 各表含义与使用方法</h2>
+
+  <div class="table-card">
+    <h3>3.1 data_sources — 数据源注册表</h3>
+    <p class="pk"><strong>含义</strong>：登记各业务系统连接信息与同步状态，是探查体系的顶层入口。<br/><strong>主键</strong>：<code>source_id</code></p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>source_name</code></td><td>数据源中文名（如"发改-公共资源服务和监管平台"）</td></tr>
+        <tr><td><code>source_type</code></td><td>类型（Postgre / MySQL / File 等）</td></tr>
+        <tr><td><code>host / port / database</code></td><td>连接信息</td></tr>
+        <tr><td><code>last_sync_time</code></td><td>最近一次元数据同步时间</td></tr>
+        <tr><td><code>status</code></td><td>ACTIVE / INACTIVE</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>通过 <code>source_id</code> 过滤目标业务系统；</li>
+      <li>输出产物中展示"数据源"列；</li>
+      <li>Excel 系统名 → <code>source_id</code> 映射（见 <code>_process_pending_semantic.py</code> 中 <code>SYSTEM_MAP</code>）。</li>
+    </ul>
+    <p><strong>典型 SQL</strong></p>
+    <pre><code>SELECT source_id, source_name
+FROM data_sources
+WHERE source_name LIKE '%公共资源%';</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.2 datasource_tables — 业务表目录</h3>
+    <p class="pk"><strong>含义</strong>：某数据源下已同步的<strong>表级元数据</strong>，含中文表名、行数、schema 等。<br/><strong>主键</strong>：<code>table_id</code>　<strong>外键</strong>：<code>source_id → data_sources</code></p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>table_name</code></td><td>业务表英文名（与源库一致，如 <code>cg_biaoduaninfo</code>）</td></tr>
+        <tr><td><code>table_name_cn</code></td><td>表中文名（如"标段信息表"）</td></tr>
+        <tr><td><code>row_count</code></td><td>同步时统计的行数</td></tr>
+        <tr><td><code>schema_name</code></td><td>源库 schema</td></tr>
+        <tr><td><code>description</code></td><td>表级描述</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>按 <code>source_id + table_name</code> 定位待注释表；</li>
+      <li>提供<strong>表中文名</strong>写入注释上下文；</li>
+      <li>JOIN 键：<code>datasource_fields.table_id = datasource_tables.table_id</code>。</li>
+    </ul>
+    <pre><code>SELECT t.table_id, t.table_name, t.table_name_cn, t.row_count
+FROM datasource_tables t
+WHERE t.source_id = $1
+  AND lower(t.table_name) = ANY($2);</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.3 datasource_fields — 字段元数据表</h3>
+    <p class="pk"><strong>含义</strong>：每张业务表的<strong>字段级同步元数据</strong>，是语义注释的<strong>字段清单主表</strong>。<br/><strong>主键</strong>：<code>field_id</code>　<strong>外键</strong>：<code>table_id → datasource_tables</code>，<code>source_id → data_sources</code></p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>field_name</code></td><td>字段英文名（必须与源库一致）</td></tr>
+        <tr><td><code>field_name_cn</code></td><td>字段中文名</td></tr>
+        <tr><td><code>data_type</code></td><td>数据类型（如 VARCHAR(50)）</td></tr>
+        <tr><td><code>is_primary_key</code></td><td>是否主键</td></tr>
+        <tr><td><code>position</code></td><td>字段顺序</td></tr>
+        <tr><td><code>description</code></td><td>字段描述（中文名缺失时的兜底）</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>输出列 <strong>字段名</strong>、<strong>字段中文名</strong> 的直接来源；</li>
+      <li><code>COALESCE(field_name_cn, description)</code> 作为标签；</li>
+      <li>按 <code>position</code> 排序保证与源表字段顺序一致。</li>
+    </ul>
+    <pre><code>SELECT f.field_name,
+       COALESCE(NULLIF(TRIM(f.field_name_cn), ''), NULLIF(TRIM(f.description), '')) AS field_name_cn,
+       f.data_type, f.position
+FROM datasource_fields f
+JOIN datasource_tables t ON t.table_id = f.table_id
+WHERE t.source_id = $1 AND t.table_name = $2
+ORDER BY f.position NULLS LAST, f.field_name;</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.4 data_quality_results — 数据质量探查结果</h3>
+    <p class="pk"><strong>含义</strong>：字段级质量探查产出，含完整率、唯一率及<strong>抽样数据</strong>。<br/><strong>主键</strong>：<code>result_id</code>　<strong>外键</strong>：<code>field_id → datasource_fields</code></p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>completeness_rate</code></td><td>完整率（%）</td></tr>
+        <tr><td><code>uniqueness_rate</code></td><td>唯一率（%）</td></tr>
+        <tr><td><code>sample_data</code></td><td><strong>JSON 数组</strong>，字段样例值（语义注释"样例：..."的来源）</td></tr>
+        <tr><td><code>total_count / unique_count</code></td><td>统计基数</td></tr>
+        <tr><td><code>check_time</code></td><td>探查时间（取最新一条）</td></tr>
+        <tr><td><code>check_type</code></td><td>探查类型</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li><code>sample_data</code> 解析后最多取 5 个样例，追加到注释末尾；</li>
+      <li>脚本通过 <code>LATERAL ... ORDER BY check_time DESC LIMIT 1</code> 取最新结果；</li>
+      <li>样例为空时，回退到 <code>code_field_probe_results.enum_samples</code> 或 <code>code_field_enum_values</code>。</li>
+    </ul>
+    <pre><code>SELECT dq.completeness_rate, dq.sample_data
+FROM data_quality_results dq
+WHERE dq.field_id = f.field_id
+ORDER BY dq.check_time DESC NULLS LAST
+LIMIT 1;</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.5 code_field_probe_results — 代码字段探查结果</h3>
+    <p class="pk"><strong>含义</strong>：判定字段是否为<strong>代码型/标志位/标准码表字段</strong>，并给出枚举摘要。<br/><strong>主键</strong>：<code>id</code>（BIGSERIAL）　<strong>关联</strong>：<code>task_id → probe_tasks</code>（可选）</p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>table_name / field_name</code></td><td>业务表/字段（与 datasource 对应，<strong>非 FK</strong>）</td></tr>
+        <tr><td><code>probe_result</code></td><td><code>CODE_FIELD</code> / <code>SUSPECT_CODE_FIELD</code> / <code>NOT_CODE_FIELD</code></td></tr>
+        <tr><td><code>result_sub_type</code></td><td><code>STANDARD_CODE</code> / <code>TRANSLATED_CODE</code> / <code>FLAG_FIELD</code> / <code>FREE_TEXT_FIELD</code> 等</td></tr>
+        <tr><td><code>enum_count</code></td><td>去重枚举值个数</td></tr>
+        <tr><td><code>enum_samples</code></td><td>JSON 枚举样例</td></tr>
+        <tr><td><code>judgment_details</code></td><td>判定依据 JSON</td></tr>
+        <tr><td><code>standard_code_match</code></td><td>与标准码表匹配结果</td></tr>
+        <tr><td><code>probed_at</code></td><td>探查时间</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>决定注释模板：代码字段 → "宜关联标准码表"；标志位 → "通常以 0/1 表示是否"；</li>
+      <li>与 <code>datasource_fields</code> 通过 <code>lower(table_name)+lower(field_name)</code> 关联；</li>
+      <li>同样取 <code>probed_at</code> 最新一条。</li>
+    </ul>
+    <pre><code>SELECT cr.probe_result, cr.result_sub_type, cr.enum_count, cr.enum_samples
+FROM code_field_probe_results cr
+WHERE lower(cr.table_name) = lower(tt.table_name)
+  AND lower(cr.field_name) = lower(f.field_name)
+ORDER BY cr.probed_at DESC NULLS LAST
+LIMIT 1;</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.6 code_field_enum_values — 枚举值明细表</h3>
+    <p class="pk"><strong>含义</strong>：代码字段探查的<strong>全量枚举值分布</strong>，一行一个枚举值。<br/><strong>主键</strong>：<code>id</code>　<strong>外键</strong>：<code>result_id → code_field_probe_results.id</code>（级联删除）</p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>enum_value</code></td><td>枚举值文本</td></tr>
+        <tr><td><code>value_count</code></td><td>出现次数</td></tr>
+        <tr><td><code>value_frequency</code></td><td>频率（%）</td></tr>
+        <tr><td><code>value_type</code></td><td>NUMERIC / LETTER / CHINESE 等</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>JOIN <code>code_field_probe_results</code> 后按 <code>value_frequency DESC</code> 取 Top N；</li>
+      <li>生成注释中的 <strong>"常见取值：A、B、C"</strong>；</li>
+      <li><strong>注意</strong>：该表数据量极大（600 万+），批量导出时查询较慢（约 5 分钟/批）。</li>
+    </ul>
+    <pre><code>SELECT ev.enum_value
+FROM code_field_probe_results cr
+JOIN code_field_enum_values ev ON ev.result_id = cr.id
+WHERE lower(cr.table_name) = lower($1)
+  AND lower(cr.field_name) = lower($2)
+ORDER BY ev.value_frequency DESC NULLS LAST, ev.value_count DESC
+LIMIT 6;</code></pre>
+  </div>
+
+  <div class="table-card">
+    <h3>3.7 standard_code_info / standard_code_items — 标准码表</h3>
+    <p><strong>含义</strong>：平台维护的<strong>标准代码字典</strong>（如项目类型、建设性质、行政区划等）。</p>
+    <table>
+      <thead><tr><th>表</th><th>主键</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>standard_code_info</code></td><td><code>code_table_id</code></td><td>码表定义（code_name=类型名）</td></tr>
+        <tr><td><code>standard_code_items</code></td><td><code>id</code></td><td>码值项（code_value + code_name）</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong></p>
+    <ul>
+      <li>间接使用：先由 <code>_build_cg_enum_map.mjs</code> 生成 <code>cg_ggjy_enum_map.json</code>；</li>
+      <li>构建脚本 <code>_build_ggfwjg_semantic.py</code> 读取该 JSON，补充 <strong>"常见取值"</strong>；</li>
+      <li>适用于公共资源交易域的标准码字段（如 <code>zhaobiaofangshi</code>、<code>projectjiaoyitype</code>）。</li>
+    </ul>
+  </div>
+
+  <div class="table-card">
+    <h3>3.8 probe_tasks — 探查任务表</h3>
+    <p class="pk"><strong>含义</strong>：统一任务调度表，<code>task_type</code> 区分质量探查、代码探查、表级探查等。<br/><strong>主键</strong>：<code>task_id</code></p>
+    <table>
+      <thead><tr><th>关键字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>task_type</code></td><td><code>code_field</code> / <code>quality</code> / <code>table_level</code> 等</td></tr>
+        <tr><td><code>source_id / table_id</code></td><td>探查范围</td></tr>
+        <tr><td><code>status</code></td><td>PENDING / RUNNING / COMPLETED / FAILED</td></tr>
+        <tr><td><code>results</code></td><td>任务结果 JSON</td></tr>
+      </tbody>
+    </table>
+    <p><strong>语义注释中的用法</strong>：不直接读取；通过 <code>code_field_probe_results.task_id</code> 间接关联，用于追溯探查批次。</p>
+  </div>
+
+  <div class="table-card">
+    <h3>3.9 table_level_probe_results — 表级探查结果（参考）</h3>
+    <p><strong>含义</strong>：表粒度 AI/规则探查，含表类型（FACT/DIM）、生命周期、质量摘要、analysis_report 等。</p>
+    <p><strong>语义注释中的用法</strong>：本次语义注释脚本<strong>未直接读取</strong>；在 ER 分析、物理模型设计等任务中使用，可为后续增强注释提供表级业务定位参考。</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. 表间关联关系</h2>
+  <div class="tree">data_sources (source_id)
+    │
+    ├── datasource_tables (table_id, source_id)
+    │       │
+    │       └── datasource_fields (field_id, table_id, source_id)
+    │               │
+    │               ├── data_quality_results (field_id) ── sample_data
+    │               │
+    │               └── [逻辑关联] code_field_probe_results (table_name, field_name)
+    │                       │
+    │                       └── code_field_enum_values (result_id)
+    │
+    ├── probe_tasks (source_id, table_id)
+    └── table_level_probe_results (source_id, table_id)</div>
+  <div class="note"><code>code_field_probe_results</code> 与 <code>datasource_fields</code> 之间<strong>无物理外键</strong>，通过表名+字段名（忽略大小写）逻辑关联。</div>
+</section>
+
+<section>
+  <h2>5. 脚本与产物对照</h2>
+  <table>
+    <thead><tr><th>脚本</th><th>读取的后端表</th><th>产物</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>_export_ggfwjg_semantic.py</code></td>
+        <td>data_sources, datasource_tables, datasource_fields, data_quality_results, code_field_probe_results, code_field_enum_values</td>
+        <td><code>_semantic_export_ggfwjg.json</code></td>
+      </tr>
+      <tr>
+        <td><code>_build_ggfwjg_semantic.py</code></td>
+        <td>上述 JSON + cg_ggjy_enum_map.json</td>
+        <td>发改-公共资源…-字段语义注释.md/xlsx/csv</td>
+      </tr>
+      <tr>
+        <td><code>_process_pending_semantic.py</code></td>
+        <td>同上（多源）</td>
+        <td>系统与表-待语义注释处理.xlsx → sheet「字段语义注释」</td>
+      </tr>
+      <tr>
+        <td><code>_extract_semantic_backend_tables.py</code></td>
+        <td>information_schema + 统计</td>
+        <td><code>_semantic_backend_db_extract.json</code></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. 复现与提取命令</h2>
+  <pre><code>cd "d:\Thinvent\02_DataDetection_V\02_DataDetection"
+
+# 提取后端表结构统计
+D:\Anaconda\python.exe scripts\_extract_semantic_backend_tables.py
+
+# 重新跑语义注释（公共资源 62 表）
+D:\Anaconda\python.exe scripts\_export_ggfwjg_semantic.py
+D:\Anaconda\python.exe scripts\_build_ggfwjg_semantic.py
+
+# 重新跑语义注释（系统与表清单 122 表）
+D:\Anaconda\python.exe scripts\_process_pending_semantic.py</code></pre>
+  <p class="meta">结构明细 JSON：<code>output/table_field_comments/_semantic_backend_db_extract.json</code></p>
+</section>
+
+<section>
+  <h2>7. 使用注意事项</h2>
+  <ol>
+    <li><strong>取最新探查结果</strong>：<code>data_quality_results</code> 与 <code>code_field_probe_results</code> 均可能存在历史多次探查，脚本统一 <code>ORDER BY 时间 DESC LIMIT 1</code>。</li>
+    <li><strong>枚举查询性能</strong>：<code>code_field_enum_values</code> 数据量大，建议按 <code>(source_id, table_name[])</code> 分批查询，或预 LIMIT 每字段 Top 6。</li>
+    <li><strong>表名大小写</strong>：业务源表名存在大写（如 <code>DEPARTMENT</code>）与小写（如 <code>cg_biaoduaninfo</code>）混用，关联时统一 <code>lower()</code> 匹配，输出时保留 <code>datasource_tables.table_name</code> 原值。</li>
+    <li><strong>中文名兜底</strong>：<code>field_name_cn</code> 为空时使用 <code>description</code>；两者皆空则以 <code>field_name</code> 作为标签。</li>
+    <li><strong>码表翻译</strong>：投资/调度域表的标准码匹配率可能低于公共资源域，注释中"常见取值"可能缺失，属正常现象。</li>
+  </ol>
+</section>
+
+</main>
+<footer>数据探查系统 · 字段语义注释方法说明 · 2026-06-03</footer>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
+</body>
+</html>

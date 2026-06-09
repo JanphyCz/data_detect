@@ -1,0 +1,45 @@
+{
+  "reviewer": "cursor-agent",
+  "reviewed_at": "2026-05-27",
+  "run_label": "post-table_rules-rerun",
+  "baseline_run": "2026-05-22-pre-rules",
+  "metrics_delta": {
+    "primary_table_concentration_ratio": { "before": 0.5082, "after": 0.6462 },
+    "p0_issue_count": { "before": 620, "after": 495 },
+    "disputed_primary_count": { "before": 45, "after": 32 },
+    "noise_tables_in_issues": { "before": "productcode,net_set,VOID", "after": "none" }
+  },
+  "verified_improvements": [
+    "xiang_mu_gui_shu_ze_ren_xin_xi_biao -> PROJECT_RECORD_INFO",
+    "xiang_mu_pi_fu_gai_yao_xin_xi_biao -> PROJECT_RECORD_INFO",
+    "xiang_mu_tou_zi_xin_xi_biao -> COM_RESERVE_PLAN_TASK_PROJECT",
+    "bei_an_xiang_mu_bian_geng_qing_kuang_biao -> PROJECT_RECORD_INFO (no productcode)",
+    "ren_fang_yan_shou_xin_xi_biao -> PROJECT_BATCH_SAVE",
+    "xiang_mu_ji_ben_xin_xi_biao (前期) -> DC_PROJECT"
+  ],
+  "new_rulings": [
+    {
+      "entity_code": "jun_gong_yan_shou_bei_an_xin_xi_biao",
+      "entity_cn": "竣工验收备案信息表",
+      "current_primary": "PROJECT_RECORD_INFO",
+      "agent_primary": "PROJECT_RECONNECTION",
+      "action": "change",
+      "confidence": 0.72
+    },
+    {
+      "entity_code": "shi_gong_zhao_biao_gong_gao_xin_xi_biao",
+      "entity_cn": "施工招标公告信息表",
+      "current_primary": "PROJECT_DOC_INFO",
+      "agent_primary": "PROJECT_DOC_INFO",
+      "action": "keep",
+      "note": "add cg_* tables to noise except explicit procurement entities",
+      "confidence": 0.7
+    }
+  ],
+  "next_rule_todos": [
+    "noise: sys_indicator, screen_production, cg_biaoduan",
+    "field: block cross-table PK/ID when primary is PROJECT_BATCH_SAVE",
+    "override: jun_gong_yan_shou_bei_an -> PROJECT_RECONNECTION",
+    "pk_placeholder_penalty: 0.42 -> 0.52"
+  ]
+}

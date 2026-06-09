@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期-招投中标模型 — ER与血缘</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f8fafc;color:#1e293b;line-height:1.55}
+header{background:linear-gradient(135deg,#0f766e,#1e40af);color:#fff;padding:1.5rem 2rem}
+main{max-width:1520px;margin:0 auto;padding:1.5rem 2.5rem 3rem}
+@media(min-width:1600px){
+  main{max-width:1680px;padding:1.75rem 3rem 3rem}
+}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+h2{font-size:1.15rem;border-bottom:2px solid #e2e8f0;padding-bottom:.4rem}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;margin-top:.75rem}
+.diagram-wrap.fit-chart{display:flex;justify-content:center;align-items:flex-start;min-height:154px}
+.diagram-wrap.fit-chart .mermaid{width:100%;max-width:924px;margin:0 auto}
+.diagram-wrap.fit-chart svg{max-width:100%!important;height:auto!important}
+.diagram-wrap.fit-chart .nodeLabel,.diagram-wrap.fit-chart .edgeLabel{font-size:11px!important}
+.diagram-wrap.fit-chart .cluster-label{font-size:10px!important}
+@media(min-width:1600px){
+  .diagram-wrap.fit-chart .mermaid{max-width:980px}
+  .diagram-wrap.fit-chart .nodeLabel,.diagram-wrap.fit-chart .edgeLabel{font-size:11px!important}
+  .diagram-wrap.fit-chart .cluster-label{font-size:11px!important}
+}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid #e2e8f0;padding:.45rem .6rem}
+th{background:#f1f5f9}
+code{background:#f1f5f9;padding:.1em .3em;border-radius:3px;font-size:.8em}
+.note{font-size:.85rem;color:#64748b;margin-top:.5rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期-招投中标模型 — ODS/DWD 血缘与 ER</h1>
+  <p>前缀 ods_xmqsmzq_ / dwd_xmqsmzq_ · 数据源：发改-公共资源交易中心 · DWD 统一项目+标段粒度</p>
+  <p style="margin-top:.75rem;font-size:.9rem;background:rgba(255,255,255,.15);padding:.5rem .75rem;border-radius:6px">
+    完整版（现状、分析过程、SRC 血缘、ODS/DWD ER、全部附件）：<a href="项目全生命周期数据集-招投中标模型-综合报告.html" style="color:#fef08a">项目全生命周期数据集-招投中标模型-综合报告.html</a>
+  </p>
+</header>
+<main>
+<section>
+  <h2>1. ODS 至 DWD 血缘总览</h2>
+  <p class="note">项目标段基础信息仅保留 <code>dwd_xmqsmzq_xmbdjbxxb</code>；其余宽表均以 <code>biaoduanguid</code> 关联项目+标段维度。</p>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px', 'fontFamily': 'PingFang SC, Microsoft YaHei, sans-serif'}, 'flowchart': {'nodeSpacing': 39, 'rankSpacing': 18, 'padding': 14, 'curve': 'basis'}}}%%
+flowchart LR
+    subgraph ODS["ODS 来源（三列）"]
+        direction LR
+        subgraph OC1["码表与枢纽"]
+            direction TB
+            MAP["码表 mapping"]
+            CORE["枢纽 3表&lt;br/&gt;projectinfo·biaoduaninfo·chubufabao"]
+        end
+        subgraph OC2["招标与投标"]
+            direction TB
+            ZB["招标 5表&lt;br/&gt;gg·file·桥接×2·澄清"]
+            TB["投标 2表&lt;br/&gt;toubiao·multi"]
+        end
+        subgraph OC3["评标与中标"]
+            direction TB
+            KP["评标 3表&lt;br/&gt;kaipingbiao·评委×2"]
+            WIN["中标 6表&lt;br/&gt;detail·gs·tzs·jieguo等"]
+        end
+    end
+    subgraph DWD["DWD 宽表 ×6（两列）"]
+        direction LR
+        subgraph DC1[" "]
+            direction TB
+            D1["xmbdjbxxb&lt;br/&gt;项目标段基本信息"]
+            D2["zbggwjxxkb&lt;br/&gt;招标公告文件"]
+            D3["tbxxkb&lt;br/&gt;投标报名"]
+        end
+        subgraph DC2[" "]
+            direction TB
+            D4["kpbjgxxkb&lt;br/&gt;开评标结果"]
+            D5["zbgsmxkb&lt;br/&gt;中标公示明细"]
+            D6["zbtzsjgkb&lt;br/&gt;中标通知书"]
+        end
+    end
+    CORE --> D1
+    MAP -.-> D1
+    CORE --> D2
+    ZB --> D2
+    MAP -.-> D2
+    CORE --> D3
+    TB --> D3
+    CORE --> D4
+    KP --> D4
+    CORE --> D5
+    WIN --> D5
+    CORE --> D6
+    WIN --> D6
+    D1 -.->|biaoduanguid 逻辑关联| DC2
+    style D1 fill:#fef3c7,stroke:#d97706
+    style MAP fill:#ede9fe,stroke:#7c3aed
+    </pre>
+  </div>
+  <p class="note">适配 1920×1080：全宽约 1400px 展示，六张 DWD 经 <code>biaoduanguid</code> 与枢纽表 <code>xmbdjbxxb</code> 关联。</p>
+</section>
+<section>
+  <h2>2. DWD 宽表 ER（项目+标段枢纽）</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmbdjbxxb {
+        string biaoduanguid PK
+        string projectguid FK
+        string project_code
+        string biaoduanno
+        string projectno
+    }
+    dwd_zbggwjxxkb {
+        string biaoduanguid PK
+        string projectguid FK
+        string project_code
+        string biaoduan_no
+    }
+    dwd_tbxxkb {
+        string biaoduanguid FK
+        string projectguid FK
+        string danweiguid
+    }
+    dwd_kpbjgxxkb {
+        string biaoduanguid PK
+        string projectguid FK
+        string project_code
+    }
+    dwd_zbgsmxkb {
+        string biaoduanguid PK
+        string projectguid FK
+        string iszhongbiao
+    }
+    dwd_zbtzsjgkb {
+        string biaoduanguid FK
+        string projectguid FK
+        string danweiguid
+    }
+    dwd_xmbdjbxxb ||--o| dwd_zbggwjxxkb : biaoduanguid
+    dwd_xmbdjbxxb ||--o{ dwd_tbxxkb : biaoduanguid
+    dwd_xmbdjbxxb ||--o| dwd_kpbjgxxkb : biaoduanguid
+    dwd_xmbdjbxxb ||--o| dwd_zbgsmxkb : biaoduanguid
+    dwd_xmbdjbxxb ||--o{ dwd_zbtzsjgkb : biaoduanguid
+    </pre>
+  </div>
+</section>
+<section>
+  <h2>3. DWD 宽表清单</h2>
+  <table>
+    <thead><tr><th>表名</th><th>中文名</th><th>阶段</th><th>颗粒度</th><th>项目+标段键</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>dwd_xmqsmzq_xmbdjbxxb</code></td>
+        <td>项目标段基本信息表</td>
+        <td>招标准备</td>
+        <td>biaoduanguid（1 行/标段）</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduanno, projectno</td>
+      </tr>
+      <tr>
+        <td><code>dwd_xmqsmzq_zbggwjxxkb</code></td>
+        <td>招标公告文件宽表</td>
+        <td>招标</td>
+        <td>biaoduanguid</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduan_no, project_no</td>
+      </tr>
+      <tr>
+        <td><code>dwd_xmqsmzq_tbxxkb</code></td>
+        <td>投标报名宽表</td>
+        <td>投标</td>
+        <td>biaoduanguid + danweiguid</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduan_no, project_no</td>
+      </tr>
+      <tr>
+        <td><code>dwd_xmqsmzq_kpbjgxxkb</code></td>
+        <td>开评标结果宽表</td>
+        <td>评标</td>
+        <td>biaoduanguid</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduan_no, project_no</td>
+      </tr>
+      <tr>
+        <td><code>dwd_xmqsmzq_zbgsmxkb</code></td>
+        <td>中标公示明细宽表</td>
+        <td>中标</td>
+        <td>biaoduanguid（每标段最新中标明细）</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduan_no, iszhongbiao=1</td>
+      </tr>
+      <tr>
+        <td><code>dwd_xmqsmzq_zbtzsjgkb</code></td>
+        <td>中标通知书结果宽表</td>
+        <td>中标</td>
+        <td>biaoduanguid + danweiguid</td>
+        <td>projectguid, biaoduanguid, project_code, biaoduan_no, project_no</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>4. 相关文档</h2>
+  <ul>
+    <li><a href="项目全生命周期-招投中标模型-物理模型设计.md">物理模型设计.md</a></li>
+    <li><a href="项目全生命周期-招投中标模型-加工规则.sql">加工规则.sql</a></li>
+    <li><a href="项目全生命周期-招投中标模型-DWD物理模型DDL.sql">DWD物理模型DDL.sql</a></li>
+    <li><a href="config/cg_ggjy_enum_map.yaml">码表 cg_ggjy_enum_map.yaml</a></li>
+  </ul>
+</section>
+</main>
+<script>
+mermaid.initialize({
+  startOnLoad:true,
+  securityLevel:'loose',
+  themeVariables:{fontSize:'11px',fontFamily:'PingFang SC, Microsoft YaHei, sans-serif'},
+  flowchart:{useMaxWidth:false,htmlLabels:true,nodeSpacing:35,rankSpacing:20},
+  er:{useMaxWidth:true,fontSize:10}
+});
+</script>
+</body>
+</html>

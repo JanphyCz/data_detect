@@ -1,0 +1,7 @@
+# 物理模型设计 Skill — 本仓库绑定（lifecycle-fgw 样例）
+# Skill 路径: ~/.cursor/skills/physical-model-design/
+
+project_root: "D:/Thinvent/02_DataDetection_V/02_DataDetection"
+model_pack: "lifecycle-fgw"
+pipeline_dir: "{project_root}/output/physical_mapping"
+domain_profile: "{project_root}/config/domain-profile.lifecycle-fgw.yaml"

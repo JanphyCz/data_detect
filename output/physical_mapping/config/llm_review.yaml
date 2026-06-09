@@ -1,0 +1,40 @@
+# 默认关闭：深度复核请用 Cursor Agent + output/物理模型映射-Agent复核包.md
+# 仅批处理无人值守时配合 run_mapping.py --use-external-llm 开启
+enabled: false
+skip_if_no_api_key: true
+timeout_sec: 120
+temperature: 0.1
+max_table_cards: 60
+max_entity_disputes: 20
+max_field_corrections: 80
+apply_correction_min_confidence: 0.82
+
+prompts:
+  table_card: |
+    你是发改投资项目数据治理专家。根据以下物理表探查摘要，输出严格JSON（不要markdown）：
+    {"business_role":"一句话业务定位","recommended_stages":["阶段名"],"is_hub_candidate":true/false,"confidence":0-100}
+    表名:{table_name} 中文:{table_name_cn} 行数:{row_count}
+    生命周期:{lifecycle} 业务标签:{business_tags}
+    报告摘要:{report_snippet}
+    字段样例:{field_samples}
+
+  primary_ruling: |
+    你是数据架构师。为逻辑实体选择主数据物理表，必须引用row_count与字段覆盖率数字。输出JSON：
+    {"primary_table_id":"...","reason":"...","confidence":0-100}
+    逻辑实体:{entity_cn} 阶段:{stage} 环节:{link}
+    候选表:{candidates_json}
+
+  field_correction: |
+    你是数据映射专家。在候选中为逻辑字段选择最佳物理字段。输出JSON：
+    {"field_id":"物理field_id或空","table_id":"...","reason":"...","confidence":0-100}
+    逻辑字段:{field_comment} 角色:{semantic_role}
+    实体主表:{primary_table} 候选:{candidates_json}
+
+  review_report: |
+    你是数据治理顾问。根据映射质量统计数据撰写Markdown复核报告（中文），结构：
+    ## 总体结论
+    ## 表级映射合理性
+    ## 字段数据完整性
+    ## 模型变更建议（删除/补充）
+    ## 优先人工复核项（P0）
+    统计数据:{stats_json}

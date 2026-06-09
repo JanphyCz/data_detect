@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期数据集 — 项目调度模型 · 综合报告</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#c2410c;--accent2:#1e3a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:2rem 2.5rem 1.75rem}
+header h1{margin:0 0 .5rem;font-size:1.65rem;font-weight:700}
+header .meta{margin:0;opacity:.92;font-size:.9rem;max-width:960px}
+.layout{display:flex;max-width:1680px;margin:0 auto;gap:0}
+nav.toc{width:230px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--border);padding:1rem .75rem;font-size:.78rem}
+nav.toc a{display:block;padding:.35rem .5rem;color:#334155;text-decoration:none;border-radius:4px}
+nav.toc a:hover{background:#f1f5f9;color:var(--accent)}
+nav.toc .grp{font-weight:700;color:var(--muted);margin:.75rem .5rem .25rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+main{flex:1;min-width:0;padding:1.5rem 2rem 3rem}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h2{margin:0 0 .85rem;font-size:1.2rem;border-bottom:2px solid var(--border);padding-bottom:.45rem}
+h3{margin:1.1rem 0 .5rem;font-size:1rem;color:#334155}
+.note,.warn,.ok{padding:.7rem 1rem;font-size:.86rem;border-radius:0 8px 8px 0;margin:.65rem 0}
+.note{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+.ok{background:#f0fdf4;border-left:4px solid #10b981}
+.stats{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+.stat{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-size:.82rem;min-width:110px}
+.stat b{display:block;font-size:1.25rem;color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.5rem 0}
+th,td{border:1px solid var(--border);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even){background:#fafbfc}
+code{background:#f1f5f9;padding:.12em .35em;border-radius:3px;font-size:.78em;font-family:Consolas,monospace}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;border:1px solid var(--border);margin:.75rem 0}
+.diagram-wrap.fit-chart .mermaid{max-width:900px;margin:0 auto}
+.badge{display:inline-block;padding:.12em .5em;border-radius:4px;font-size:.68rem;font-weight:600;margin-left:.25rem}
+.b-done{background:#dcfce7;color:#166534}.b-p0{background:#ffedd5;color:#9a3412}.b-p1{background:#e0e7ff;color:#3730a3}
+.b-major{background:#ffedd5;color:#9a3412}.b-large{background:#dbeafe;color:#1e40af}.b-share{background:#f3e8ff;color:#6b21a8}
+.timeline{border-left:3px solid var(--border);margin:1rem 0 0 1rem;padding-left:1.25rem}
+.timeline li{margin-bottom:.85rem;font-size:.88rem}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.65rem;margin-top:.75rem}
+.file-card{border:1px solid var(--border);border-radius:8px;padding:.75rem;font-size:.8rem;background:#fafbfc}
+.file-card a{color:var(--accent2);font-weight:600;text-decoration:none}
+.file-card .desc{color:var(--muted);margin-top:.25rem;font-size:.75rem}
+.file-card .tag{display:inline-block;margin-top:.35rem;padding:.1em .4em;background:#e2e8f0;border-radius:3px;font-size:.68rem}
+ol.steps{margin:.5rem 0;padding-left:1.25rem;font-size:.88rem}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1.5rem}
+@media(max-width:960px){.layout{flex-direction:column}nav.toc{width:100%;height:auto;position:relative}}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期数据集 — 项目调度模型 · 综合报告（全量）</h1>
+  <p class="meta">
+    逻辑域：项目全生命周期 · 建设实施-项目调度<br/>
+    数据源：<strong>发改-重大项目调度管理系统库</strong>（<code>DS-20260403-B4160994</code>，源 schema <code>ZDK_SC</code>）<br/>
+    分层：<code>SRC/ZDK_SC</code> → <code>ods_tdld.*</code> → <code>ods.ods_xmqsmzq_*</code> → <code>dwd.dwd_xmqsmzq_*</code> · 生成日期 2026-06-03
+  </p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="grp">概览</div>
+  <a href="#status">1. 整体现状</a>
+  <a href="#process">2. 分析过程</a>
+  <a href="#src-etl">2.1 全层抽取更新策略</a>
+  <a href="#etl-glossary" style="padding-left:1.1rem">2.1.0 术语说明</a>
+  <a href="#lineage">3. 三层血缘</a>
+  <div class="grp">ER 图（全量）</div>
+  <a href="#er-src">4. 源库 SRC ER</a>
+  <a href="#er-src-p1">4.1 源库扩展表 P1</a>
+  <a href="#er-ods">5. ODS 模型 ER</a>
+  <a href="#er-dwd">6. DWD 模型 ER</a>
+  <a href="#er-ods-dwd">7. ODS→DWD 血缘</a>
+  <div class="grp">交付</div>
+  <a href="#etl">8. 加工与落地</a>
+  <a href="#files">9. 附件与链接</a>
+</nav>
+
+<main>
+
+<section id="status">
+  <h2>1. 整体现状</h2>
+  <div class="ok">按 dataset-model-design 技能完成 Phase 0～5、7 交付：物理模型设计、加工 SQL、ODS+DWD DDL、抽取更新策略（G13/G14）、枚举/元数据审计；本报告为 Phase 7 全量 HTML（含重大+大中型双主体 SRC/ODS/DWD ER + §2.1 SRC 复核）。</div>
+  <div class="stats">
+    <div class="stat"><b>760</b> 源库登记表示例</div>
+    <div class="stat"><b>59</b> 调度相关表圈定</div>
+    <div class="stat"><b>9</b> 张 ODS 贴源 P0</div>
+    <div class="stat"><b>2</b> 张 DWD 宽表</div>
+    <div class="stat"><b>2</b> 业务主体</div>
+    <div class="stat"><b>0</b> DWD 无效 ODS 引用</div>
+  </div>
+
+  <h3>1.1 分层交付物</h3>
+  <table>
+    <thead><tr><th>层级</th><th>命名</th><th>规模</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SRC</strong></td><td><code>ZDK_SC.COM_*</code></td><td>调度域 59 表（探查圈定）</td><td><span class="badge b-done">已探查</span></td></tr>
+      <tr><td><strong>同步</strong></td><td><code>ods_tdld.ods_tdld_*</code></td><td>P0 九表 1:1</td><td><span class="badge b-done">规则就绪</span></td></tr>
+      <tr><td><strong>ODS</strong></td><td><code>ods.ods_xmqsmzq_*</code></td><td>9 贴源 + 共用码表</td><td><span class="badge b-done">规则就绪</span></td></tr>
+      <tr><td><strong>DWD</strong></td><td><code>dwd.dwd_xmqsmzq_*</code></td><td>2 张调度宽表</td><td><span class="badge b-done">规则+DDL</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 双主体 DWD 一览</h3>
+  <table>
+    <thead><tr><th>DWD 表</th><th>中文名</th><th>主体</th><th>颗粒度</th><th>当前+历史</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>dwd.dwd_xmqsmzq_zdxmddxxkb</code></td>
+        <td>重大项目调度信息宽表</td>
+        <td><span class="badge b-major">重大项目</span>（省重点 POINT）</td>
+        <td><code>project_id</code> + <code>dispatch_period_no</code></td>
+        <td>IMPL_POINT + HISTORY_POINT，经任务桥表取期次</td>
+      </tr>
+      <tr>
+        <td><code>dwd.dwd_xmqsmzq_dzxxmddxxkb</code></td>
+        <td>大中型项目调度信息宽表</td>
+        <td><span class="badge b-large">大中型</span>（MAJOR_PLAN）</td>
+        <td>同上</td>
+        <td>IMPL_MAJOR + HISTORY_LARGE/MAJOR（sql-3 验证链）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 核心设计决策</h3>
+  <ul style="font-size:.88rem;padding-left:1.2rem">
+    <li><strong>表名 MAJOR ≠ 重大项目</strong>：<code>IMPL_MAJOR</code> / <code>HISTORY_MAJOR</code> 为调度「主表/明细」，重大项目业务用 <code>*_POINT*</code>。</li>
+    <li><strong>每月一条调度</strong>：期次字段 <code>TASK_NUMBER</code>（YYYYMM）；源表多版本，DWD 用 <code>ROW_NUMBER</code> 去重，<strong>当前段优先</strong>。</li>
+    <li><strong>任务关联</strong>：仅 <code>TASK_ISSUED_ID = COM_DISPATCH_TASK_ISSUED.ID</code>；禁止 <code>TASK_NUMBER</code> JOIN（探查唯一率 0.01%～36%）。</li>
+    <li><strong>跨域键</strong>：<code>source_project_id</code> 对接储备/赋码（非调度 JOIN）；调度事实 <code>project_id</code> 对齐计划表 <code>id</code>（dfdv 验证 B 侧 100%）。</li>
+    <li><strong>码表共用</strong>：与招投中标域共用 <code>ods.ods_xmqsmzq_code_field_mapping</code>（§1.5 全量刷新）。</li>
+  </ul>
+</section>
+
+<section id="process">
+  <h2>2. 分析过程</h2>
+  <ol class="timeline">
+    <li><strong>源库圈定</strong> — 在 data_detect 绑定 <code>DS-20260403-B4160994</code>，筛选表名/中文名含「调度」及 POINT/MAJOR_PLAN 等，共 <strong>59</strong> 张相关表；P0 九表纳入 ODS/DWD。</li>
+    <li><strong>大中型 ER 验证</strong> — 导出 <code>proj_dispatch_model/data/dispatch_er_probe_export.json</code>，编写 <a href="../proj_dispatch_model/docs/dispatch_er_diagram_verified.md">dispatch_er_diagram_verified.md</a> 与 <a href="../proj_dispatch_model/sql/sql-3_dispatch_refactored.sql">sql-3</a>。</li>
+    <li><strong>重大链补探</strong> — <code>point_dispatch_probe.json</code> 确认 POINT 结构；<code>point_join_overlap_dfdv.json</code>（<code>datasource_fields_distinct_values</code>）裁定 <code>PROJECT_ID = PLAN.ID</code>。</li>
+    <li><strong>粒度决策</strong> — 按「重大项目 / 大中型项目」拆 2 张 DWD；颗粒度 <code>project_id + dispatch_period_no</code>，写入 <a href="config/dispatch_enum_map.yaml">dispatch_enum_map.yaml</a>。</li>
+    <li><strong>物理模型与 ETL</strong> — <a href="项目全生命周期-项目调度模型-物理模型设计.md">物理模型设计.md</a>、<a href="项目全生命周期-项目调度模型-加工规则.sql">加工规则.sql</a>、<a href="项目全生命周期-项目调度模型-物理模型DDL.sql">物理模型 DDL（ODS+DWD）</a>。</li>
+    <li><strong>元数据审计</strong> — <a href="config/dwd_field_metadata_audit.md">dwd_field_metadata_audit.md</a>（无效引用 0）。</li>
+    <li><strong>抽取更新策略</strong> — <a href="项目全生命周期-项目调度模型-模型表数据抽取更新策略.md">模型表数据抽取更新策略.md</a>；全层初判见 §2.1 与 <a href="config/etl_refresh_strategy.yaml">etl_refresh_strategy.yaml</a>。</li>
+    <li><strong>本报告</strong> — 全量 SRC/ODS/DWD ER 与血缘 HTML（Phase 7）。</li>
+  </ol>
+  <div class="warn"><strong>待环境落地：</strong>§2.1 初判已给出；跑批前建议 SRC 复核覆盖终判 → DDL → ods_tdld → §1/§1.5/§2 → §3 颗粒度校验。</div>
+</section>
+
+<section id="src-etl">
+  <h2>2.1 全层抽取更新策略（探查初判 + 现网对照）</h2>
+  <div class="note">
+    <strong>口径</strong>：<span class="badge b-done">初判</span> = <code>data_detect</code> 探查（<code>final_table_type</code>、行数、<code>update_time</code>）+ 表语义 + DWD 加工目标；<span class="badge b-p1">终判</span> = R01–R05 复核后可覆盖初判；<span class="badge b-p0">现网</span> = 当前 <a href="项目全生命周期-项目调度模型-加工规则.sql">加工规则.sql</a> 实际写法。
+    机读全表：<a href="config/etl_refresh_strategy.yaml">etl_refresh_strategy.yaml</a> · 字段级规则：<a href="config/load_mode_specs.yaml">load_mode_specs.yaml</a>（<code>python scripts/_export_etl_refresh_strategy.py</code> 可重生成）。
+  </div>
+
+  <h3 id="etl-glossary">2.1.0 术语说明</h3>
+  <p style="font-size:.86rem;margin:.4rem 0 .6rem">本节解释 §2.1 表格与徽章中的专用术语。报告中使用 <strong>现网</strong>（非「初网」），指当前已提交的加工 SQL 写法。</p>
+
+  <h4 style="font-size:.92rem;margin:1rem 0 .4rem;color:#334155">判定阶段：初判、终判、现网</h4>
+  <table>
+    <thead><tr><th>术语</th><th>含义</th><th>本域示例</th></tr></thead>
+    <tbody>
+      <tr><td><strong>初判</strong></td><td>尚未执行 R01–R05 复核前，根据探查库元数据（<code>final_table_type</code>、行数、是否有 <code>update_time</code>）+ 表业务语义 + DWD 加工方式推导的 <code>load_mode</code> 建议值。</td><td>如计划表初判 <code>merge_upsert</code>、历史期次表初判 <code>versioned_upsert</code>。</td></tr>
+      <tr><td><strong>终判</strong></td><td>在 <code>ods_tdld</code> 上跑完复核 SQL / 脚本后填写的正式 <code>src_load_mode_final</code>；<strong>可覆盖初判</strong>，作为生产跑批依据。</td><td>表中「待复核」表示终判尚未填写。</td></tr>
+      <tr><td><strong>现网</strong></td><td>当前仓库中 <a href="项目全生命周期-项目调度模型-加工规则.sql">加工规则.sql</a> 已实现的加载方式（与目标策略对比，标出改造缺口）。</td><td>ODS §1 多为 <code>append_only</code>（仅 INSERT、不清空）；码表 §1.5 已为 <code>full_replace</code>。</td></tr>
+    </tbody>
+  </table>
+
+  <h4 style="font-size:.92rem;margin:1rem 0 .4rem;color:#334155">键与水位的字段策略</h4>
+  <table>
+    <thead><tr><th>术语</th><th>含义</th><th>与 DDL/加工的关系</th></tr></thead>
+    <tbody>
+      <tr><td><strong>冲突键</strong><br/><code>conflict_key</code></td><td>执行 <code>INSERT … ON CONFLICT (…) DO UPDATE</code> 时用于判断「同一行」的<strong>物理主键列</strong>。本域 ODS 贴源表统一为 <code>id</code>（与 DDL <code>PRIMARY KEY (id)</code> 一致）。</td><td>源端若 <code>id</code> 唯一（R01 通过），则按 <code>id</code> 合并更新；若重复则需改 <code>versioned_upsert</code> 或清洗。</td></tr>
+      <tr><td><strong>业务键</strong><br/><code>business_key</code></td><td>表达业务粒度的一组列，<strong>不要求</strong>在表内唯一；同一业务键可对应多行（多版本）。用于历史期次表判定与 DWD 去重分区。</td><td>如 <code>(project_id, task_number)</code>：同一项目同一调度期次可有多条 <code>id</code>（修订版本）。DWD 用 <code>ROW_NUMBER() PARTITION BY project_id, dispatch_period_no</code> 保留 1 行。</td></tr>
+      <tr><td><strong>自然键</strong></td><td>业务上倾向唯一的标识（如 <code>project_id</code>、<code>task_number</code>），<strong>不作</strong> PostgreSQL UPSERT 的冲突键，仅用于 JOIN/探查说明。</td><td>例：当前重大调度表「约 1 行/项目」，但 MERGE 仍按 <code>id</code>；<code>task_number</code> 禁止作表间 JOIN 键（探查唯一率过低）。</td></tr>
+      <tr><td><strong>水位</strong><br/><code>watermark</code></td><td>增量拉取时记录的「已处理进度」，通常取源表 <code>update_time</code> 的最大值（存于 <code>etl.etl_watermark</code>）。下一批只拉 <code>update_time &gt; 上次水位</code> 的行。</td><td>同秒多行时用 <code>id</code> 作断点（<code>last_max_id</code>），避免漏数。R03 要求 <code>update_time</code> 空值率 &lt;1% 才可靠使用水位增量。</td></tr>
+      <tr><td><strong>etl_time</strong></td><td>ODS/DWD 加工时写入的贴源/加工时间戳，<strong>不参与</strong>冲突判断与水位计算。</td><td>每次 UPSERT 或 INSERT 时设为 <code>CURRENT_TIMESTAMP</code>。</td></tr>
+    </tbody>
+  </table>
+
+  <h4 style="font-size:.92rem;margin:1rem 0 .4rem;color:#334155">初判 load_mode 类型对比（如何选择）</h4>
+  <table>
+    <thead><tr><th>load_mode</th><th>适用场景</th><th>源数据假设</th><th>与另类型的区别</th></tr></thead>
+    <tbody>
+      <tr><td><code>full_replace</code></td><td>维表码表、历史多版本贴源（ODS 保留全版本）、DWD 宽表</td><td>每批可整表重载；或表不大、逻辑简单</td><td><strong>清空再灌</strong>（<code>TRUNCATE + INSERT</code>），不按行合并；不做水位。与 merge/增量根本不同。</td></tr>
+      <tr><td><code>merge_upsert</code></td><td>计划/任务等<strong>维表</strong>，<code>id</code> 稳定且一行一 id</td><td><code>id</code> 唯一；行内容会变（<code>update_time</code> 推进）</td><td>每批可读全表或变更集，按 <strong>冲突键 id</strong> 覆盖更新。比增量更常全量读源；比 append 能<strong>改正历史行</strong>。不做业务键多版本删除。</td></tr>
+      <tr><td><code>incremental_watermark</code></td><td>行数大、持续追加/修改的<strong>事实表</strong>（当前调度、下发桥表等）</td><td><code>id</code> 唯一；<code>update_time</code> 可靠且水位单调（R03/R04）</td><td>只拉<strong>水位之后</strong>的行再 UPSERT，省 IO。与 merge 区别在<strong>必须维护水位</strong>；与 versioned 区别在<strong>不按业务键删多版本</strong>（一 id 一行）。</td></tr>
+      <tr><td><code>versioned_upsert</code></td><td>同一业务键多行版本（历史期次调度）</td><td><code>(project_id, task_number)</code> 重复；多 <code>id</code> 共存</td><td>按<strong>业务键</strong>批量替换该键下全部版本，而非单 <code>id</code> MERGE。ODS 初判常为 <code>full_replace</code> 全量贴源；<strong>去重在 DWD</strong>。</td></tr>
+      <tr><td><code>append_only</code></td><td>复核证实源表<strong>只增不改</strong>（R02）</td><td>新 <code>id</code> 不断出现，旧 <code>id</code> 不变</td><td>仅 INSERT 新 id，<strong>不更新</strong>已有行。现网 ODS §1 行为接近此模式但无防重，易重复。初判少用，多作 R02 备选。</td></tr>
+    </tbody>
+  </table>
+  <div class="ok" style="font-size:.84rem"><strong>记忆要点</strong>：冲突键管「一行怎么并」（物理 <code>id</code>）；业务键管「一期几条版本」（期次）；水位管「本批从哪拉」（<code>update_time</code>）；现网管「今天 SQL 怎么写」；初判/终判管「建议 vs 裁定」。</div>
+
+  <h3>通用模式（非 full_replace）</h3>
+  <table>
+    <thead><tr><th>load_mode</th><th>冲突/业务键</th><th>水位</th><th>更新规则摘要</th></tr></thead>
+    <tbody>
+      <tr><td><code>merge_upsert</code></td><td>冲突键 <code>id</code></td><td><code>update_time</code>（可选拉取）</td><td><code>ON CONFLICT (id) DO UPDATE</code> 全业务列 + <code>etl_time</code>；<code>WHERE EXCLUDED.update_time &gt;= TARGET.update_time</code></td></tr>
+      <tr><td><code>incremental_watermark</code></td><td>冲突键 <code>id</code></td><td><code>update_time &gt; :last_wm</code>（同秒断点 <code>id</code>）</td><td>先按水位读 ods_tdld，再 UPSERT 入 ODS；批后写 <code>etl.etl_watermark</code></td></tr>
+      <tr><td><code>versioned_upsert</code></td><td><code>(project_id, task_number)</code></td><td><code>update_time</code> delta 键</td><td>触及业务键 DELETE 全版本 → INSERT 源中该键全部行；DWD 再 ROW_NUMBER 取最新</td></tr>
+      <tr><td><code>append_only</code></td><td><code>id</code></td><td>—</td><td><code>INSERT … WHERE NOT EXISTS (id)</code>（R02 仅增备选）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>SRC 层（ods_tdld · 9 张 P0）</h3>
+  <table>
+    <thead><tr><th>源表</th><th>初判</th><th>更新规则（字段策略）</th><th>终判</th></tr></thead>
+    <tbody>
+      <tr><td>COM_POINT_PLAN_TASK_PROJECT</td><td><strong>merge_upsert</strong></td><td>冲突键 <code>id</code>；水位 <code>update_time</code>；ON CONFLICT 全列；防回退</td><td>待复核</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_POINT</td><td><strong>merge_upsert</strong></td><td>冲突键 <code>id</code>；自然键 <code>project_id</code> 仅关联用</td><td>待复核</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT</td><td><strong>versioned_upsert</strong></td><td>业务键 <code>(project_id, task_number)</code>；序 <code>update_time DESC, id DESC</code>；delta 键 DELETE+INSERT 全版本</td><td>待复核</td></tr>
+      <tr><td>COM_MAJOR_PLAN_TASK_PROJECT</td><td><strong>merge_upsert</strong></td><td>同维表 merge 模板</td><td>待复核</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_MAJOR</td><td><strong>incremental_watermark</strong></td><td>冲突键 <code>id</code>；<code>update_time &gt; :last_wm</code> 拉取后 UPSERT</td><td>待复核</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE</td><td><strong>incremental_watermark</strong></td><td>冲突键 <code>id</code>；水位增量（历史明细）</td><td>待复核</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR</td><td><strong>versioned_upsert</strong></td><td>同 HISTORY_POINT 业务键局部替换</td><td>待复核</td></tr>
+      <tr><td>COM_DISPATCH_TASK_ISSUED</td><td><strong>merge_upsert</strong></td><td>冲突键 <code>id</code>；禁止 <code>task_number</code> JOIN</td><td>待复核</td></tr>
+      <tr><td>COM_DISPATCH_TASK_ISSUED_PROJECT</td><td><strong>incremental_watermark</strong></td><td>冲突键 <code>id</code>；水位 <code>update_time</code>；FK <code>dispatch_task_issued_id</code></td><td>待复核</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ODS 层（9 张贴源 + 码表）</h3>
+  <table>
+    <thead><tr><th>源表</th><th>初判</th><th>现网</th><th>更新规则（字段策略）</th></tr></thead>
+    <tbody>
+      <tr><td>COM_POINT_PLAN_TASK_PROJECT</td><td><strong>merge_upsert</strong></td><td>append_only</td><td>FROM ods_tdld；<code>ON CONFLICT (id)</code>；刷新 <code>etl_time</code></td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_POINT</td><td><strong>merge_upsert</strong></td><td>append_only</td><td>同上</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT</td><td><strong>full_replace</strong></td><td>append_only</td><td>日批 TRUNCATE+INSERT 全版本；或 <code>(project_id,task_number)</code> 局部替换（见策略 §4.1.3）</td></tr>
+      <tr><td>COM_MAJOR_PLAN_TASK_PROJECT</td><td><strong>merge_upsert</strong></td><td>append_only</td><td>merge 模板</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_MAJOR</td><td><strong>incremental_watermark</strong></td><td>append_only</td><td><code>WHERE update_time &gt; :last_wm</code> → UPSERT <code>id</code>；写 watermark</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE</td><td><strong>incremental_watermark</strong></td><td>append_only</td><td>同 IMPL_MAJOR 增量 UPSERT</td></tr>
+      <tr><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR</td><td><strong>full_replace</strong></td><td>append_only</td><td>全量贴源或同 HISTORY_POINT 键级替换</td></tr>
+      <tr><td>COM_DISPATCH_TASK_ISSUED</td><td><strong>merge_upsert</strong></td><td>append_only</td><td>merge 模板</td></tr>
+      <tr><td>COM_DISPATCH_TASK_ISSUED_PROJECT</td><td><strong>incremental_watermark</strong></td><td>append_only</td><td>水位增量 + UPSERT <code>id</code></td></tr>
+      <tr><td>码表</td><td><strong>full_replace</strong></td><td>full_replace</td><td>§1.5 TRUNCATE；键 <code>field_name, context_field, context_value, code_value</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>DWD 层（2 张宽表）</h3>
+  <table>
+    <thead><tr><th>DWD 表</th><th>中文名</th><th>颗粒度</th><th>初判 load_mode</th><th>现网 §2</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>dwd_xmqsmzq_zdxmddxxkb</code></td><td>重大项目调度宽表</td><td>project_id + dispatch_period_no</td><td><strong>full_replace</strong></td><td>append_only</td><td>TRUNCATE + INSERT；段内/跨段去重</td></tr>
+      <tr><td><code>dwd_xmqsmzq_dzxxmddxxkb</code></td><td>大中型项目调度宽表</td><td>同上</td><td><strong>full_replace</strong></td><td>append_only</td><td>同上</td></tr>
+    </tbody>
+  </table>
+
+  <h3>跑批顺序（初判）</h3>
+  <ol class="steps">
+    <li>维表贴源：<code>POINT_PLAN</code> → <code>MAJOR_PLAN</code> → <code>TASK_ISSUED</code></li>
+    <li>当前事实：<code>IMPL_POINT</code>、<code>IMPL_MAJOR</code></li>
+    <li>历史事实：<code>HISTORY_POINT</code> → <code>HISTORY_LARGE</code> → <code>HISTORY_MAJOR</code> → <code>ISSUED_PROJECT</code></li>
+    <li>码表 §1.5 → DWD §2.1 重大 → §2.2 大中型</li>
+  </ol>
+
+  <h3>复核规则（终判用，可覆盖初判）</h3>
+  <table>
+    <thead><tr><th>规则</th><th>目的</th><th>执行</th></tr></thead>
+    <tbody>
+      <tr><td>R01</td><td>id 唯一</td><td>SQL</td></tr>
+      <tr><td>R02</td><td>行数漂移</td><td><code>_run_src_growth_verify.py</code></td></tr>
+      <tr><td>R03–R05</td><td>水位 / 期次多版本</td><td>SQL（见 <a href="config/src_table_growth_verify_rules.yaml">src_table_growth_verify_rules.yaml</a>）</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.82rem">SQL 模板与逐表 upsert 谓词：<a href="项目全生命周期-项目调度模型-模型表数据抽取更新策略.md">模型表数据抽取更新策略.md</a> §4.1 · <a href="config/load_mode_specs.yaml">load_mode_specs.yaml</a></p>
+</section>
+
+<section id="lineage">
+  <h2>3. 数据血缘：SRC → ODS → DWD</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    subgraph src["SRC · ZDK_SC"]
+        direction LR
+        M["重大 POINT×3"]
+        L["大中型×4"]
+        T["任务 ISSUED×2"]
+    end
+    subgraph sync["ods_tdld"]
+        TD["ods_tdld_*"]
+    end
+    subgraph ods["ods schema"]
+        O9["ods_xmqsmzq_* ×9"]
+        MAP["code_field_mapping"]
+    end
+    subgraph dwd["dwd schema"]
+        D1["zdxmddxxkb"]
+        D2["dzxxmddxxkb"]
+    end
+    STD["public.standard_code_*"]
+    src --> TD
+    TD -->|"§1 贴源"| O9
+    STD -->|"§1.5"| MAP
+    O9 --> D1
+    O9 --> D2
+    MAP -.->|"*_desc"| D1 & D2
+    style D1 fill:#ffedd5,stroke:#c2410c
+    style D2 fill:#dbeafe,stroke:#2563eb
+    style MAP fill:#f3e8ff,stroke:#7c3aed
+    </pre>
+  </div>
+  <h3>3.1 加工执行顺序</h3>
+  <ol class="steps">
+    <li>源表同步至 <code>ods_tdld.ods_tdld_{表名小写}</code>。</li>
+    <li><strong>§1</strong>：9 段 <code>INSERT INTO ods.ods_xmqsmzq_*</code>。</li>
+    <li><strong>§1.5</strong>：<code>TRUNCATE</code> + 刷新 <code>ods.ods_xmqsmzq_code_field_mapping</code>。</li>
+    <li><strong>§2.1</strong>：重大项目 DWD <code>INSERT</code>（全量前 <code>TRUNCATE dwd.dwd_xmqsmzq_zdxmddxxkb</code>）。</li>
+    <li><strong>§2.2</strong>：大中型 DWD <code>INSERT</code>。</li>
+    <li><strong>§3</strong>：颗粒度校验（注释 SQL）。</li>
+  </ol>
+</section>
+
+<section id="er-src">
+  <h2>4. 源库（SRC）业务 ER — 全量双主体</h2>
+  <p style="font-size:.88rem">下图覆盖纳入 DWD 的 P0 主链路；§4.1 列出探查圈定的其余调度相关表（P1 扩展）。</p>
+
+  <h3>4.2 总览</h3>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+flowchart TB
+    subgraph major["重大项目"]
+        PP[POINT_PLAN]
+        IP[IMPL_POINT]
+        HP[HISTORY_POINT]
+    end
+    subgraph large["大中型项目"]
+        MP[MAJOR_PLAN]
+        LG[HISTORY_LARGE]
+        HM[HISTORY_MAJOR]
+        CM[IMPL_MAJOR]
+    end
+    subgraph task["共用任务"]
+        TI[TASK_ISSUED]
+        IPJ[ISSUED_PROJECT]
+    end
+    PP --> IP & HP
+    MP --> LG --> HM
+    MP --> CM
+    HP & CM --> IPJ --> TI
+    HM --> TI
+    style major fill:#fff7ed,stroke:#c2410c
+    style large fill:#eff6ff,stroke:#2563eb
+    </pre>
+  </div>
+
+  <h3>4.3 重大项目链（省重点）</h3>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    COM_POINT_PLAN_TASK_PROJECT {
+        varchar ID PK
+        varchar SOURCE_PROJECT_ID
+        varchar PROJECT_CODE
+    }
+    COM_PROJECT_DISPATCH_IMPL_POINT {
+        varchar ID PK
+        varchar PROJECT_ID
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT {
+        varchar ID PK
+        varchar TASK_NUMBER
+        varchar TASK_ISSUED_ID
+    }
+    COM_POINT_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT : "PLAN.ID=PROJECT_ID"
+    COM_POINT_PLAN_TASK_PROJECT ||--o| COM_PROJECT_DISPATCH_IMPL_POINT : "PLAN.ID=PROJECT_ID"
+    </pre>
+  </div>
+
+  <h3>4.4 大中型项目链（探查验证）</h3>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    COM_MAJOR_PLAN_TASK_PROJECT {
+        varchar ID PK
+        varchar SOURCE_PROJECT_ID
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE {
+        varchar SOURCE_ID UK
+        varchar PROJECT_ID FK
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR {
+        varchar ID PK
+        varchar TASK_ISSUED_ID FK
+        varchar TASK_NUMBER
+    }
+    COM_PROJECT_DISPATCH_IMPL_MAJOR {
+        varchar PROJECT_ID UK
+    }
+    COM_DISPATCH_TASK_ISSUED {
+        varchar ID PK
+    }
+    COM_MAJOR_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE : "1:N"
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE ||--|| COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR : "1:1"
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR }o--|| COM_DISPATCH_TASK_ISSUED : "N:1 ID"
+    COM_MAJOR_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_MAJOR : "1:N"
+    </pre>
+  </div>
+  <p style="font-size:.82rem"><a href="../proj_dispatch_model/docs/dispatch_er_diagram_verified.md">→ 打开探查验证版 ER 说明（JOIN 置信度、禁止 TASK_NUMBER）</a></p>
+</section>
+
+<section id="er-src-p1">
+  <h2>4.1 源库扩展表清单（P1，首版不入 DWD）</h2>
+  <p style="font-size:.88rem">探查库按「DISPATCH/调度/重点/MAJOR_PLAN」圈定 <strong>59</strong> 张表；下表为未纳入 §1 贴源但同属调度域的扩展类型（全量归档）。</p>
+  <table>
+    <thead><tr><th>类型</th><th>代表源表</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>计划调整/历史</td><td><code>COM_*_PLAN_TASK_PROJECT_ADJUST</code>、<code>*_HISTORY</code></td><td>计划侧变更，非调度期次事实</td></tr>
+      <tr><td>专类调度</td><td><code>IMPL_/HISTORY_*_INDUSTRY</code>、<code>*_INFRASTRUCTURE</code>、<code>*_FACILITY</code>、<code>*_CENTRAL</code> 等</td><td>产业/基础设施等专题调度</td></tr>
+      <tr><td>进展快照</td><td><code>COM_PROJECT_DISPATCH_IMPL_LARGE</code></td><td>与 IMPL_MAJOR 并存的进展表，首版不入主链</td></tr>
+      <tr><td>联系人/日志</td><td><code>DISPATCH_CONTACT</code>、<code>DISPATCH_OPERATE_LOG</code></td><td>联系人、操作审计</td></tr>
+      <tr><td>云图/比对</td><td><code>COM_PROJECT_DISPATCH_IMPL_HISTORY</code>、<code>COM_PROJECT_DISPATCH_PROGRESS_COMPARE</code></td><td>云图往期、填报比对</td></tr>
+      <tr><td>任务定义</td><td><code>COM_DISPATCH_TASK</code>、<code>DISPATCH_TASK_STATISTIC</code></td><td>任务模板与统计</td></tr>
+      <tr><td>视图</td><td><code>V_COM_PROJECT_DISPATCH_IMPL_*</code></td><td>与基表同构，ETL 用基表</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="er-ods">
+  <h2>5. ODS 模型层 ER</h2>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+flowchart TB
+    subgraph R1["同步与贴源"]
+        TD["ods_tdld ×9"] -->|§1| ODS["ods_xmqsmzq_* ×9"]
+        STD["standard_code_*"] -->|§1.5| MAP["code_field_mapping"]
+    end
+    subgraph R2["按主体"]
+        direction LR
+        OM["重大 3表"]
+        OL["大中型 4表"]
+        OT["任务 2表"]
+    end
+    ODS --> R2
+    MAP -.-> R2
+    style MAP fill:#f3e8ff,stroke:#7c3aed
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>ODS 表</th><th>源表</th><th>主体</th><th>DWD</th></tr></thead>
+    <tbody>
+      <tr><td><code>ods_xmqsmzq_com_point_plan_task_project</code></td><td>COM_POINT_PLAN_TASK_PROJECT</td><td><span class="badge b-major">重大</span></td><td>zdxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_project_dispatch_impl_point</code></td><td>COM_PROJECT_DISPATCH_IMPL_POINT</td><td><span class="badge b-major">重大</span></td><td>zdxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_project_dispatch_impl_history_point</code></td><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT</td><td><span class="badge b-major">重大</span></td><td>zdxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_major_plan_task_project</code></td><td>COM_MAJOR_PLAN_TASK_PROJECT</td><td><span class="badge b-large">大中型</span></td><td>dzxxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_project_dispatch_impl_major</code></td><td>COM_PROJECT_DISPATCH_IMPL_MAJOR</td><td><span class="badge b-large">大中型</span></td><td>dzxxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_project_dispatch_impl_history_large</code></td><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE</td><td><span class="badge b-large">大中型</span></td><td>dzxxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_project_dispatch_impl_history_major</code></td><td>COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR</td><td><span class="badge b-large">大中型</span></td><td>dzxxmddxxkb</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_dispatch_task_issued</code></td><td>COM_DISPATCH_TASK_ISSUED</td><td><span class="badge b-share">共用</span></td><td>两张 DWD</td></tr>
+      <tr><td><code>ods_xmqsmzq_com_dispatch_task_issued_project</code></td><td>COM_DISPATCH_TASK_ISSUED_PROJECT</td><td><span class="badge b-share">共用</span></td><td>两张 DWD</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="er-dwd">
+  <h2>6. DWD 模型层 ER</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmqsmzq_zdxmddxxkb {
+        varchar project_id PK
+        varchar dispatch_period_no PK
+        varchar source_project_id
+        varchar image_progress
+        varchar dispatch_task_status
+        varchar dispatch_task_status_desc
+    }
+    dwd_xmqsmzq_dzxxmddxxkb {
+        varchar project_id PK
+        varchar dispatch_period_no PK
+        varchar current_period_completed_investment_wan
+        varchar current_period_year_completion_rate
+    }
+    dwd_xmqsmzq_zdxmddxxkb }o--o| dwd_xmqsmzq_dzxxmddxxkb : "source_project_id 逻辑关联"
+    </pre>
+  </div>
+  <p class="note">两表字段结构一致（见 DDL）；<code>project_category</code> 区分「重大项目」「大中型项目」。</p>
+</section>
+
+<section id="er-ods-dwd">
+  <h2>7. ODS → DWD 表级血缘（全量）</h2>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px'}, 'flowchart': {'nodeSpacing': 26, 'rankSpacing': 14}}}%%
+flowchart LR
+    subgraph OM["重大"]
+        O1["point_plan"] --> D1["zdxmddxxkb"]
+        O2["impl_point"] --> D1
+        O3["history_point"] --> D1
+    end
+    subgraph OL["大中型"]
+        O4["major_plan"] --> D2["dzxxmddxxkb"]
+        O5["impl_major"] --> D2
+        O6["history_large"] --> D2
+        O7["history_major"] --> D2
+    end
+    subgraph OT["共用"]
+        O8["task_issued"]
+        O9["issued_project"]
+        MAP["code_mapping"]
+    end
+    O8 & O9 --> D1 & D2
+    MAP -.-> D1 & D2
+    style D1 fill:#ffedd5,stroke:#c2410c
+    style D2 fill:#dbeafe,stroke:#2563eb
+    </pre>
+  </div>
+  <h3>7.1 加工 CTE 数据流</h3>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    H[history_dispatch] --> U[combined UNION ALL]
+    C[current_dispatch] --> U
+    U --> D[deduped 当前优先]
+    D --> OUT[DWD INSERT]
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>DWD</th><th>ODS 来源</th><th>去重键</th></tr></thead>
+    <tbody>
+      <tr><td>zdxmddxxkb</td><td>point_plan + history_point + impl_point + task_issued + issued_project + mapping</td><td>project_id, dispatch_period_no</td></tr>
+      <tr><td>dzxxmddxxkb</td><td>major_plan + history_large + history_major + impl_major + task_* + mapping + invest CTE</td><td>同上</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.82rem">精简交互版：<a href="项目全生命周期-项目调度模型-ER与血缘.html">项目全生命周期-项目调度模型-ER与血缘.html</a></p>
+</section>
+
+<section id="etl">
+  <h2>8. 加工与落地要点</h2>
+  <table>
+    <thead><tr><th>主题</th><th>约定</th></tr></thead>
+    <tbody>
+      <tr><td>Schema</td><td><code>ods_tdld</code>、<code>ods</code>、<code>dwd</code>、<code>public</code>（标准码表）</td></tr>
+      <tr><td>JOIN 键</td><td><code>TASK_ISSUED_ID = COM_DISPATCH_TASK_ISSUED.ID</code>；禁止 <code>TASK_NUMBER</code> 作 JOIN</td></tr>
+      <tr><td>重大调度关联</td><td><code>IMPL_POINT/HISTORY_POINT.PROJECT_ID = POINT_PLAN.ID</code>（dfdv 100%）；<code>SOURCE_PROJECT_ID</code> 仅储备域</td></tr>
+      <tr><td>大中型储备关联</td><td>当前 <code>IMPL_MAJOR.PROJECT_ID = MAJOR_PLAN.SOURCE_PROJECT_ID</code>；历史 <code>PROJECT_ID = MAJOR_PLAN.ID</code></td></tr>
+      <tr><td>大中型当前任务</td><td><code>type='10' AND status='1'</code>（可随业务调整）</td></tr>
+      <tr><td>去重</td><td>段内 <code>rn_seg=1</code>；合并 <code>rn_final=1</code>，当前优先</td></tr>
+      <tr><td>码表</td><td>原值 + <code>*_desc</code>；共用 <code>ods_xmqsmzq_code_field_mapping</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="files">
+  <h2>9. 附件与相关文件链接</h2>
+
+  <h3>9.1 本域核心交付</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="dataset-profile.yaml">dataset-profile.yaml</a><div class="desc">域配置：前缀、source_id、双主体表映射</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="项目全生命周期-项目调度模型-物理模型设计.md">物理模型设计.md</a><div class="desc">ODS/DWD 清单、加工约束、颗粒度</div><span class="tag">设计</span></div>
+    <div class="file-card"><a href="项目全生命周期-项目调度模型-加工规则.sql">加工规则.sql</a><div class="desc">§1/§1.5/§2.1/§2.2/§3</div><span class="tag">ETL</span></div>
+    <div class="file-card"><a href="项目全生命周期-项目调度模型-物理模型DDL.sql">物理模型DDL.sql</a><div class="desc">ODS 码表+9 张贴源+2 张 DWD</div><span class="tag">DDL</span></div>
+    <div class="file-card"><a href="项目全生命周期-项目调度模型-模型表数据抽取更新策略.md">模型表数据抽取更新策略.md</a><div class="desc">SRC 复核规则 + ODS/DWD 更新策略</div><span class="tag">策略</span></div>
+    <div class="file-card"><a href="config/src_table_growth_verify_rules.yaml">src_table_growth_verify_rules.yaml</a><div class="desc">逐表 SQL 复核规则（无终判）</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="config/etl_refresh_strategy.yaml">etl_refresh_strategy.yaml</a><div class="desc">分层 load_mode 机读配置</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="config/load_mode_specs.yaml">load_mode_specs.yaml</a><div class="desc">UPSERT/增量字段策略与 SQL 模板</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="项目全生命周期-项目调度模型-ER与血缘.html">ER与血缘.html</a><div class="desc">全量 ER / 血缘（交互图）</div><span class="tag">HTML</span></div>
+    <div class="file-card"><a href="项目全生命周期数据集-项目调度模型-综合报告.html">综合报告.html</a><div class="desc">本页（全量现状+过程+ER）</div><span class="tag">HTML</span></div>
+  </div>
+
+  <h3>9.2 探查与验证（proj_dispatch_model）</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="../proj_dispatch_model/docs/dispatch_er_diagram_verified.md">dispatch_er_diagram_verified.md</a><div class="desc">大中型六表 JOIN 探查结论</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="../proj_dispatch_model/sql/sql-3_dispatch_refactored.sql">sql-3_dispatch_refactored.sql</a><div class="desc">大中型验证 SQL（ods_tdld 前缀）</div><span class="tag">SQL</span></div>
+    <div class="file-card"><a href="../proj_dispatch_model/data/dispatch_er_probe_export.json">dispatch_er_probe_export.json</a><div class="desc">字段级探查导出</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="../proj_dispatch_model/data/point_dispatch_probe.json">point_dispatch_probe.json</a><div class="desc">重大/POINT 表字段探查</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="../proj_dispatch_model/scripts/probe/export_dispatch_er_probe.py">export_dispatch_er_probe.py</a><div class="desc">重新导出探查 JSON</div><span class="tag">脚本</span></div>
+  </div>
+
+  <h3>9.3 审计与共用码表</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="config/dwd_field_metadata_audit.md">dwd_field_metadata_audit.md</a><div class="desc">DWD 元数据审计</div><span class="tag">审计</span></div>
+    <div class="file-card"><a href="config/dispatch_enum_map.yaml">dispatch_enum_map.yaml</a><div class="desc">期次/颗粒度/主体配置</div><span class="tag">配置</span></div>
+    <div class="file-card"><a href="config/point_join_diagnosis.md">point_join_diagnosis.md</a><div class="desc">重大链 JOIN 诊断（dfdv 证据）</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="config/point_join_overlap_dfdv.json">point_join_overlap_dfdv.json</a><div class="desc">全量 distinct 交集（权威）</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="../AI_ASK/ddl/ods_xmqsmzq_code_field_mapping.sql">ods_xmqsmzq_code_field_mapping.sql</a><div class="desc">共用码表 DDL（AI_ASK）</div><span class="tag">DDL</span></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  项目全生命周期数据集 — 项目调度模型综合报告（全量）· output/xmqsmzq-dispatch · DS-20260403-B4160994
+</footer>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'loose',
+  theme: 'neutral',
+  themeVariables: { fontSize: '11px', fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif' },
+  flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 32, rankSpacing: 18 },
+  er: { useMaxWidth: true, fontSize: 10 }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+逻辑信息表,逻辑字段,当前推荐物理表,当前推荐物理字段,建议物理表,建议物理字段,映射类型建议,优先级,说明
+项目归属责任信息表,办理或审批机关,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,PK占位
+项目归属责任信息表,办理结果,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,
+项目归属责任信息表,附件材料说明,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,
+项目归属责任信息表,发文或办结日期,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,
+项目归属责任信息表,更新人,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,
+项目批复概要信息表,办理或审批机关,PROJECT_RECORD_INFO,ID,PROJECT_RECORD_INFO,待补采,待补采,P0,同归属表
+项目后评价信息表,办理或审批机关,PROJECT_FUNDS_PAY_INFO,ID,PROJECT_BATCH_SAVE,待补采,待补采,P0,主表BATCH字段不应在FUNDS_PAY
+项目后评价信息表,效益评价,PROJECT_FUNDS_PAY_INFO,ID,PROJECT_BATCH_SAVE,待补采,待补采,P0,
+项目后评价信息表,评价结论,PROJECT_FUNDS_PAY_INFO,ID,PROJECT_BATCH_SAVE,待补采,待补采,P0,
+项目用地预审与选址意见书信息表,拟用地面积(含各地类明细),cg_biaoduaninfo_forest,area,待补采,,待补采,P0,采购表误命中
+施工招标公告信息表,建筑面积,cg_biaoduaninfo_forest,area,待补采,,待补采,P0,
+项目基本信息表,项目单位隶属层级,DC_PROJECT,SEQ_ID,DC_PROJECT,待库内确认,需业务确认,P1,
+项目基本信息表,需要新征土地面积,PROJECT_INFO,SEQ_ID,PROJECT_INFO,待库内确认,需业务确认,P1,立项阶段实体
+备案项目变更情况表,项目变更情况内容,PROJECT_RECORD_INFO,待确认列,待补采,,待补采,P0,缺专用变更表不宜硬映射

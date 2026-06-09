@@ -1,0 +1,34 @@
+{
+  "GR-20260318-0001": {
+    "rule_id": "GR-20260318-0001",
+    "rule_name": "11",
+    "rule_type": "DESENSITIZE",
+    "source_id": "source_1_1773803036",
+    "source_name": "-- 请选择数据源 --",
+    "target_table": "ods_temp_ip",
+    "target_field": "ip",
+    "rule_config": {},
+    "status": "NORMAL",
+    "create_time": "2026-03-18 11:39:02",
+    "update_time": "2026-03-18 11:39:02",
+    "success_rate": 99.5,
+    "execute_count": 2,
+    "last_execute_time": "2026-03-18 11:40:57"
+  },
+  "GR-20260318-0002": {
+    "rule_id": "GR-20260318-0002",
+    "rule_name": "112",
+    "rule_type": "STANDARDIZE",
+    "source_id": "source_1_1773803036",
+    "source_name": "pg测试 (postgresql)",
+    "target_table": "ods_temp_lxdh",
+    "target_field": "zipCode",
+    "rule_config": {},
+    "status": "NORMAL",
+    "create_time": "2026-03-18 11:45:13",
+    "update_time": "2026-03-18 11:45:13",
+    "success_rate": 99.5,
+    "execute_count": 1,
+    "last_execute_time": "2026-03-18 11:45:19"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "template_code": "project_proposal_reply",
+  "template_name": "项目建议书批复",
+  "category": "项目建议书批复",
+  "version": 2,
+  "keywords": ["项目建议书", "建议书", "批复", "项目建议书批复"],
+  "field_schema": {
+    "label": "项目建议书批复",
+    "schema_version": 2,
+    "common": {
+      "doc_number": { "type": "string", "required": true, "label": "批复文号" },
+      "doc_title": { "type": "string", "required": true, "label": "文件标题" },
+      "issuing_unit": { "type": "string", "required": true, "label": "发文单位" },
+      "approval_date": { "type": "date", "required": true, "label": "批复日期" },
+      "recipient": { "type": "string", "required": true, "label": "主送单位" },
+      "project_code": { "type": "string", "required": false, "label": "项目代码" },
+      "project_name": { "type": "string", "required": true, "label": "项目名称" },
+      "project_unit": { "type": "string", "required": true, "label": "项目单位" },
+      "cc_units": { "type": "list[string]", "required": false, "label": "抄送单位" }
+    },
+    "specific": {
+      "suggested_scale": { "type": "string", "required": false, "label": "建议建设规模" },
+      "estimated_investment": { "type": "decimal", "required": false, "label": "估算总投资（万元）" },
+      "compilation_unit": { "type": "string", "required": false, "label": "编制单位" },
+      "construction_period": { "type": "string", "required": false, "label": "预计建设工期" },
+      "main_content": { "type": "text", "required": false, "label": "主要建设内容" },
+      "is_approval_agreed": { "type": "string", "required": false, "label": "是否同意批复事项" },
+      "total_investment": { "type": "decimal", "required": false, "label": "项目总投资/项目总投资及资金来源/项目投资估算及资金来源" },
+      "fund_sources": { "type": "text", "required": false, "label": "资金来源/项目总投资及资金来源/项目投资估算及资金来源" },
+      "construction_location": { "type": "string", "required": false, "label": "项目建设地点" },
+      "next_stage_requirements": { "type": "text", "required": false, "label": "下一阶段工作要求" },
+      "validity_period": { "type": "string", "required": false, "label": "批复有效期限" },
+      "publication_date": { "type": "date", "required": false, "label": "批复印发日期" }
+    }
+  }
+}

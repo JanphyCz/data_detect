@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物理模型设计 Skill 使用说明</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-light: #ccfbf1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+      color: #fff;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; font-weight: 600; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; max-width: 56rem; }
+    header .meta { margin-top: 0.75rem; font-size: 0.8rem; opacity: 0.85; }
+    .layout {
+      display: flex;
+      max-width: min(100%, 1680px);
+      margin: 0 auto;
+    }
+    nav {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.25rem 1rem;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+    }
+    nav h2 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 1rem 0 0.5rem 0.5rem;
+    }
+    nav h2:first-child { margin-top: 0; }
+    nav a {
+      display: block;
+      padding: 0.35rem 0.75rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      margin-bottom: 1px;
+    }
+    nav a.sub { padding-left: 1.25rem; font-size: 0.8rem; color: var(--muted); }
+    nav a:hover { background: var(--accent-light); color: var(--accent-dark); }
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 2rem 2.5rem 4rem;
+    }
+    section {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    section h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      color: #0f172a;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-light);
+    }
+    section h3 {
+      margin: 1.35rem 0 0.65rem;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+    section h4 {
+      margin: 1rem 0 0.5rem;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    p { margin: 0.5rem 0 0.75rem; }
+    ul, ol { margin: 0.5rem 0 0.75rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+    .note {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 0.85rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .danger {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      padding: 0.85rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin: 0.75rem 0 1rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
+    tr:nth-child(even) { background: #fafbfc; }
+    code {
+      background: #f1f5f9;
+      padding: 0.12em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-family: Consolas, "Courier New", monospace;
+      word-break: break-word;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin: 0.75rem 0 1rem;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .diagram-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      padding: 1.25rem;
+      background: #fafbfc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .mermaid { display: flex; justify-content: center; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li {
+      padding: 0.35rem 0 0.35rem 1.75rem;
+      position: relative;
+    }
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .phase-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    .faq-item { margin-bottom: 1.25rem; }
+    .faq-item h3 { margin-top: 0; color: var(--accent-dark); }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .cmd-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .cmd-card strong { display: block; margin-bottom: 0.35rem; font-size: 0.85rem; color: var(--muted); }
+    .cmd-card code { display: block; font-size: 0.8rem; white-space: pre-wrap; }
+    a { color: var(--accent-dark); }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 40vh;
+      }
+      main { padding: 1.25rem; }
+    }
+    @media print {
+      nav { display: none; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>物理模型设计 Skill 使用说明</h1>
+    <p>在 DataDetection 项目中，配合 Cursor Skill <strong>physical-model-design</strong>，完成「逻辑模型 → 物理映射 → 规则固化 → PostgreSQL DDL/清洗 SQL」的完整落地。</p>
+    <p class="meta">Markdown 同源：<code>物理模型设计-Skill使用说明.md</code> · Skill 路径：<code>~/.cursor/skills/physical-model-design/</code></p>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="目录">
+      <h2>概览</h2>
+      <a href="#s1">1. 三层结构</a>
+      <a href="#s2">2. Skill 安装与触发</a>
+      <a class="sub" href="#s2-1">2.1 安装位置</a>
+      <a class="sub" href="#s2-2">2.2 Cursor 用法</a>
+      <a class="sub" href="#s2-3">2.3 人机分工</a>
+      <h2>配置</h2>
+      <a href="#s3">3. 本仓库配置</a>
+      <a href="#s4">4. 前置条件</a>
+      <h2>工作流</h2>
+      <a href="#s5">5. Phase 0–5</a>
+      <a class="sub" href="#s5-0">Phase 0</a>
+      <a class="sub" href="#s5-1">Phase 1 流水线</a>
+      <a class="sub" href="#s5-2">Phase 2 Agent</a>
+      <a class="sub" href="#s5-3">Phase 3 规则回写</a>
+      <a class="sub" href="#s5-4">Phase 4 SQL</a>
+      <a class="sub" href="#s5-5">Phase 5 验收</a>
+      <h2>扩展</h2>
+      <a href="#s6">6. 新业务域接入</a>
+      <a href="#s7">7. 常见问题</a>
+      <a href="#s8">8. 文档索引</a>
+      <a href="#s9">9. 命令备忘</a>
+    </nav>
+
+    <main>
+      <section id="intro">
+        <div class="note">
+          <strong>定位：</strong>Skill 面向<strong>任意业务域</strong>的方法论。本仓库当前绑定 <strong>lifecycle-fgw</strong>（发改「项目全生命周期」）作为<strong>参考样例</strong>，用于验证流程可行，并非 Skill 只能用于该域。
+        </div>
+      </section>
+
+      <section id="s1">
+        <h2>1. 三层结构（先读这一节）</h2>
+        <table>
+          <thead>
+            <tr><th>层次</th><th>位置</th><th>职责</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Skill（通用）</strong></td>
+              <td><code>~/.cursor/skills/physical-model-design/</code></td>
+              <td>阶段划分、人机分工、质量门禁、Agent 复核 SOP、反模式；<strong>不含</strong>具体表名</td>
+            </tr>
+            <tr>
+              <td><strong>领域包</strong></td>
+              <td><code>config/domain-profile.*.yaml</code></td>
+              <td>逻辑 Excel、产物命名、target schema、JOIN 键、噪声表、门禁阈值</td>
+            </tr>
+            <tr>
+              <td><strong>参考实现</strong></td>
+              <td><code>output/physical_mapping/</code></td>
+              <td>Python 流水线、YAML 规则、中间 JSON、SQL 生成器</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>新域接入：<strong>复制流水线 + 新建 domain-profile + 替换 ontology</strong>，不必改 Skill 主文件。</p>
+        <div class="diagram-wrap">
+          <pre class="mermaid">flowchart TB
+  subgraph config [配置层]
+    skillCfg[.cursor/skill-config.yaml]
+    domainProfile[config/domain-profile.yaml]
+    yamlRules[physical_mapping/config/*.yaml]
+  end
+  subgraph auto [规则流水线]
+    runMap[run_mapping.py]
+    excelOut[映射Excel与质量摘要]
+    bundle[Agent复核包.md]
+  end
+  subgraph agent [Cursor_Agent]
+    review[复核报告-Agent.md]
+    fixes[字段纠正CSV与主表裁定JSON]
+  end
+  subgraph land [落地]
+    patch[改table_rules后重跑]
+    genSql[generate_sql.py]
+    pg[DDL与cleanse SQL]
+  end
+  skillCfg --> domainProfile
+  domainProfile --> runMap
+  yamlRules --> runMap
+  runMap --> excelOut
+  runMap --> bundle
+  bundle --> review
+  review --> fixes
+  fixes --> patch
+  patch --> runMap
+  excelOut --> genSql
+  genSql --> pg</pre>
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2>2. Skill 安装与触发</h2>
+
+        <h3 id="s2-1">2.1 安装位置</h3>
+        <pre><code>C:\Users\Administrator\.cursor\skills\physical-model-design\
+├── SKILL.md                    # 主流程（Phase 0–5）
+├── reference.md                # 探查证据接口、产物类型
+├── agent-review-playbook.md    # Agent 复核手册
+├── rule-tuning-guide.md        # YAML 回写指南
+├── quality-gates.md            # 质量门禁
+├── new-domain-checklist.md     # 新业务域 10 步清单
+├── templates/                  # domain-profile、报告、CSV 模板
+└── examples/lifecycle-fgw/     # 生命周期样例（非默认域）</code></pre>
+        <div class="warn"><strong>注意：</strong>不要在 <code>~/.cursor/skills-cursor/</code> 下自建 Skill（系统内置目录）。</div>
+
+        <h3 id="s2-2">2.2 在 Cursor 中如何使用</h3>
+        <ol>
+          <li>打开本仓库，确保 <a href="../../.cursor/skill-config.yaml"><code>.cursor/skill-config.yaml</code></a> 存在且 <code>project_root</code> 正确。</li>
+          <li>在对话中说明任务，例如：
+            <ul>
+              <li>「按 physical-model-design Skill，对当前映射做 Agent 深度复核」</li>
+              <li>「逻辑模型映射、主表裁定、生成 PG 清洗 SQL」</li>
+            </ul>
+          </li>
+          <li>使用 <code>@</code> 引用关键文件（见 Phase 2），Agent 按 Skill 的 Phase 顺序执行。</li>
+        </ol>
+        <p>Skill 的 <code>description</code> 已含触发词：物理模型设计、逻辑落物理、主表裁定、DDL、清洗 SQL 等。</p>
+
+        <h3 id="s2-3">2.3 人机分工（必须遵守）</h3>
+        <table>
+          <thead><tr><th>环节</th><th>承担方</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>表/字段候选、评分、Excel/JSON 导出</td><td><strong>规则流水线</strong></td><td>可重复、可审计；约 5–10 分钟/全库</td></tr>
+            <tr><td>主表争议、噪声表、PK 占位、业务语义</td><td><strong>Cursor Agent</strong></td><td>读复核包 + 映射 Excel；<strong>默认不用</strong> <code>TABLE_TYPE_AI_*</code></td></tr>
+            <tr><td>规则固化</td><td><strong>人确认 + YAML</strong></td><td>主要改 <code>table_rules.yaml</code>、<code>scoring_weights.yaml</code></td></tr>
+            <tr><td>无人值守 LLM 批量纠正</td><td><strong>可选</strong></td><td><code>run_mapping.py --use-external-llm</code>；非推荐路径</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s3">
+        <h2>3. 本仓库配置说明</h2>
+
+        <h3>3.1 项目级：<code>.cursor/skill-config.yaml</code></h3>
+        <pre><code>project_root: "D:/Thinvent/02_DataDetection_V/02_DataDetection"
+model_pack: "lifecycle-fgw"
+pipeline_dir: "{project_root}/output/physical_mapping"
+domain_profile: "{project_root}/config/domain-profile.lifecycle-fgw.yaml"</code></pre>
+        <table>
+          <thead><tr><th>键</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td><code>project_root</code></td><td>仓库根目录（换机器需改）</td></tr>
+            <tr><td><code>model_pack</code></td><td>领域包标识，与 domain-profile 对应</td></tr>
+            <tr><td><code>pipeline_dir</code></td><td>规则流水线目录</td></tr>
+            <tr><td><code>domain_profile</code></td><td>领域包配置文件路径</td></tr>
+          </tbody>
+        </table>
+
+        <h3>3.2 领域包：<code>config/domain-profile.lifecycle-fgw.yaml</code></h3>
+        <p>定义本样例域的输入输出与 SQL 参数。新域应复制 Skill 内 <code>templates/domain-profile.example.yaml</code> 另建文件。</p>
+        <table>
+          <thead><tr><th>配置块</th><th>关键项</th><th>lifecycle-fgw 示例</th></tr></thead>
+          <tbody>
+            <tr><td>逻辑输入</td><td><code>logic_excel</code>, <code>logic_sheet</code></td><td><code>output/项目全生命周期-逻辑模型表结构.xlsx</code></td></tr>
+            <tr><td>映射产出</td><td><code>mapping_excel</code>, <code>quality_summary</code></td><td><code>output/项目全生命周期-物理模型映射.xlsx</code> 等</td></tr>
+            <tr><td>Agent</td><td><code>agent_bundle</code>, <code>agent_report</code></td><td><code>output/物理模型映射-Agent复核包.md</code> 等</td></tr>
+            <tr><td>规则文件</td><td>ontology / table_rules …</td><td><code>output/physical_mapping/config/</code></td></tr>
+            <tr><td>PG 落地</td><td><code>target_schema</code>, <code>join_keys</code></td><td><code>dm_lifecycle</code>、<code>project_code</code> 等</td></tr>
+            <tr><td>门禁</td><td><code>quality_gates</code></td><td>主表集中度 ≥80%、高置信 ≥50%</td></tr>
+          </tbody>
+        </table>
+
+        <h3>3.3 流水线配置：<code>output/physical_mapping/config/</code></h3>
+        <table>
+          <thead><tr><th>文件</th><th>作用</th><th>Agent 复核后是否常改</th></tr></thead>
+          <tbody>
+            <tr><td><code>field_ontology.yaml</code></td><td>核心字段语义簇</td><td>新域必改</td></tr>
+            <tr><td><code>stage_alignment.yaml</code></td><td>逻辑阶段与探查 lifecycle 对齐</td><td>有阶段维度时改</td></tr>
+            <tr><td><code>scoring_weights.yaml</code></td><td>表/字段/主表评分权重</td><td>偶尔改</td></tr>
+            <tr><td><code>table_rules.yaml</code></td><td>噪声表、主表覆盖、实体簇奖惩</td><td><strong>常改</strong></td></tr>
+            <tr><td><code>sql_generation.yaml</code></td><td>SQL schema、置信度阈值</td><td>偶尔改</td></tr>
+            <tr><td><code>llm_review.yaml</code></td><td>外部 API（默认关闭）</td><td>一般不改</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s4">
+        <h2>4. 前置条件</h2>
+        <h3>4.1 环境与依赖</h3>
+        <ul>
+          <li>Python 3.x</li>
+          <li>依赖：<code>pyyaml</code>、<code>openpyxl</code>、<code>sqlalchemy</code> 等</li>
+          <li>PostgreSQL 探查库：<code>.env</code> 中 <code>SQLALCHEMY_DATABASE_URI</code> 可连</li>
+        </ul>
+        <h3>4.2 数据与探查</h3>
+        <table>
+          <thead><tr><th>条件</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>逻辑模型 Excel</td><td>实体（阶段/环节/事件/表中文名）、字段 code、注释、类型</td></tr>
+            <tr><td>物理候选池</td><td><code>public</code> 下 BASE TABLE 且 <code>row_count &gt; 0</code></td></tr>
+            <tr><td>探查任务已完成</td><td>表级探查、字段质量、代码字段探查</td></tr>
+            <tr><td>可选 distinct</td><td>PK 全量 distinct（关系分析，耗时长）</td></tr>
+          </tbody>
+        </table>
+        <h3>4.3 一键前置检查</h3>
+        <pre><code>python scripts/check_physical_mapping_prereqs.py</code></pre>
+        <p>检查：domain-profile、逻辑 Excel、流水线入口、config YAML、DB 连通、候选表数量、是否已有映射 Excel。</p>
+      </section>
+
+      <section id="s5">
+        <h2>5. 完整工作流（Phase 0–5）</h2>
+
+        <h3 id="s5-0"><span class="phase-badge">Phase 0</span>确认配置与前置</h3>
+        <ul class="checklist">
+          <li>核对 <code>.cursor/skill-config.yaml</code> 中 <code>project_root</code></li>
+          <li>核对 <code>domain-profile</code> 中 Excel 与产物路径</li>
+          <li>运行 <code>check_physical_mapping_prereqs.py</code></li>
+          <li>确认探查任务已覆盖目标数据源</li>
+        </ul>
+
+        <h3 id="s5-1"><span class="phase-badge">Phase 1</span>规则流水线（初稿）</h3>
+        <pre><code>python output/physical_mapping/run_mapping.py</code></pre>
+        <table>
+          <thead><tr><th>参数</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>（默认）</td><td>规则引擎 + Agent 复核包 + 终版 Excel；<strong>不调</strong>外部 LLM</td></tr>
+            <tr><td><code>--skip-llm</code></td><td>与默认相同</td></tr>
+            <tr><td><code>--use-external-llm</code></td><td>启用外部 API（无人值守批处理才用）</td></tr>
+          </tbody>
+        </table>
+        <h4>控制台 8 步（约 5–10 分钟）</h4>
+        <table>
+          <thead><tr><th>步骤</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>0/8</td><td>解析逻辑模型 → <code>intermediate/01_*.json</code></td></tr>
+            <tr><td>1/8</td><td>加载物理元数据与探查证据</td></tr>
+            <tr><td>2/8</td><td>预计算关系（Top80 枢纽）</td></tr>
+            <tr><td>3/8</td><td>阶段 0 语义画像</td></tr>
+            <tr><td>4/8</td><td>逻辑表 Top3 + <strong>主表裁定</strong></td></tr>
+            <tr><td>5/8</td><td>精算关系（PK 全量 distinct）</td></tr>
+            <tr><td>6/8</td><td>字段映射 + 模型变更标记</td></tr>
+            <tr><td>7/8</td><td>生成 Agent 复核包</td></tr>
+            <tr><td>8/8</td><td>导出终版 +（可选）SQL 生成</td></tr>
+          </tbody>
+        </table>
+        <h4>主要产出（lifecycle-fgw）</h4>
+        <table>
+          <thead><tr><th>产物</th><th>路径</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>映射终版</td><td><code>output/项目全生命周期-物理模型映射.xlsx</code></td><td>主交付</td></tr>
+            <tr><td>质量摘要</td><td><code>output/物理模型映射-质量摘要.json</code></td><td>自动化指标</td></tr>
+            <tr><td>待复核清单</td><td><code>output/物理模型映射-待复核清单.csv</code></td><td>P0/P1 工单</td></tr>
+            <tr><td>Agent 复核包</td><td><code>output/物理模型映射-Agent复核包.md</code></td><td><strong>Agent 输入</strong></td></tr>
+            <tr><td>主表元数据</td><td><code>intermediate/03_primary_tables.json</code></td><td>disputed 主表</td></tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          <strong>指标勿误判：</strong><code>field_mapped_non_pending_ratio</code> 高 ≠ 可终版（可能含 <code>ID</code>/<code>SEQ_ID</code> 占位）。应关注主表集中度、高置信占比、P0 数量。
+        </div>
+
+        <h3 id="s5-2"><span class="phase-badge">Phase 2</span>Cursor Agent 深度复核</h3>
+        <p><strong>建议 @ 引用：</strong></p>
+        <ol>
+          <li><code>output/物理模型映射-Agent复核包.md</code></li>
+          <li><code>output/项目全生命周期-物理模型映射.xlsx</code></li>
+          <li><code>output/physical_mapping/intermediate/03_primary_tables.json</code></li>
+          <li>（可选）<code>output/物理模型映射-待复核清单.csv</code></li>
+        </ol>
+        <h4>推荐对话示例</h4>
+        <pre><code>@output/物理模型映射-Agent复核包.md
+@output/项目全生命周期-物理模型映射.xlsx
+
+请按 physical-model-design Skill 做深度复核（不使用项目外部 AI API）：
+
+1. 输出 output/物理模型映射-复核报告-Agent.md
+2. 输出 output/物理模型映射-主表裁定-Agent.json（disputed 实体）
+3. 输出 output/物理模型映射-字段纠正-Agent.csv（P0 误映射与待补采）
+
+请区分：表级主表错误 vs 字段 PK 占位；并给出 table_rules.yaml 可落地的修改建议。</code></pre>
+        <table>
+          <thead><tr><th>交付文件</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><code>物理模型映射-复核报告-Agent.md</code></td><td>总体结论、指标对比、P0 清单、下轮规则建议</td></tr>
+            <tr><td><code>物理模型映射-主表裁定-Agent.json</code></td><td><code>keep</code> / <code>change</code> / <code>reject_pending</code></td></tr>
+            <tr><td><code>物理模型映射-字段纠正-Agent.csv</code></td><td>逻辑表+字段 → 建议物理表.字段或待补采</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="s5-3"><span class="phase-badge">Phase 3</span>规则回写与二跑</h3>
+        <table>
+          <thead><tr><th>Agent 结论</th><th>YAML 操作</th></tr></thead>
+          <tbody>
+            <tr><td>噪声表误入 Top1</td><td><code>noise_table_substrings</code> 增加片段</td></tr>
+            <tr><td>改选主表</td><td><code>primary_overrides: { entity_code: TABLE_NAME }</code></td></tr>
+            <tr><td>同类实体纠偏</td><td><code>acceptance_entity_codes</code> + prefer/avoid</td></tr>
+            <tr><td>VOID/废弃表</td><td><code>void_penalty_entity_codes</code></td></tr>
+            <tr><td>PK 占位过多</td><td>提高 <code>pk_placeholder_penalty</code></td></tr>
+          </tbody>
+        </table>
+        <p>修改 <a href="../../output/physical_mapping/config/table_rules.yaml">table_rules.yaml</a> 后重跑 Phase 1，对比两次质量摘要 JSON。</p>
+
+        <h3 id="s5-4"><span class="phase-badge">Phase 4</span>SQL 落地（PostgreSQL）</h3>
+        <pre><code>python output/physical_mapping/generate_sql.py</code></pre>
+        <table>
+          <thead><tr><th>路径</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>sql/ddl/00_create_schema.sql</code></td><td>创建 <code>dm_lifecycle</code> 等 schema</td></tr>
+            <tr><td><code>sql/ddl/&lt;entity_code&gt;.sql</code></td><td>DDL + 列注释</td></tr>
+            <tr><td><code>sql/cleanse/&lt;entity_code&gt;.sql</code></td><td>INSERT … SELECT 清洗</td></tr>
+            <tr><td><code>sql/manifest.json</code></td><td>实体与可映射字段统计</td></tr>
+          </tbody>
+        </table>
+        <p>SQL 规则：低置信/待补采 → <code>NULL::type</code>；跨表 LEFT JOIN 默认按 <code>join_keys</code> 第一项关联。上线前抽检 JOIN 与行数。</p>
+
+        <h3 id="s5-5"><span class="phase-badge">Phase 5</span>验收与交付</h3>
+        <table>
+          <thead><tr><th>指标</th><th>默认目标</th></tr></thead>
+          <tbody>
+            <tr><td><code>primary_table_concentration_ratio</code></td><td>≥ 0.80</td></tr>
+            <tr><td><code>field_high_confidence_ratio</code></td><td>≥ 0.50</td></tr>
+            <tr><td><code>p0_issue_count</code></td><td>相对上版下降</td></tr>
+            <tr><td>噪声表</td><td>待复核中应为 0</td></tr>
+          </tbody>
+        </table>
+        <div class="danger">
+          <strong>不可宣称「终版」：</strong>核心主表仍为 VOID/错域表；大量 ID/SEQ 占位未标待补采；清洗 SQL JOIN 未确认；未做 Agent 深度复核。
+        </div>
+      </section>
+
+      <section id="s6">
+        <h2>6. 新业务域接入（概要）</h2>
+        <p>完整步骤见 Skill：<code>new-domain-checklist.md</code></p>
+        <ol>
+          <li>确定 <code>domain_slug</code>，复制 <code>domain-profile.example.yaml</code></li>
+          <li>准备逻辑 Excel 与 ontology / stage_alignment</li>
+          <li>复制或 fork <code>output/physical_mapping/</code></li>
+          <li>更新 <code>skill-config.yaml</code> 的 <code>model_pack</code> 与 <code>domain_profile</code></li>
+          <li>跑通 Phase 1 → Agent → 规则 → SQL → 验收</li>
+        </ol>
+        <div class="warn"><strong>禁止</strong>将 lifecycle 的 <code>PROJECT_RECORD_INFO</code>、<code>primary_overrides</code> 照抄到无关业务域。</div>
+      </section>
+
+      <section id="s7">
+        <h2>7. 常见问题</h2>
+        <div class="faq-item">
+          <h3>7.1 流水线跑很久？</h3>
+          <p>通常卡在 [2/8] 预计算关系与 [5/8] PK 全量 distinct。全库 800+ 表时约 7–10 分钟，属正常。</p>
+        </div>
+        <div class="faq-item">
+          <h3>7.2 要不要配 Kimi / 讯飞 API？</h3>
+          <p><strong>不需要。</strong>深度复核默认用 Cursor 对话内 Agent。仅无人值守才考虑 <code>--use-external-llm</code>。</p>
+        </div>
+        <div class="faq-item">
+          <h3>7.3 非待补采 95% 为何还不能交付？</h3>
+          <p>规则可能将 <code>ID</code>/<code>SEQ_ID</code> 等高完整率字段误映射。必须看 Agent 报告、P0 清单与高置信占比。</p>
+        </div>
+        <div class="faq-item">
+          <h3>7.4 清洗 SQL JOIN 不对？</h3>
+          <p>在 domain-profile 调整 <code>join_keys</code>；上线前对样例实体跑 EXPLAIN / 行数抽检。</p>
+        </div>
+        <div class="faq-item">
+          <h3>7.5 同一中文表名、不同阶段？</h3>
+          <p>按 (阶段, 环节, 事件, 表中文名) 区分 entity_code 与主表策略，勿强行合并。</p>
+        </div>
+        <div class="faq-item">
+          <h3>7.6 与 tools/ 旧脚本关系？</h3>
+          <p>本流水线独立于 <code>tools/generate_project_lifecycle_physical_mapping.py</code>。见 <a href="../../output/项目全生命周期-物理模型映射方案.md">映射方案</a> §0。</p>
+        </div>
+      </section>
+
+      <section id="s8">
+        <h2>8. 相关文档索引</h2>
+        <table>
+          <thead><tr><th>文档</th><th>路径</th></tr></thead>
+          <tbody>
+            <tr><td>映射方案</td><td><a href="../../output/项目全生命周期-物理模型映射方案.md">output/项目全生命周期-物理模型映射方案.md</a></td></tr>
+            <tr><td>流水线 README</td><td><a href="../../output/physical_mapping/README.md">output/physical_mapping/README.md</a></td></tr>
+            <tr><td>Agent 复核说明</td><td><a href="../../output/physical_mapping/agent_review/README.md">output/physical_mapping/agent_review/README.md</a></td></tr>
+            <tr><td>Skill 主文件</td><td><code>~/.cursor/skills/physical-model-design/SKILL.md</code></td></tr>
+            <tr><td>前置检查</td><td><a href="../../scripts/check_physical_mapping_prereqs.py">scripts/check_physical_mapping_prereqs.py</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s9">
+        <h2>9. 快速命令备忘</h2>
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <strong>前置检查</strong>
+            <code>python scripts/check_physical_mapping_prereqs.py</code>
+          </div>
+          <div class="cmd-card">
+            <strong>规则映射</strong>
+            <code>python output/physical_mapping/run_mapping.py</code>
+          </div>
+          <div class="cmd-card">
+            <strong>仅生成 SQL</strong>
+            <code>python output/physical_mapping/generate_sql.py</code>
+          </div>
+          <div class="cmd-card">
+            <strong>外部 LLM（不推荐）</strong>
+            <code>python output/physical_mapping/run_mapping.py --use-external-llm</code>
+          </div>
+        </div>
+        <p>Cursor：@ <code>output/物理模型映射-Agent复核包.md</code> + 「按 physical-model-design Skill 深度复核」</p>
+      </section>
+
+      <footer>
+        文档版本：与 physical-model-design Skill 及 lifecycle-fgw 参考实现对齐 · 换域时请同步更新 domain-profile
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "neutral",
+      flowchart: { curve: "basis", padding: 12 }
+    });
+  </script>
+</body>
+</html>

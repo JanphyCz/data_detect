@@ -1,0 +1,1706 @@
+{
+  "source_id": "DS-20260403-B4160994",
+  "tables_by_name": [
+    {
+      "table_name": "CHECK_PROJECT_UPDATE_MARK_LOG",
+      "table_name_cn": "项目信息更新表",
+      "row_count": 173,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_COUNTRY_CENTRAL_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务中央项目信息扩展表",
+      "row_count": 14902,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_COUNTRY_PLACE_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务地方项目信息扩展表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_COUNTRY_PROJECT_INFO",
+      "table_name_cn": "国家项目信息表",
+      "row_count": 16264,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_COUNTRY_TERM_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务长期国债项目信息扩展表",
+      "row_count": 1362,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_DISPATCH_TASK_ISSUED_DC_PROJECT",
+      "table_name_cn": "赋码项目调度下发表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_INFRASTRUCTURE_PROJECT_INFO",
+      "table_name_cn": "省基建项目信息表",
+      "row_count": 2593,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_CAPITAL",
+      "table_name_cn": "调度项目表",
+      "row_count": 172032,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CARBON_DOUBLE",
+      "table_name_cn": "双碳项目调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CENTRAL",
+      "table_name_cn": "中央预算内调度表",
+      "row_count": 14902,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_DC",
+      "table_name_cn": "调度任务计划下发-实施情况表-赋码项目表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_FACILITY",
+      "table_name_cn": "省基础调度进展表",
+      "row_count": 17354,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_FORT",
+      "table_name_cn": "调度任务计划下发-实施情况表-攻坚调度进展表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY",
+      "table_name_cn": "云图往期调度信息表",
+      "row_count": 161581,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_CARBON_DOUBLE",
+      "table_name_cn": "双碳项目历史调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_CENTRAL",
+      "table_name_cn": "中央预算内历史调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_DC",
+      "table_name_cn": "赋码调度历史进展表",
+      "row_count": 10634,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_FACILITY",
+      "table_name_cn": "省基础调度历史进展表",
+      "row_count": 353291,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_FORT",
+      "table_name_cn": "省攻坚调度历史进展表",
+      "row_count": 13915,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_IMPORTANT",
+      "table_name_cn": "省重大产业项目历史调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_INDUSTRY",
+      "table_name_cn": "省产业调度历史进展表",
+      "row_count": 181742,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_INFRASTRUCTURE",
+      "table_name_cn": "省基建调度历史进展表",
+      "row_count": 42103,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE",
+      "table_name_cn": "省大中型调度历史进展表",
+      "row_count": 196077,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "table_name_cn": "历史调度主表",
+      "row_count": 822004,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_ONLINE",
+      "table_name_cn": "不停工调度历史进展表",
+      "row_count": 25683,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_PLACE",
+      "table_name_cn": "地方政府专项内历史调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT",
+      "table_name_cn": "省重点调度历史进展表",
+      "row_count": 21500,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_TERM",
+      "table_name_cn": "超长期历史调度表",
+      "row_count": 1345,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_IMPORTANT",
+      "table_name_cn": "省重大产业项目调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_INDUSTRY",
+      "table_name_cn": "省产业调度进展表",
+      "row_count": 8532,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_INFRASTRUCTURE",
+      "table_name_cn": "省基建调度进展表",
+      "row_count": 1721,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_LARGE",
+      "table_name_cn": "省大中型调度进展表",
+      "row_count": 5296,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "table_name_cn": "调度主表",
+      "row_count": 29007,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_ONLINE",
+      "table_name_cn": "不停工调度进展表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_PLACE",
+      "table_name_cn": "地方政府专项内调度表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "table_name_cn": "省重点调度进展表",
+      "row_count": 555,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_TERM",
+      "table_name_cn": "超长期调度表",
+      "row_count": 681,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_PROGRESS_COMPARE",
+      "table_name_cn": "省大中型调度比对结果表",
+      "row_count": 103550,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_INFO",
+      "table_name_cn": "储备项目表",
+      "row_count": 3752,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "COM_PROJECT_VIDEO_STATUS",
+      "table_name_cn": "项目视频表",
+      "row_count": 0,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表",
+      "row_count": 578572,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "DC_PROJECT_STATISTIC",
+      "table_name_cn": "大屏数据统计表",
+      "row_count": 54772,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "PROJECT_CHECK_INFO0032",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_FUNDS_INFO3323",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_FUNDS_PAY_INFO1132",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_INFO3022",
+      "table_name_cn": "\"PROJECT_INFO\"",
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_LEREP_INFO0313",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "资金信息表",
+      "row_count": 259321,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO_DETAIL3122",
+      "table_name_cn": "\"PROJECT_RECORD_INFO_DETAIL\"",
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO0708",
+      "table_name_cn": "PROJECT_RECORD_INFO",
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO3012",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "PROJECT_RECORDb3f499c72b233023",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "REGION_APPLY_PROJECT_INFO3111",
+      "table_name_cn": "\"REGION_APPLY_PROJECT_INFO\"",
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "TMP_259C2DC9C434B813",
+      "table_name_cn": null,
+      "row_count": 0,
+      "schema_name": "RES"
+    },
+    {
+      "table_name": "V_COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "table_name_cn": "视图V_COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "row_count": 822004,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "V_COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "table_name_cn": "视图V_COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "row_count": 29007,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "V_LARGE_PROJECT_DISPATCH_INFO",
+      "table_name_cn": "视图-投资进度分析",
+      "row_count": 198800,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "V_LARGE_PROJECT_INFO",
+      "table_name_cn": "视图-项目基本信息",
+      "row_count": 196880,
+      "schema_name": "public"
+    },
+    {
+      "table_name": "V_LARGE_RPROJECT_ATTACHMENT_INFO",
+      "table_name_cn": "视图-省大中型形象图片",
+      "row_count": 175552,
+      "schema_name": "public"
+    }
+  ],
+  "tables_by_field": [
+    {
+      "table_name": "APPROVAL_PROCE76b8efc775790ba1",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "APPROVAL_PROCESS1B239C",
+      "table_name_cn": "审批事项办理状态详细信息表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "APPROVE_ITEM_INFO1122",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_CARBON_DOUBLE_PLAN_TASK_PROJECT",
+      "table_name_cn": "双碳专项资金项目",
+      "row_count": 82,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_CENTRAL_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务中央项目信息扩展表",
+      "row_count": 14902,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_PLACE_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务地方项目信息扩展表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_PROJECT_INFO",
+      "table_name_cn": "国家项目信息表",
+      "row_count": 16264,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(50)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        },
+        {
+          "field_name": "STATUS",
+          "field_name_cn": "项目状态（1-填报；2-储备）",
+          "description": "项目状态（1-填报；2-储备）",
+          "data_type": "VARCHAR(8)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_TERM_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务长期国债项目信息扩展表",
+      "row_count": 1362,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_DISPATCH_TASK_ISSUED_PROJECT",
+      "table_name_cn": "调度项目下发表",
+      "row_count": 884755,
+      "match_fields": [
+        {
+          "field_name": "STORE_ID",
+          "field_name_cn": "储备id",
+          "description": "储备id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_DISPATCH_TASK_PROJECT",
+      "table_name_cn": "调度任务项目表",
+      "row_count": 67606,
+      "match_fields": [
+        {
+          "field_name": "STORE_ID",
+          "field_name_cn": "储备id",
+          "description": "储备id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_FACILITY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省基础设施项目表",
+      "row_count": 37391,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_IMPORTANT_PLAN_TASK_PROJECT",
+      "table_name_cn": "省重大产业项目表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INDUSTRY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省产业项目表",
+      "row_count": 15478,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INFRASTRUCTURE_PLAN_TASK_PROJECT",
+      "table_name_cn": "省基建任务项目表",
+      "row_count": 2815,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INFRASTRUCTURE_PROJECT_INFO",
+      "table_name_cn": "省基建项目信息表",
+      "row_count": 2593,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(50)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        },
+        {
+          "field_name": "STATUS",
+          "field_name_cn": "项目状态（1-填报；2-储备）",
+          "description": "项目状态（1-填报；2-储备）",
+          "data_type": "VARCHAR(8)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "table_name_cn": "省大中型项目表",
+      "row_count": 34404,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省大中型项目调整表",
+      "row_count": 7634,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT_HISTORY",
+      "table_name_cn": "省大中型项目历史表",
+      "row_count": 7284,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT",
+      "table_name_cn": "省重点项目表",
+      "row_count": 3949,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省重点项目调整表",
+      "row_count": 1247,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT_HISTORY",
+      "table_name_cn": "省重点项目历史表",
+      "row_count": 1110,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_CAPITAL",
+      "table_name_cn": "调度项目表",
+      "row_count": 172032,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "dc_project储备表id",
+          "description": "dc_project储备表id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CARBON_DOUBLE",
+      "table_name_cn": "双碳项目调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CENTRAL",
+      "table_name_cn": "中央预算内调度表",
+      "row_count": 14902,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_DC",
+      "table_name_cn": "调度任务计划下发-实施情况表-赋码项目表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_FACILITY",
+      "table_name_cn": "省基础调度进展表",
+      "row_count": 17354,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_FORT",
+      "table_name_cn": "调度任务计划下发-实施情况表-攻坚调度进展表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_CARBON_DOUBLE",
+      "table_name_cn": "双碳项目历史调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_CENTRAL",
+      "table_name_cn": "中央预算内历史调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_DC",
+      "table_name_cn": "赋码调度历史进展表",
+      "row_count": 10634,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_FACILITY",
+      "table_name_cn": "省基础调度历史进展表",
+      "row_count": 353291,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_FORT",
+      "table_name_cn": "省攻坚调度历史进展表",
+      "row_count": 13915,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_IMPORTANT",
+      "table_name_cn": "省重大产业项目历史调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_INDUSTRY",
+      "table_name_cn": "省产业调度历史进展表",
+      "row_count": 181742,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_INFRASTRUCTURE",
+      "table_name_cn": "省基建调度历史进展表",
+      "row_count": 42103,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE",
+      "table_name_cn": "省大中型调度历史进展表",
+      "row_count": 196077,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "table_name_cn": "历史调度主表",
+      "row_count": 822004,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_PLACE",
+      "table_name_cn": "地方政府专项内历史调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT",
+      "table_name_cn": "省重点调度历史进展表",
+      "row_count": 21500,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_TERM",
+      "table_name_cn": "超长期历史调度表",
+      "row_count": 1345,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_IMPORTANT",
+      "table_name_cn": "省重大产业项目调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_INDUSTRY",
+      "table_name_cn": "省产业调度进展表",
+      "row_count": 8532,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_INFRASTRUCTURE",
+      "table_name_cn": "省基建调度进展表",
+      "row_count": 1721,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "省基建储备库项目id",
+          "description": "省基建储备库项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_LARGE",
+      "table_name_cn": "省大中型调度进展表",
+      "row_count": 5296,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "table_name_cn": "调度主表",
+      "row_count": 29007,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_PLACE",
+      "table_name_cn": "地方政府专项内调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "table_name_cn": "省重点调度进展表",
+      "row_count": 555,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_TERM",
+      "table_name_cn": "超长期调度表",
+      "row_count": 681,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(64)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_PROGRESS_COMPARE",
+      "table_name_cn": "省大中型调度比对结果表",
+      "row_count": 103550,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "PROJECT_ID",
+          "field_name_cn": "储备项目id",
+          "description": "储备项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_INFO",
+      "table_name_cn": "储备项目表",
+      "row_count": 3752,
+      "match_fields": [
+        {
+          "field_name": "GJ_PRO_CODE_COUNTRY",
+          "field_name_cn": "GJ项目代码",
+          "description": "GJ项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "GJ_STORE_LEVEL",
+          "field_name_cn": "赋码等级",
+          "description": "赋码等级",
+          "data_type": "NUMERIC(1,0)"
+        },
+        {
+          "field_name": "GJ_STORE_TIME",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间",
+          "data_type": "TIMESTAMP"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(50)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "源项目ID",
+          "description": "源项目ID",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_VIDEO_STATUS",
+      "table_name_cn": "项目视频表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_RESERVE_PLAN_TASK_PROJECT",
+      "table_name_cn": "十五五规划项目表",
+      "row_count": 16390,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表",
+      "row_count": 578572,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(50)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID",
+          "data_type": "VARCHAR(38)"
+        },
+        {
+          "field_name": "STATUS",
+          "field_name_cn": "项目状态（1-填报；2-储备）",
+          "description": "项目状态（1-填报；2-储备）",
+          "data_type": "VARCHAR(8)"
+        },
+        {
+          "field_name": "SYNC_SEQ_ID",
+          "field_name_cn": "同步审批平台赋码项目id",
+          "description": "同步审批平台赋码项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "DEPARTMENT",
+      "table_name_cn": "部门表",
+      "row_count": 3000,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE_GEN_MODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "NUMERIC(1,0)"
+        }
+      ]
+    },
+    {
+      "table_name": "DISPATCH_CONTACT",
+      "table_name_cn": "调度联系人表",
+      "row_count": 64881,
+      "match_fields": [
+        {
+          "field_name": "DC_PROJECT_ID",
+          "field_name_cn": "审批平台项目id",
+          "description": "审批平台项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "LARGE_PROJECT",
+      "table_name_cn": "云图项目表",
+      "row_count": 15350,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(200)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROBLEM",
+      "table_name_cn": "项目问题表",
+      "row_count": 3,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID",
+          "data_type": "VARCHAR(64)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROBLEM_HISTORY",
+      "table_name_cn": "项目问题历史表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID",
+          "data_type": "VARCHAR(64)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_BUDGET7cbda84101dab381",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_CHECK_INFO0032",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_DECISIb2692b65b5aa678d",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_FUNDS_INFO3323",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_FUNDS_PAY_INFO1132",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_GEOGRAPHY_POSITION",
+      "table_name_cn": "地理位置信息表",
+      "row_count": 47,
+      "match_fields": [
+        {
+          "field_name": "DC_PROJECT_ID",
+          "field_name_cn": "项目id",
+          "description": "项目id",
+          "data_type": "VARCHAR(38)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_INFO3022",
+      "table_name_cn": "\"PROJECT_INFO\"",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "APPLY_DATE",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间",
+          "data_type": "VARCHAR(50)"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码",
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目",
+          "description": "项目",
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_JOIN_U7c75a1405c9c1d21",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_LEREP_INFO0313",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "资金信息表",
+      "row_count": 259321,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码（PROJECT_CODE）",
+          "description": "项目编码（PROJECT_CODE）",
+          "data_type": "VARCHAR(40)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO0708",
+      "table_name_cn": "PROJECT_RECORD_INFO",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码",
+          "description": "项目编码",
+          "data_type": "VARCHAR(100)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO3012",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(100)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_REPORT637617554604bedd",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_TENDER1c89e560b6225240",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_TENDER489919740bd40176",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "REGION_APPLY_PROJECT_INFO3111",
+      "table_name_cn": "\"REGION_APPLY_PROJECT_INFO\"",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "APPLY_DATE",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间",
+          "data_type": "TIMESTAMP"
+        },
+        {
+          "field_name": "PROJECT_AUTH",
+          "field_name_cn": "JX为省内赋码项目",
+          "description": "JX为省内赋码项目",
+          "data_type": "VARCHAR(100)"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码",
+          "description": "项目编码",
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目主键",
+          "description": "项目主键",
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "REGION_PROJECTb01e16acd48d8176",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "TMP_15A2C9F8C5A9B703",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "TMP_259C2DC9C434B813",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(100)"
+        }
+      ]
+    },
+    {
+      "table_name": "TMP_326E7BCC078DE772",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(32)"
+        }
+      ]
+    },
+    {
+      "table_name": "V_COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "table_name_cn": "视图V_COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "row_count": 822004,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "V_COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "table_name_cn": "视图V_COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "row_count": 29007,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(50)"
+        }
+      ]
+    },
+    {
+      "table_name": "V_LARGE_DISPATCH_PROGRESS_COMPARE",
+      "table_name_cn": "省大中型调度填报形象比对结果视图",
+      "row_count": 103550,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null,
+          "data_type": "VARCHAR(100)"
+        }
+      ]
+    }
+  ],
+  "table_level_hits": [],
+  "table_level_probe_columns": [
+    "id",
+    "source_id",
+    "table_id",
+    "table_name",
+    "table_name_cn",
+    "schema_name",
+    "row_count",
+    "table_type",
+    "table_type_label",
+    "table_type_confidence",
+    "physical_primary_keys",
+    "logical_primary_keys",
+    "time_increment_field",
+    "time_increment_min",
+    "time_increment_max",
+    "avg_daily_increment_7d",
+    "sensitive_field_count",
+    "high_completeness_fields",
+    "mid_completeness_fields",
+    "low_completeness_fields",
+    "code_field_count",
+    "suspect_field_count",
+    "non_code_field_count",
+    "avg_standard_match_rate",
+    "quality_last_probe_time",
+    "sensitive_last_probe_time",
+    "code_last_probe_time",
+    "aggregated_at",
+    "task_id",
+    "increment_trend_7d",
+    "logical_foreign_key_count",
+    "rule_table_type",
+    "rule_confidence",
+    "rule_detail_json",
+    "ai_table_type",
+    "ai_confidence",
+    "ai_reason",
+    "ai_model",
+    "ai_status",
+    "ai_error",
+    "ai_business_tags",
+    "ai_business_tags_conf",
+    "ai_business_tags_reason",
+    "final_table_type",
+    "final_confidence",
+    "decision_source",
+    "judged_at",
+    "final_business_tags",
+    "business_tags_source",
+    "lifecycle_stage_lv1",
+    "lifecycle_stage_lv2",
+    "lifecycle_stage_full",
+    "lifecycle_confidence",
+    "lifecycle_source",
+    "analysis_report_text",
+    "analysis_report_json",
+    "analysis_report_status",
+    "analysis_report_model",
+    "analysis_report_error",
+    "analysis_report_generated_at",
+    "analysis_input_snapshot_json"
+  ]
+}

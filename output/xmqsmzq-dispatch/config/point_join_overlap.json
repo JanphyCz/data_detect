@@ -1,0 +1,78 @@
+{
+  "_deprecated": true,
+  "_deprecated_reason": "基于 code_field_enum_values 的 Top~1000 频次样本，不适用于表间 JOIN 键枚举交集。请使用 point_join_overlap_dfdv.json（datasource_fields_distinct_values 全量去重值）。",
+  "_superseded_by": "point_join_overlap_dfdv.json",
+  "evidence_source": "code_field_enum_values",
+  "enum_sizes": {
+    "COM_POINT_PLAN_TASK_PROJECT.ID": 1000,
+    "COM_POINT_PLAN_TASK_PROJECT.SOURCE_PROJECT_ID": 1000,
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.PROJECT_ID": 1000,
+    "COM_PROJECT_DISPATCH_IMPL_POINT.PROJECT_ID": 555,
+    "COM_PROJECT_DISPATCH_IMPL_POINT.SOURCE_ID": 555,
+    "COM_DISPATCH_TASK_ISSUED_PROJECT.SOURCE_ID": 1001
+  },
+  "join_hypothesis": {
+    "history_sql_current": {
+      "intersection": 0,
+      "a": 1000,
+      "b": 1000,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "history_fix_plan_id": {
+      "intersection": 326,
+      "a": 1000,
+      "b": 1000,
+      "match_rate_a": 0.326,
+      "match_rate_b": 0.326,
+      "sample_intersection": [
+        "212EC630-7C89-11EE-90F2-FA163E5A3C1F",
+        "03CFBFB0-7DDD-11EE-90F2-FA163E5A3C1F",
+        "E821B7E2-CB17-11ED-B0FD-FA163E5A3C1F",
+        "E8255792-CB17-11ED-B0FD-FA163E5A3C1F",
+        "E823B5CF-CB17-11ED-B0FD-FA163E5A3C1F"
+      ]
+    },
+    "current_sql_reserve": {
+      "intersection": 0,
+      "a": 1000,
+      "b": 555,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "current_via_plan_id_on_impl": {
+      "intersection": 0,
+      "a": 1000,
+      "b": 555,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_impl_reserve": {
+      "intersection": 0,
+      "a": 555,
+      "b": 1001,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_impl_source_plan": {
+      "intersection": 0,
+      "a": 555,
+      "b": 1001,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_plan_id": {
+      "intersection": 0,
+      "a": 1000,
+      "b": 1001,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    }
+  }
+}

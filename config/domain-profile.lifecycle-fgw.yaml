@@ -1,0 +1,51 @@
+# 发改「项目全生命周期」领域包（参考样例）
+# 配合 personal skill: physical-model-design
+
+domain_name: "项目全生命周期"
+domain_slug: "项目全生命周期"
+
+project_root: "D:/Thinvent/02_DataDetection_V/02_DataDetection"
+output_dir: "{project_root}/output"
+pipeline_dir: "{project_root}/output/physical_mapping"
+
+logic_excel: "{output_dir}/项目全生命周期-逻辑模型表结构.xlsx"
+logic_sheet: "逻辑模型表结构"
+
+mapping_excel: "{output_dir}/项目全生命周期-物理模型映射.xlsx"
+agent_bundle: "{output_dir}/物理模型映射-Agent复核包.md"
+agent_report: "{output_dir}/物理模型映射-复核报告-Agent.md"
+quality_summary: "{output_dir}/物理模型映射-质量摘要.json"
+issues_csv: "{output_dir}/物理模型映射-待复核清单.csv"
+field_corrections_csv: "{output_dir}/物理模型映射-字段纠正-Agent.csv"
+primary_rulings_json: "{output_dir}/物理模型映射-主表裁定-Agent.json"
+
+ontology_file: "{pipeline_dir}/config/field_ontology.yaml"
+stage_alignment_file: "{pipeline_dir}/config/stage_alignment.yaml"
+scoring_weights_file: "{pipeline_dir}/config/scoring_weights.yaml"
+table_rules_file: "{pipeline_dir}/config/table_rules.yaml"
+sql_generation_file: "{pipeline_dir}/config/sql_generation.yaml"
+
+target_schema: "dm_lifecycle"
+source_schema: "public"
+source_table_prefix: ""
+
+join_keys:
+  - project_code
+  - project_id
+  - unified_project_code
+  - source_project_id
+
+noise_table_substrings:
+  - productcode
+  - net_set_
+  - wj_jgjc_
+  - show_parent_goods
+  - show_price
+
+quality_gates:
+  primary_table_concentration_min: 0.80
+  high_confidence_ratio_min: 0.50
+  min_confidence_for_sql: 55
+
+apply_agent_field_corrections: true
+agent_corrections_csv: "物理模型映射-字段纠正-Agent-v2.csv"

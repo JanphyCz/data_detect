@@ -1,0 +1,90 @@
+{
+  "evidence_source": "datasource_fields_distinct_values",
+  "source_id": "DS-20260403-B4160994",
+  "value_sizes": {
+    "COM_POINT_PLAN_TASK_PROJECT.ID": 3942,
+    "COM_POINT_PLAN_TASK_PROJECT.SOURCE_PROJECT_ID": 2268,
+    "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT.PROJECT_ID": 2161,
+    "COM_PROJECT_DISPATCH_IMPL_POINT.PROJECT_ID": 555,
+    "COM_PROJECT_DISPATCH_IMPL_POINT.SOURCE_ID": 555,
+    "COM_DISPATCH_TASK_ISSUED_PROJECT.SOURCE_ID": 66515
+  },
+  "join_hypothesis": {
+    "history_sql_current": {
+      "intersection": 0,
+      "a": 2268,
+      "b": 2161,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "history_fix_plan_id": {
+      "intersection": 2161,
+      "a": 3942,
+      "b": 2161,
+      "match_rate_a": 0.548199,
+      "match_rate_b": 1.0,
+      "sample_intersection": [
+        "468587D6-8D07-11EF-8CEA-FA163E5A3C1F",
+        "DBEF08CF-7BA0-11EE-90F2-FA163E5A3C1F",
+        "DBF09EF2-7BA0-11EE-90F2-FA163E5A3C1F",
+        "DBEE462E-7BA0-11EE-90F2-FA163E5A3C1F",
+        "DBF38968-7BA0-11EE-90F2-FA163E5A3C1F"
+      ]
+    },
+    "current_sql_reserve": {
+      "intersection": 0,
+      "a": 2268,
+      "b": 555,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "current_fix_plan_id": {
+      "intersection": 555,
+      "a": 3942,
+      "b": 555,
+      "match_rate_a": 0.140791,
+      "match_rate_b": 1.0,
+      "sample_intersection": [
+        "8A88AA8B9A9B4D34019A9FD0A6590B98",
+        "8A88AA8B9A2D7FA0019A2F293ED818A8",
+        "8A88AA8B99F19A3E019A04B980A36B4A",
+        "6A0809B265342106A63F4D9705F578B1",
+        "8A88AA8B9A6CF6DD019A7084539D0250"
+      ]
+    },
+    "current_impl_source_vs_plan_id": {
+      "intersection": 0,
+      "a": 3942,
+      "b": 555,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_impl_project_id": {
+      "intersection": 0,
+      "a": 555,
+      "b": 66515,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_impl_source_id": {
+      "intersection": 0,
+      "a": 555,
+      "b": 66515,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    },
+    "issued_vs_plan_id": {
+      "intersection": 0,
+      "a": 3942,
+      "b": 66515,
+      "match_rate_a": 0.0,
+      "match_rate_b": 0.0,
+      "sample_intersection": []
+    }
+  }
+}

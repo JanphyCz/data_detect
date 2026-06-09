@@ -1,0 +1,60 @@
+{
+  "source_1_1773803036": {
+    "id": "source_1_1773803036",
+    "name": "pg测试",
+    "type": "postgresql",
+    "config": {
+      "host": "47.101.213.175",
+      "port": "5432",
+      "database": "kettle_meta",
+      "user": "postgres",
+      "password": "1a2w3e!@#"
+    },
+    "created_at": "2026-03-18 11:03:56",
+    "status": "active"
+  },
+  "source_sqlite_test": {
+    "id": "source_sqlite_test",
+    "name": "SQLite测试数据库",
+    "type": "sqlite",
+    "config": {
+      "path": "D:\\Thinvent\\临时文件夹\\TREA_Work\\02_DataDetection\\data\\test.db"
+    },
+    "created_at": "2026-03-18 12:00:00",
+    "status": "active"
+  },
+  "source_csv_test": {
+    "id": "source_csv_test",
+    "name": "CSV测试文件",
+    "type": "csv",
+    "config": {
+      "path": "D:\\Thinvent\\临时文件夹\\TREA_Work\\02_DataDetection\\data\\test_data.csv"
+    },
+    "created_at": "2026-03-18 12:00:01",
+    "status": "active"
+  },
+  "source_4_1773805644": {
+    "id": "source_4_1773805644",
+    "name": "_select_a_b_toubiaojine_from_dws_dws_ztbxwtz_qytbqcmxb_a_left_jo_202602020928.csv",
+    "type": "csv",
+    "config": {
+      "path": "D:\\Thinvent\\临时文件夹\\TREA_Work\\02_DataDetection\\data\\uploads\\_select_a_b_toubiaojine_from_dws_dws_ztbxwtz_qytbqcmxb_a_left_jo_202602020928.csv"
+    },
+    "created_at": "2026-03-18 11:47:24",
+    "status": "active"
+  },
+  "source_5_1773813617": {
+    "id": "source_5_1773813617",
+    "name": "pg测试",
+    "type": "postgresql",
+    "config": {
+      "host": "47.101.213.175",
+      "port": "5432",
+      "database": "postgres",
+      "user": "postgres",
+      "password": "1a2w3e!@#"
+    },
+    "created_at": "2026-03-18 14:00:17",
+    "status": "active"
+  }
+}

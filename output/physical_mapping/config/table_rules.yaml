@@ -1,0 +1,58 @@
+# Agent 复核后规则（2026-05-22）
+
+# 表名子串命中则视为噪声，召回/Top3/主表裁定均排除
+noise_table_substrings:
+  - productcode
+  - net_set_
+  - net_set_show
+  - wj_jgjc_
+  - show_parent_goods
+  - show_price
+  - zhaobiaogg  # 仅作降权时可单独配置；此处先不排除 cg_zhaobiaogginfo
+
+# 表名子串额外降权（不排除，但大幅减分）
+penalty_table_substrings:
+  void: 0.28
+  _bak: 0.20
+  backup: 0.20
+
+# 按逻辑实体 entity_code 强制优选主表（物理 table_name，大小写不敏感）
+primary_overrides:
+  xiang_mu_gui_shu_ze_ren_xin_xi_biao: PROJECT_RECORD_INFO
+  xiang_mu_pi_fu_gai_yao_xin_xi_biao: PROJECT_RECORD_INFO
+  xiang_mu_tou_zi_xin_xi_biao: COM_RESERVE_PLAN_TASK_PROJECT
+  ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao: ZX_PROJECT_BASIC_INFO
+  xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao: ZX_PROJECT_BASIC_INFO
+  bei_an_xiang_mu_bian_geng_qing_kuang_biao: PROJECT_RECORD_INFO
+  jun_gong_cai_wu_jue_suan_xin_xi_biao: PROJECT_BATCH_SAVE
+  ren_fang_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+  xiao_fang_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+  dang_an_zhuan_xiang_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+  huan_jing_ying_xiang_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+  jun_gong_gui_hua_he_shi_xin_xi_biao: PROJECT_BATCH_SAVE
+  neng_yuan_ying_xiang_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+  xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao: PROJECT_BATCH_SAVE
+
+# 竣工验收类：对资金支付表降权、对批次表加权（entity_code 列表）
+acceptance_entity_codes:
+  - ren_fang_yan_shou_xin_xi_biao
+  - xiao_fang_yan_shou_xin_xi_biao
+  - dang_an_zhuan_xiang_yan_shou_xin_xi_biao
+  - huan_jing_ying_xiang_yan_shou_xin_xi_biao
+  - jun_gong_gui_hua_he_shi_xin_xi_biao
+  - neng_yuan_ying_xiang_yan_shou_xin_xi_biao
+  - xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao
+  - jun_gong_cai_wu_jue_suan_xin_xi_biao
+
+acceptance_prefer_table: PROJECT_BATCH_SAVE
+acceptance_avoid_table: PROJECT_FUNDS_PAY_INFO
+acceptance_prefer_bonus: 0.18
+acceptance_avoid_penalty: 0.22
+
+# 批复/责任类：VOID 表名降权
+void_table_penalty: 0.25
+void_penalty_entity_codes:
+  - xiang_mu_gui_shu_ze_ren_xin_xi_biao
+  - xiang_mu_pi_fu_gai_yao_xin_xi_biao
+  - ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao
+  - xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao

@@ -1,0 +1,17 @@
+# 物理模型 SQL 生成配置（PG）
+
+target_schema: dm_lifecycle
+source_schema: public
+
+# ODS 层前缀（若源表已落 ODS，可改为 ods_xxx_）；空则使用 source_schema.table
+source_table_prefix: ""
+
+# 清洗结果写入方式注释：INSERT / CTAS / VIEW
+cleanse_output_hint: "INSERT INTO {target_schema}.{table} (...)"
+
+# 低于该置信度且非「直接映射/同义」时，SELECT 中用 NULL 占位并在注释标明
+min_confidence_for_sql: 55
+
+# 应用 Agent 字段纠正 CSV（待补采 → NULL）
+apply_agent_field_corrections: true
+agent_corrections_csv: "物理模型映射-字段纠正-Agent-v2.csv"

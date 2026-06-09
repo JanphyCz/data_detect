@@ -1,0 +1,146 @@
+{
+  "invalid": [],
+  "valid_by_dwd": {
+    "dwd_xmqsmzq_xmbdjbxxb": {
+      "invalid_count": 0,
+      "invalid": []
+    },
+    "dwd_xmqsmzq_zbggwjxxkb": {
+      "invalid_count": 0,
+      "invalid": []
+    },
+    "dwd_xmqsmzq_tbxxkb": {
+      "invalid_count": 0,
+      "invalid": []
+    },
+    "dwd_xmqsmzq_kpbjgxxkb": {
+      "invalid_count": 0,
+      "invalid": []
+    },
+    "dwd_xmqsmzq_zbgsmxkb": {
+      "invalid_count": 0,
+      "invalid": []
+    },
+    "dwd_xmqsmzq_zbtzsjgkb": {
+      "invalid_count": 0,
+      "invalid": []
+    }
+  },
+  "missing_key": [
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "kaibiaodate"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaotype"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "biaoduanguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiname"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "statuscode"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaofangshi"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_tbxxkb",
+      "src_table": "cg_toubiaodanwei",
+      "field_name": "iszhongbiao"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "projectguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "projectno"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "projectname"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaotype"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "biaoduanguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiname"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "statuscode"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaofangshi"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_kpbjgxxkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaotype"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "biaoduanguid"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiname"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "statuscode"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhaobiaofangshi"
+    },
+    {
+      "dwd_table": "dwd_xmqsmzq_zbtzsjgkb",
+      "src_table": "cg_biaoduaninfo",
+      "field_name": "zhongbiaodanweiguid"
+    }
+  ]
+}

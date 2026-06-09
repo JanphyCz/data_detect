@@ -1,0 +1,3814 @@
+# 公共资源交易中心 CG 代码字段枚举映射（自动生成）
+meta:
+  source_id: "DS-20260413-0C11638D"
+  source_name: "发改-公共资源交易中心"
+  generated_at: "2026-06-01T01:20:45.646Z"
+  note: "由 code_field_enum_values / enum_samples 生成；四字段业务码表见 four_fields_value_dict.yaml"
+fields:
+  cg_biaoduaninfo.bdfirsttype:
+    table: "cg_biaoduaninfo"
+    field: "bdfirsttype"
+    field_cn: "标段一级类型"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "11439"
+      -
+        code: "02"
+        label: ""
+        count: "2688"
+      -
+        code: "03"
+        label: ""
+        count: "635"
+      -
+        code: "0210"
+        label: ""
+        count: "45"
+  cg_biaoduaninfo.bdsecondtype:
+    table: "cg_biaoduaninfo"
+    field: "bdsecondtype"
+    field_cn: "标段二级类型"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "11439"
+      -
+        code: "C"
+        label: ""
+        count: "7943"
+      -
+        code: "A"
+        label: ""
+        count: "7538"
+      -
+        code: "B"
+        label: ""
+        count: "1496"
+      -
+        code: "0203"
+        label: ""
+        count: "1135"
+      -
+        code: "0205"
+        label: ""
+        count: "644"
+      -
+        code: "03"
+        label: ""
+        count: "635"
+      -
+        code: "0206"
+        label: ""
+        count: "622"
+      -
+        code: "99"
+        label: ""
+        count: "341"
+      -
+        code: "0202"
+        label: ""
+        count: "155"
+      -
+        code: "0207"
+        label: ""
+        count: "52"
+      -
+        code: "0204"
+        label: ""
+        count: "48"
+      -
+        code: "0210"
+        label: ""
+        count: "45"
+      -
+        code: "0201"
+        label: ""
+        count: "32"
+  cg_biaoduaninfo.bdthirdtype:
+    table: "cg_biaoduaninfo"
+    field: "bdthirdtype"
+    field_cn: "标段三级类型"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "147"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "7578"
+      -
+        code: "01;01"
+        label: ""
+        count: "1582"
+      -
+        code: "01;01;01"
+        label: ""
+        count: "970"
+      -
+        code: "0206"
+        label: ""
+        count: "594"
+      -
+        code: "0203"
+        label: ""
+        count: "584"
+      -
+        code: "03"
+        label: ""
+        count: "534"
+      -
+        code: "01;01;01;01"
+        label: ""
+        count: "523"
+      -
+        code: "0205"
+        label: ""
+        count: "323"
+      -
+        code: "01;01;01;01;01"
+        label: ""
+        count: "246"
+      -
+        code: "01;01;01;01;01;01"
+        label: ""
+        count: "176"
+      -
+        code: "0203;0203"
+        label: ""
+        count: "125"
+      -
+        code: "0202"
+        label: ""
+        count: "105"
+      -
+        code: "01;01;01;01;01;01;01"
+        label: ""
+        count: "90"
+      -
+        code: "0205;0205"
+        label: ""
+        count: "66"
+      -
+        code: "01;01;01;01;01;01;01;01"
+        label: ""
+        count: "66"
+      -
+        code: "0205;0205;0205"
+        label: ""
+        count: "62"
+      -
+        code: "0203;0203;0203"
+        label: ""
+        count: "62"
+      -
+        code: "01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "61"
+      -
+        code: "03;03"
+        label: ""
+        count: "56"
+      -
+        code: "0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "54"
+      -
+        code: "0205;0205;0205;0205"
+        label: ""
+        count: "50"
+      -
+        code: "0205;0205;0205;0205;0205"
+        label: ""
+        count: "49"
+      -
+        code: "0203;0203;0203;0203"
+        label: ""
+        count: "47"
+      -
+        code: "0207"
+        label: ""
+        count: "47"
+      -
+        code: "0204"
+        label: ""
+        count: "46"
+      -
+        code: "0203;0203;0203;0203;0203"
+        label: ""
+        count: "41"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "41"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "30"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "28"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "27"
+      -
+        code: "0202;0203"
+        label: ""
+        count: "27"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "25"
+      -
+        code: "03;03;03"
+        label: ""
+        count: "24"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "21"
+      -
+        code: "0201"
+        label: ""
+        count: "21"
+      -
+        code: "0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "21"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "20"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "19"
+      -
+        code: "0206;0206"
+        label: ""
+        count: "17"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "17"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "16"
+      -
+        code: "0203;0202"
+        label: ""
+        count: "15"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "15"
+      -
+        code: "0202;0202"
+        label: ""
+        count: "14"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "13"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "10"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "10"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "10"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "9"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "9"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "9"
+      -
+        code: "0202;0202;0203"
+        label: ""
+        count: "8"
+      -
+        code: "0201;0201;0201;0201;0201;0201;0201"
+        label: ""
+        count: "7"
+      -
+        code: "03;03;03;03"
+        label: ""
+        count: "7"
+      -
+        code: "0203;01"
+        label: ""
+        count: "7"
+      -
+        code: "03;01"
+        label: ""
+        count: "6"
+      -
+        code: "01;03"
+        label: ""
+        count: "6"
+      -
+        code: "0203;0202;0202"
+        label: ""
+        count: "6"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "5"
+      -
+        code: "0202;0203;0203"
+        label: ""
+        count: "5"
+      -
+        code: "0202;01"
+        label: ""
+        count: "5"
+      -
+        code: "0202;0202;01"
+        label: ""
+        count: "5"
+      -
+        code: "0202;0203;0203;0203"
+        label: ""
+        count: "4"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "4"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "4"
+      -
+        code: "01;03;03"
+        label: ""
+        count: "4"
+      -
+        code: "0206;01"
+        label: ""
+        count: "4"
+      -
+        code: "0202;0202;0203;0203;0203;0203"
+        label: ""
+        count: "4"
+      -
+        code: "0202;0202;0203;0203"
+        label: ""
+        count: "4"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "4"
+      -
+        code: "03;0203"
+        label: ""
+        count: "3"
+      -
+        code: "0203;0203;0203;0202"
+        label: ""
+        count: "3"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "3"
+      -
+        code: "0202;0202;0202;0203;0203;0203;0203"
+        label: ""
+        count: "3"
+      -
+        code: "0202;0202;0202"
+        label: ""
+        count: "2"
+      -
+        code: "0203;0202;0202;0202"
+        label: ""
+        count: "2"
+      -
+        code: "0202;0202;0203;0203;0203"
+        label: ""
+        count: "2"
+      -
+        code: "0206;0206;0206"
+        label: ""
+        count: "2"
+      -
+        code: "0203;0203;01;01;01;01;01;01"
+        label: ""
+        count: "2"
+      -
+        code: "03;0206"
+        label: ""
+        count: "2"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "2"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "2"
+      -
+        code: "01;0203;01;01"
+        label: ""
+        count: "2"
+      -
+        code: "0207;0207"
+        label: ""
+        count: "2"
+      -
+        code: "0202;0202;0202;0202;0203;0203;0203"
+        label: ""
+        count: "2"
+      -
+        code: "0202;01;01;01"
+        label: ""
+        count: "2"
+      -
+        code: "0203;0203;0202"
+        label: ""
+        count: "2"
+      -
+        code: "03;03;03;03;03;03;03;03;03;03"
+        label: ""
+        count: "2"
+      -
+        code: "01;0202"
+        label: ""
+        count: "2"
+      -
+        code: "01;0203;0203;0203"
+        label: ""
+        count: "2"
+      -
+        code: "01;01;0206"
+        label: ""
+        count: "2"
+      -
+        code: "0202;0202;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "2"
+      -
+        code: "01;0203"
+        label: ""
+        count: "2"
+      -
+        code: "0201;0205"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;0202;0202"
+        label: ""
+        count: "1"
+      -
+        code: "0203;03;0205"
+        label: ""
+        count: "1"
+      -
+        code: "0203;01;01;0203;0202;0202"
+        label: ""
+        count: "1"
+      -
+        code: "01;0206;01;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;01;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0203;0202"
+        label: ""
+        count: "1"
+      -
+        code: "0205;01;01;0201;0201;0201;0201;0201;0201;0201"
+        label: ""
+        count: "1"
+      -
+        code: "0201;01"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;0203;0203;0203;0203;0202;0202;0202;0202;0202;0202;0202;0202;0202;0202;0202;0202;0202;"
+        label: ""
+        count: "1"
+      -
+        code: "0205;01;0201"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0206;01;0201;0201;0201;0201;0201;0201;0201;01;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "03;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0205;0201;0201;0201;0201;0204"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0202;0202;0202;0202;0202;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0204;0201"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;0203;0203;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0205;0205;0205;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "1"
+      -
+        code: "0201;0201;0201;0201;0205;0205;0205;0205;0205;01"
+        label: ""
+        count: "1"
+      -
+        code: "01;0202;01"
+        label: ""
+        count: "1"
+      -
+        code: "01;0203;0203;0203;0203;0203;0203;0203;0201;0201;0201;0201;0201;0201;0201;01;01;01;01;01;01;0206;0206"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0202;0202;0202;0202;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0207;01"
+        label: ""
+        count: "1"
+      -
+        code: "03;03;01"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;01;01;01;0205;0205;0205"
+        label: ""
+        count: "1"
+      -
+        code: "03;03;03;0207"
+        label: ""
+        count: "1"
+      -
+        code: "01;0205"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0203;0203;0203;0203;0205;0205"
+        label: ""
+        count: "1"
+      -
+        code: "01;0207"
+        label: ""
+        count: "1"
+      -
+        code: "01;0204"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "03;01;03"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0205;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;01;0203;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0202;0202;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0202;0203;0203;0203;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "03;03;03;03;03"
+        label: ""
+        count: "1"
+      -
+        code: "01;0205;01"
+        label: ""
+        count: "1"
+      -
+        code: "01;01;01;0203;0203;0203;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0204;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0206;0206;0206;0206"
+        label: ""
+        count: "1"
+      -
+        code: "0206;0207"
+        label: ""
+        count: "1"
+      -
+        code: "0207;0201;0201;0201;0201;0201;0201;0201"
+        label: ""
+        count: "1"
+      -
+        code: "01;0206"
+        label: ""
+        count: "1"
+      -
+        code: "0201;0201;0201;0201;0201;0201;0201;0205;0205;0205;0205;0205;0205;0205;0205"
+        label: ""
+        count: "1"
+      -
+        code: "0201;0206"
+        label: ""
+        count: "1"
+      -
+        code: "0206;0203"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;0203;0203;0202;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0203;0203;0203;0202;01;01;01;01"
+        label: ""
+        count: "1"
+      -
+        code: "0203;0206;0206"
+        label: ""
+        count: "1"
+  cg_biaoduaninfo.projectjiaoyitype:
+    table: "cg_biaoduaninfo"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类型"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "16977"
+      -
+        code: "XE"
+        label: ""
+        count: "5793"
+      -
+        code: "A"
+        label: ""
+        count: "5743"
+      -
+        code: "K"
+        label: ""
+        count: "1162"
+      -
+        code: "LQ"
+        label: ""
+        count: "1094"
+      -
+        code: "YG"
+        label: ""
+        count: "974"
+      -
+        code: "E"
+        label: ""
+        count: "799"
+      -
+        code: "F"
+        label: ""
+        count: "550"
+      -
+        code: "NY"
+        label: ""
+        count: "235"
+      -
+        code: "I"
+        label: ""
+        count: "104"
+      -
+        code: "LY"
+        label: ""
+        count: "73"
+      -
+        code: "ZY"
+        label: ""
+        count: "47"
+      -
+        code: "W"
+        label: ""
+        count: "43"
+      -
+        code: "R"
+        label: ""
+        count: "12"
+  cg_biaoduaninfo.zhaobiaofangshi:
+    table: "cg_biaoduaninfo"
+    field: "zhaobiaofangshi"
+    field_cn: "招标方式"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "16"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "11054"
+      -
+        code: "公"
+        label: ""
+        count: "8225"
+      -
+        code: "磋"
+        label: ""
+        count: "4821"
+      -
+        code: "C"
+        label: ""
+        count: "2784"
+      -
+        code: "竞"
+        label: ""
+        count: "2634"
+      -
+        code: "Q"
+        label: ""
+        count: "1480"
+      -
+        code: "3"
+        label: ""
+        count: "1050"
+      -
+        code: "单"
+        label: ""
+        count: "724"
+      -
+        code: "询"
+        label: ""
+        count: "571"
+      -
+        code: "J"
+        label: ""
+        count: "179"
+      -
+        code: "2"
+        label: ""
+        count: "39"
+      -
+        code: "X"
+        label: ""
+        count: "16"
+      -
+        code: "D"
+        label: ""
+        count: "13"
+      -
+        code: "E"
+        label: ""
+        count: "9"
+      -
+        code: "5"
+        label: ""
+        count: "5"
+      -
+        code: "邀"
+        label: ""
+        count: "1"
+  cg_biaoduantype.bdfirsttype:
+    table: "cg_biaoduantype"
+    field: "bdfirsttype"
+    field_cn: "BDFirstType"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "10013"
+      -
+        code: "02"
+        label: ""
+        count: "3402"
+      -
+        code: "03"
+        label: ""
+        count: "1077"
+      -
+        code: "un"
+        label: ""
+        count: "48"
+  cg_biaoduantype.bdsecondtype:
+    table: "cg_biaoduantype"
+    field: "bdsecondtype"
+    field_cn: "BDSecondType"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "10019"
+      -
+        code: "03"
+        label: ""
+        count: "4508"
+      -
+        code: "0205"
+        label: ""
+        count: "804"
+      -
+        code: "0203"
+        label: ""
+        count: "657"
+      -
+        code: "0202"
+        label: ""
+        count: "611"
+      -
+        code: "0204"
+        label: ""
+        count: "481"
+      -
+        code: "0207"
+        label: ""
+        count: "391"
+      -
+        code: "0201"
+        label: ""
+        count: "277"
+      -
+        code: "0206"
+        label: ""
+        count: "179"
+      -
+        code: "unde"
+        label: ""
+        count: "48"
+      -
+        code: "0208"
+        label: ""
+        count: "2"
+      -
+        code: "02"
+        label: ""
+        count: "1"
+  cg_biaoduantype.bdthirdtype:
+    table: "cg_biaoduantype"
+    field: "bdthirdtype"
+    field_cn: "BDThirdType"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "10013"
+      -
+        code: "03"
+        label: ""
+        count: "1077"
+      -
+        code: "0205"
+        label: ""
+        count: "804"
+      -
+        code: "0203"
+        label: ""
+        count: "657"
+      -
+        code: "0202"
+        label: ""
+        count: "611"
+      -
+        code: "0204"
+        label: ""
+        count: "481"
+      -
+        code: "0207"
+        label: ""
+        count: "391"
+      -
+        code: "0201"
+        label: ""
+        count: "277"
+      -
+        code: "0206"
+        label: ""
+        count: "179"
+      -
+        code: "undefined"
+        label: ""
+        count: "30"
+      -
+        code: "* TRIAL *"
+        label: ""
+        count: "18"
+      -
+        code: "0208"
+        label: ""
+        count: "2"
+  cg_caigouitem.auditstatus:
+    table: "cg_caigouitem"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "186406"
+      -
+        code: "1"
+        label: ""
+        count: "142"
+      -
+        code: "0"
+        label: ""
+        count: "51"
+  cg_caigoujh.auditstatus:
+    table: "cg_caigoujh"
+    field: "auditstatus"
+    field_cn: "AUDITSTATUS"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "148973"
+      -
+        code: "1"
+        label: ""
+        count: "122"
+      -
+        code: "2"
+        label: ""
+        count: "83"
+      -
+        code: "4"
+        label: ""
+        count: "4"
+  cg_caigoujh.projectjiaoyitype:
+    table: "cg_caigoujh"
+    field: "projectjiaoyitype"
+    field_cn: "PROJECTJIAOYITYPE"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "1"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "149182"
+  cg_caigouyugao.auditstatus:
+    table: "cg_caigouyugao"
+    field: "auditstatus"
+    field_cn: "AUDITSTATUS"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "155800"
+      -
+        code: "1"
+        label: ""
+        count: "101"
+      -
+        code: "2"
+        label: ""
+        count: "95"
+      -
+        code: "4"
+        label: ""
+        count: "17"
+  cg_caigouyugao.projectjiaoyitype:
+    table: "cg_caigouyugao"
+    field: "projectjiaoyitype"
+    field_cn: "PROJECTJIAOYITYPE"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "1"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "156013"
+  cg_caigouyugao.zhaobiaofangshi:
+    table: "cg_caigouyugao"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "8"
+    values:
+      -
+        code: "公"
+        label: ""
+        count: "429"
+      -
+        code: "邀"
+        label: ""
+        count: "107"
+      -
+        code: "竞"
+        label: ""
+        count: "53"
+      -
+        code: "单"
+        label: ""
+        count: "45"
+      -
+        code: "询"
+        label: ""
+        count: "37"
+      -
+        code: "框架"
+        label: ""
+        count: "5"
+      -
+        code: "磋"
+        label: ""
+        count: "4"
+      -
+        code: "G"
+        label: ""
+        count: "2"
+  cg_candidatepub.auditstatus:
+    table: "cg_candidatepub"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "11936"
+      -
+        code: "1"
+        label: ""
+        count: "26"
+      -
+        code: "2"
+        label: ""
+        count: "15"
+      -
+        code: "4"
+        label: ""
+        count: "7"
+  cg_candidatepub.projectjiaoyitype:
+    table: "cg_candidatepub"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "15"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "4823"
+      -
+        code: "XE"
+        label: ""
+        count: "4064"
+      -
+        code: "K"
+        label: ""
+        count: "899"
+      -
+        code: "E"
+        label: ""
+        count: "738"
+      -
+        code: "F"
+        label: ""
+        count: "454"
+      -
+        code: "YG"
+        label: ""
+        count: "450"
+      -
+        code: "NY"
+        label: ""
+        count: "204"
+      -
+        code: "B"
+        label: ""
+        count: "172"
+      -
+        code: "I"
+        label: ""
+        count: "76"
+      -
+        code: "ZY"
+        label: ""
+        count: "27"
+      -
+        code: "LY"
+        label: ""
+        count: "26"
+      -
+        code: "L"
+        label: ""
+        count: "23"
+      -
+        code: "W"
+        label: ""
+        count: "22"
+      -
+        code: "JD"
+        label: ""
+        count: "5"
+      -
+        code: "M"
+        label: ""
+        count: "3"
+  cg_candidatepub.zhaobiaofangshi:
+    table: "cg_candidatepub"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "8"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "7903"
+      -
+        code: "C"
+        label: ""
+        count: "1891"
+      -
+        code: "Q"
+        label: ""
+        count: "1088"
+      -
+        code: "J"
+        label: ""
+        count: "87"
+      -
+        code: "D"
+        label: ""
+        count: "15"
+      -
+        code: "X"
+        label: ""
+        count: "6"
+      -
+        code: "E"
+        label: ""
+        count: "5"
+      -
+        code: "公"
+        label: ""
+        count: "2"
+  cg_chengqing.auditstatus:
+    table: "cg_chengqing"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "11626"
+      -
+        code: "2"
+        label: ""
+        count: "51"
+      -
+        code: "4"
+        label: ""
+        count: "32"
+  cg_chengqing.projectjiaoyitype:
+    table: "cg_chengqing"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类(疑)"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "4660"
+      -
+        code: "A"
+        label: ""
+        count: "3954"
+      -
+        code: "XE"
+        label: ""
+        count: "1318"
+      -
+        code: "E"
+        label: ""
+        count: "495"
+      -
+        code: "F"
+        label: ""
+        count: "352"
+      -
+        code: "K"
+        label: ""
+        count: "318"
+      -
+        code: "YG"
+        label: ""
+        count: "203"
+      -
+        code: "NY"
+        label: ""
+        count: "171"
+      -
+        code: "I"
+        label: ""
+        count: "82"
+      -
+        code: "W"
+        label: ""
+        count: "26"
+      -
+        code: "LY"
+        label: ""
+        count: "25"
+      -
+        code: "ZY"
+        label: ""
+        count: "24"
+      -
+        code: "R"
+        label: ""
+        count: "1"
+  cg_chengqing.zhaobiaofangshi:
+    table: "cg_chengqing"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "11"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "6139"
+      -
+        code: "公"
+        label: ""
+        count: "2747"
+      -
+        code: "磋"
+        label: ""
+        count: "1162"
+      -
+        code: "竞"
+        label: ""
+        count: "593"
+      -
+        code: "C"
+        label: ""
+        count: "550"
+      -
+        code: "Q"
+        label: ""
+        count: "248"
+      -
+        code: "询"
+        label: ""
+        count: "135"
+      -
+        code: "J"
+        label: ""
+        count: "26"
+      -
+        code: "单"
+        label: ""
+        count: "23"
+      -
+        code: "X"
+        label: ""
+        count: "4"
+      -
+        code: "D"
+        label: ""
+        count: "1"
+  cg_chubufabao.auditstatus:
+    table: "cg_chubufabao"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "12131"
+      -
+        code: "1"
+        label: ""
+        count: "31"
+      -
+        code: "2"
+        label: ""
+        count: "21"
+      -
+        code: "4"
+        label: ""
+        count: "17"
+  cg_chubufabao.fabaotype:
+    table: "cg_chubufabao"
+    field: "fabaotype"
+    field_cn: "fabaotype"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "6"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "4380"
+      -
+        code: "1"
+        label: ""
+        count: "1185"
+      -
+        code: "4"
+        label: ""
+        count: "409"
+      -
+        code: "2"
+        label: ""
+        count: "371"
+      -
+        code: "5"
+        label: ""
+        count: "46"
+      -
+        code: "9"
+        label: ""
+        count: "18"
+  cg_chubufabao.projectjiaoyitype:
+    table: "cg_chubufabao"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易类型"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "XE"
+        label: ""
+        count: "5081"
+      -
+        code: "A"
+        label: ""
+        count: "4979"
+      -
+        code: "K"
+        label: ""
+        count: "930"
+      -
+        code: "YG"
+        label: ""
+        count: "782"
+      -
+        code: "E"
+        label: ""
+        count: "722"
+      -
+        code: "F"
+        label: ""
+        count: "420"
+      -
+        code: "NY"
+        label: ""
+        count: "155"
+      -
+        code: "I"
+        label: ""
+        count: "90"
+      -
+        code: "LY"
+        label: ""
+        count: "54"
+      -
+        code: "W"
+        label: ""
+        count: "41"
+      -
+        code: "ZY"
+        label: ""
+        count: "35"
+      -
+        code: "R"
+        label: ""
+        count: "9"
+  cg_chubufabao.projecttype:
+    table: "cg_chubufabao"
+    field: "projecttype"
+    field_cn: "projecttype"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "5"
+        label: ""
+        count: "414"
+      -
+        code: "1"
+        label: ""
+        count: "243"
+      -
+        code: "2"
+        label: ""
+        count: "55"
+      -
+        code: "3"
+        label: ""
+        count: "10"
+  cg_chubufabao.zhaobiaofangshi:
+    table: "cg_chubufabao"
+    field: "zhaobiaofangshi"
+    field_cn: "招标方式"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "7"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "9439"
+      -
+        code: "C"
+        label: ""
+        count: "2371"
+      -
+        code: "Q"
+        label: ""
+        count: "1305"
+      -
+        code: "J"
+        label: ""
+        count: "148"
+      -
+        code: "D"
+        label: ""
+        count: "13"
+      -
+        code: "X"
+        label: ""
+        count: "13"
+      -
+        code: "E"
+        label: ""
+        count: "8"
+  cg_complaint.projectjiaoyitype:
+    table: "cg_complaint"
+    field: "projectjiaoyitype"
+    field_cn: "ProjectJiaoYiType"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "F"
+        label: ""
+        count: "2"
+      -
+        code: "E"
+        label: ""
+        count: "2"
+      -
+        code: "I"
+        label: ""
+        count: "2"
+      -
+        code: "A"
+        label: ""
+        count: "1"
+  cg_gzgonggao.auditstatus:
+    table: "cg_gzgonggao"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "6027"
+      -
+        code: "4"
+        label: ""
+        count: "14"
+      -
+        code: "2"
+        label: ""
+        count: "9"
+      -
+        code: "1"
+        label: ""
+        count: "1"
+  cg_gzgonggao.projectjiaoyitype:
+    table: "cg_gzgonggao"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "4453"
+      -
+        code: "A"
+        label: ""
+        count: "1135"
+      -
+        code: "XE"
+        label: ""
+        count: "413"
+      -
+        code: "K"
+        label: ""
+        count: "224"
+      -
+        code: "YG"
+        label: ""
+        count: "124"
+      -
+        code: "F"
+        label: ""
+        count: "78"
+      -
+        code: "LQ"
+        label: ""
+        count: "52"
+      -
+        code: "NY"
+        label: ""
+        count: "30"
+      -
+        code: "W"
+        label: ""
+        count: "12"
+      -
+        code: "I"
+        label: ""
+        count: "11"
+      -
+        code: "ZY"
+        label: ""
+        count: "11"
+      -
+        code: "LY"
+        label: ""
+        count: "9"
+  cg_gzgonggao.zhaobiaofangshi:
+    table: "cg_gzgonggao"
+    field: "zhaobiaofangshi"
+    field_cn: "交易方式"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "公"
+        label: ""
+        count: "2716"
+      -
+        code: "G"
+        label: ""
+        count: "1763"
+      -
+        code: "磋"
+        label: ""
+        count: "1047"
+      -
+        code: "竞"
+        label: ""
+        count: "538"
+      -
+        code: "C"
+        label: ""
+        count: "254"
+      -
+        code: "询"
+        label: ""
+        count: "152"
+      -
+        code: "3"
+        label: ""
+        count: "46"
+      -
+        code: "J"
+        label: ""
+        count: "12"
+      -
+        code: "E"
+        label: ""
+        count: "6"
+      -
+        code: "2"
+        label: ""
+        count: "5"
+      -
+        code: "X"
+        label: ""
+        count: "3"
+      -
+        code: "5"
+        label: ""
+        count: "1"
+  cg_objection.projectjiaoyitype:
+    table: "cg_objection"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "9"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "423"
+      -
+        code: "M"
+        label: ""
+        count: "323"
+      -
+        code: "F"
+        label: ""
+        count: "31"
+      -
+        code: "E"
+        label: ""
+        count: "13"
+      -
+        code: "XE"
+        label: ""
+        count: "6"
+      -
+        code: "I"
+        label: ""
+        count: "6"
+      -
+        code: "R"
+        label: ""
+        count: "3"
+      -
+        code: "K"
+        label: ""
+        count: "2"
+      -
+        code: "ZY"
+        label: ""
+        count: "1"
+  cg_pingweibeian.auditstatus:
+    table: "cg_pingweibeian"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "38956"
+      -
+        code: "2"
+        label: ""
+        count: "41"
+      -
+        code: "1"
+        label: ""
+        count: "32"
+      -
+        code: "4"
+        label: ""
+        count: "7"
+  cg_pingweibeian.projectjiaoyitype:
+    table: "cg_pingweibeian"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "1"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "316"
+  cg_pingweibeian.zhaobiaofangshi:
+    table: "cg_pingweibeian"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "7"
+    values:
+      -
+        code: "公"
+        label: ""
+        count: "18"
+      -
+        code: "邀"
+        label: ""
+        count: "17"
+      -
+        code: "单"
+        label: ""
+        count: "12"
+      -
+        code: "磋"
+        label: ""
+        count: "2"
+      -
+        code: "询"
+        label: ""
+        count: "2"
+      -
+        code: "竞"
+        label: ""
+        count: "2"
+      -
+        code: "框架"
+        label: ""
+        count: "1"
+  cg_projectinfo.auditstatus:
+    table: "cg_projectinfo"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "35378"
+      -
+        code: "4"
+        label: ""
+        count: "47"
+      -
+        code: "1"
+        label: ""
+        count: "34"
+      -
+        code: "2"
+        label: ""
+        count: "30"
+  cg_projectinfo.projectjiaoyitype:
+    table: "cg_projectinfo"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "21593"
+      -
+        code: "XE"
+        label: ""
+        count: "5095"
+      -
+        code: "A"
+        label: ""
+        count: "5039"
+      -
+        code: "K"
+        label: ""
+        count: "931"
+      -
+        code: "YG"
+        label: ""
+        count: "784"
+      -
+        code: "LQ"
+        label: ""
+        count: "629"
+      -
+        code: "E"
+        label: ""
+        count: "594"
+      -
+        code: "F"
+        label: ""
+        count: "427"
+      -
+        code: "NY"
+        label: ""
+        count: "158"
+      -
+        code: "I"
+        label: ""
+        count: "93"
+      -
+        code: "ZY"
+        label: ""
+        count: "57"
+      -
+        code: "LY"
+        label: ""
+        count: "54"
+      -
+        code: "W"
+        label: ""
+        count: "32"
+      -
+        code: "R"
+        label: ""
+        count: "9"
+  cg_projectinfo.projecttype:
+    table: "cg_projectinfo"
+    field: "projecttype"
+    field_cn: "projecttype"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "11"
+    values:
+      -
+        code: "其他"
+        label: ""
+        count: "1970"
+      -
+        code: "公业"
+        label: ""
+        count: "1103"
+      -
+        code: "工业"
+        label: ""
+        count: "533"
+      -
+        code: "市政基础设施工程"
+        label: ""
+        count: "429"
+      -
+        code: "房屋建筑工程-民用"
+        label: ""
+        count: "376"
+      -
+        code: "其他工程"
+        label: ""
+        count: "172"
+      -
+        code: "房屋建筑工程-工业"
+        label: ""
+        count: "114"
+      -
+        code: "装饰工程"
+        label: ""
+        count: "56"
+      -
+        code: "安装工程"
+        label: ""
+        count: "34"
+      -
+        code: "桥梁隧道工程"
+        label: ""
+        count: "7"
+      -
+        code: "园林绿化工程"
+        label: ""
+        count: "5"
+  cg_projectinfo.zhaobiaofangshi:
+    table: "cg_projectinfo"
+    field: "zhaobiaofangshi"
+    field_cn: "招标方式"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "17"
+    values:
+      -
+        code: "公"
+        label: ""
+        count: "10119"
+      -
+        code: "G"
+        label: ""
+        count: "8872"
+      -
+        code: "磋"
+        label: ""
+        count: "6619"
+      -
+        code: "竞"
+        label: ""
+        count: "3266"
+      -
+        code: "C"
+        label: ""
+        count: "2372"
+      -
+        code: "Q"
+        label: ""
+        count: "1297"
+      -
+        code: "单"
+        label: ""
+        count: "842"
+      -
+        code: "询"
+        label: ""
+        count: "741"
+      -
+        code: "3"
+        label: ""
+        count: "589"
+      -
+        code: "J"
+        label: ""
+        count: "148"
+      -
+        code: "2"
+        label: ""
+        count: "35"
+      -
+        code: "D"
+        label: ""
+        count: "13"
+      -
+        code: "X"
+        label: ""
+        count: "13"
+      -
+        code: "E"
+        label: ""
+        count: "8"
+      -
+        code: "5"
+        label: ""
+        count: "5"
+      -
+        code: "邀"
+        label: ""
+        count: "5"
+      -
+        code: "T"
+        label: ""
+        count: "1"
+  cg_shumianreport.auditstatus:
+    table: "cg_shumianreport"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "3140"
+      -
+        code: "2"
+        label: ""
+        count: "179"
+      -
+        code: "4"
+        label: ""
+        count: "52"
+      -
+        code: "1"
+        label: ""
+        count: "11"
+  cg_shumianreport.projectjiaoyitype:
+    table: "cg_shumianreport"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "5"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "3114"
+      -
+        code: "F"
+        label: ""
+        count: "161"
+      -
+        code: "NY"
+        label: ""
+        count: "57"
+      -
+        code: "M"
+        label: ""
+        count: "47"
+      -
+        code: "W"
+        label: ""
+        count: "4"
+      -
+        code: "I"
+        label: ""
+        count: "2"
+  cg_shumianreport.zhaobiaofangshi:
+    table: "cg_shumianreport"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "邀"
+        label: ""
+        count: "5"
+      -
+        code: "公"
+        label: ""
+        count: "4"
+      -
+        code: "单"
+        label: ""
+        count: "1"
+  cg_weituoinfo.projectjiaoyitype:
+    table: "cg_weituoinfo"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类别"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "2"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "4441"
+      -
+        code: "I"
+        label: ""
+        count: "1"
+      -
+        code: "W"
+        label: ""
+        count: "1"
+  cg_yaoqinginfo.projectjiaoyitype:
+    table: "cg_yaoqinginfo"
+    field: "projectjiaoyitype"
+    field_cn: "projectjiaoyitype"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "6"
+    values:
+      -
+        code: "XE"
+        label: ""
+        count: "1164"
+      -
+        code: "M"
+        label: ""
+        count: "844"
+      -
+        code: "A"
+        label: ""
+        count: "258"
+      -
+        code: "K"
+        label: ""
+        count: "53"
+      -
+        code: "B"
+        label: ""
+        count: "49"
+      -
+        code: "E"
+        label: ""
+        count: "47"
+      -
+        code: "YG"
+        label: ""
+        count: "38"
+      -
+        code: "F"
+        label: ""
+        count: "23"
+      -
+        code: "L"
+        label: ""
+        count: "6"
+      -
+        code: "JD"
+        label: ""
+        count: "2"
+      -
+        code: "I"
+        label: ""
+        count: "1"
+  cg_yichangbdhistory.auditstatus:
+    table: "cg_yichangbdhistory"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "6624"
+      -
+        code: "4"
+        label: ""
+        count: "17"
+      -
+        code: "2"
+        label: ""
+        count: "5"
+  cg_yichangbdhistory.projectjiaoyitype:
+    table: "cg_yichangbdhistory"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类(疑)"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "4413"
+      -
+        code: "XE"
+        label: ""
+        count: "901"
+      -
+        code: "A"
+        label: ""
+        count: "682"
+      -
+        code: "YG"
+        label: ""
+        count: "223"
+      -
+        code: "K"
+        label: ""
+        count: "215"
+      -
+        code: "LQ"
+        label: ""
+        count: "173"
+      -
+        code: "F"
+        label: ""
+        count: "105"
+      -
+        code: "E"
+        label: ""
+        count: "68"
+      -
+        code: "NY"
+        label: ""
+        count: "49"
+      -
+        code: "LY"
+        label: ""
+        count: "22"
+      -
+        code: "I"
+        label: ""
+        count: "10"
+      -
+        code: "ZY"
+        label: ""
+        count: "9"
+      -
+        code: "R"
+        label: ""
+        count: "3"
+      -
+        code: "W"
+        label: ""
+        count: "1"
+  cg_yichangbdhistory.zhaobiaofangshi:
+    table: "cg_yichangbdhistory"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "公"
+        label: ""
+        count: "2092"
+      -
+        code: "G"
+        label: ""
+        count: "1475"
+      -
+        code: "磋"
+        label: ""
+        count: "1156"
+      -
+        code: "竞"
+        label: ""
+        count: "898"
+      -
+        code: "C"
+        label: ""
+        count: "462"
+      -
+        code: "Q"
+        label: ""
+        count: "225"
+      -
+        code: "询"
+        label: ""
+        count: "217"
+      -
+        code: "3"
+        label: ""
+        count: "166"
+      -
+        code: "J"
+        label: ""
+        count: "63"
+      -
+        code: "单"
+        label: ""
+        count: "50"
+      -
+        code: "X"
+        label: ""
+        count: "4"
+      -
+        code: "5"
+        label: ""
+        count: "4"
+      -
+        code: "2"
+        label: ""
+        count: "3"
+      -
+        code: "E"
+        label: ""
+        count: "2"
+      -
+        code: "邀"
+        label: ""
+        count: "1"
+  cg_zbprojectplan.projectjiaoyitype:
+    table: "cg_zbprojectplan"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类型"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "6"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "6693"
+      -
+        code: "XE"
+        label: ""
+        count: "4787"
+      -
+        code: "F"
+        label: ""
+        count: "891"
+      -
+        code: "E"
+        label: ""
+        count: "757"
+      -
+        code: "NY"
+        label: ""
+        count: "229"
+      -
+        code: "ZY"
+        label: ""
+        count: "29"
+  cg_zhaobiaofilebeian.auditstatus:
+    table: "cg_zhaobiaofilebeian"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "30714"
+      -
+        code: "4"
+        label: ""
+        count: "54"
+      -
+        code: "2"
+        label: ""
+        count: "14"
+      -
+        code: "1"
+        label: ""
+        count: "7"
+  cg_zhaobiaofilebeian.projectjiaoyitype:
+    table: "cg_zhaobiaofilebeian"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类别"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "13"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "17464"
+      -
+        code: "A"
+        label: ""
+        count: "5019"
+      -
+        code: "XE"
+        label: ""
+        count: "4958"
+      -
+        code: "K"
+        label: ""
+        count: "991"
+      -
+        code: "YG"
+        label: ""
+        count: "780"
+      -
+        code: "E"
+        label: ""
+        count: "662"
+      -
+        code: "F"
+        label: ""
+        count: "465"
+      -
+        code: "NY"
+        label: ""
+        count: "223"
+      -
+        code: "I"
+        label: ""
+        count: "97"
+      -
+        code: "LY"
+        label: ""
+        count: "47"
+      -
+        code: "W"
+        label: ""
+        count: "34"
+      -
+        code: "ZY"
+        label: ""
+        count: "31"
+      -
+        code: "R"
+        label: ""
+        count: "2"
+  cg_zhaobiaofilebeian.zhaobiaofangshi:
+    table: "cg_zhaobiaofilebeian"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "13"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "9359"
+      -
+        code: "公"
+        label: ""
+        count: "8180"
+      -
+        code: "磋"
+        label: ""
+        count: "5296"
+      -
+        code: "竞"
+        label: ""
+        count: "2714"
+      -
+        code: "C"
+        label: ""
+        count: "2384"
+      -
+        code: "Q"
+        label: ""
+        count: "1335"
+      -
+        code: "单"
+        label: ""
+        count: "673"
+      -
+        code: "询"
+        label: ""
+        count: "599"
+      -
+        code: "J"
+        label: ""
+        count: "145"
+      -
+        code: "D"
+        label: ""
+        count: "12"
+      -
+        code: "X"
+        label: ""
+        count: "11"
+      -
+        code: "E"
+        label: ""
+        count: "9"
+      -
+        code: "邀"
+        label: ""
+        count: "2"
+  cg_zhaobiaogginfo.auditstatus:
+    table: "cg_zhaobiaogginfo"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "46624"
+      -
+        code: "4"
+        label: ""
+        count: "64"
+      -
+        code: "2"
+        label: ""
+        count: "23"
+  cg_zhaobiaogginfo.bdsecondtype:
+    table: "cg_zhaobiaogginfo"
+    field: "bdsecondtype"
+    field_cn: "招标二级类别"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "8727"
+      -
+        code: "C"
+        label: ""
+        count: "7922"
+      -
+        code: "A"
+        label: ""
+        count: "7554"
+      -
+        code: "B"
+        label: ""
+        count: "1571"
+      -
+        code: "0203"
+        label: ""
+        count: "874"
+      -
+        code: "0205"
+        label: ""
+        count: "523"
+      -
+        code: "03"
+        label: ""
+        count: "513"
+      -
+        code: "0206"
+        label: ""
+        count: "476"
+      -
+        code: "99"
+        label: ""
+        count: "278"
+      -
+        code: "0202"
+        label: ""
+        count: "100"
+      -
+        code: "0207"
+        label: ""
+        count: "40"
+      -
+        code: "0210"
+        label: ""
+        count: "40"
+      -
+        code: "0204"
+        label: ""
+        count: "31"
+      -
+        code: "0201"
+        label: ""
+        count: "19"
+  cg_zhaobiaogginfo.projectjiaoyitype:
+    table: "cg_zhaobiaogginfo"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类别"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "17592"
+      -
+        code: "A"
+        label: ""
+        count: "5085"
+      -
+        code: "XE"
+        label: ""
+        count: "3653"
+      -
+        code: "K"
+        label: ""
+        count: "935"
+      -
+        code: "YG"
+        label: ""
+        count: "723"
+      -
+        code: "E"
+        label: ""
+        count: "664"
+      -
+        code: "LQ"
+        label: ""
+        count: "660"
+      -
+        code: "F"
+        label: ""
+        count: "433"
+      -
+        code: "NY"
+        label: ""
+        count: "204"
+      -
+        code: "I"
+        label: ""
+        count: "99"
+      -
+        code: "ZY"
+        label: ""
+        count: "45"
+      -
+        code: "LY"
+        label: ""
+        count: "45"
+      -
+        code: "W"
+        label: ""
+        count: "37"
+      -
+        code: "R"
+        label: ""
+        count: "9"
+  cg_zhaobiaogginfo.zhaobiaofangshi:
+    table: "cg_zhaobiaogginfo"
+    field: "zhaobiaofangshi"
+    field_cn: "招标方式"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "17"
+    values:
+      -
+        code: "1"
+        label: ""
+        count: "11719"
+      -
+        code: "G"
+        label: ""
+        count: "9354"
+      -
+        code: "公"
+        label: ""
+        count: "8350"
+      -
+        code: "磋"
+        label: ""
+        count: "5385"
+      -
+        code: "5"
+        label: ""
+        count: "4087"
+      -
+        code: "竞"
+        label: ""
+        count: "2700"
+      -
+        code: "C"
+        label: ""
+        count: "2361"
+      -
+        code: "3"
+        label: ""
+        count: "647"
+      -
+        code: "询"
+        label: ""
+        count: "612"
+      -
+        code: "单"
+        label: ""
+        count: "545"
+      -
+        code: "2"
+        label: ""
+        count: "429"
+      -
+        code: "99"
+        label: ""
+        count: "295"
+      -
+        code: "J"
+        label: ""
+        count: "144"
+      -
+        code: "D"
+        label: ""
+        count: "15"
+      -
+        code: "X"
+        label: ""
+        count: "11"
+      -
+        code: "E"
+        label: ""
+        count: "8"
+      -
+        code: "Q"
+        label: ""
+        count: "1"
+  cg_zhongbiaogs.auditstatus:
+    table: "cg_zhongbiaogs"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "22152"
+      -
+        code: "4"
+        label: ""
+        count: "24"
+      -
+        code: "2"
+        label: ""
+        count: "16"
+      -
+        code: "1"
+        label: ""
+        count: "3"
+  cg_zhongbiaogs.bdsecondtype:
+    table: "cg_zhongbiaogs"
+    field: "bdsecondtype"
+    field_cn: "招标二级类别"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "14"
+    values:
+      -
+        code: "01"
+        label: ""
+        count: "7473"
+      -
+        code: "C"
+        label: ""
+        count: "5920"
+      -
+        code: "A"
+        label: ""
+        count: "5060"
+      -
+        code: "B"
+        label: ""
+        count: "1181"
+      -
+        code: "0203"
+        label: ""
+        count: "554"
+      -
+        code: "0205"
+        label: ""
+        count: "421"
+      -
+        code: "0206"
+        label: ""
+        count: "311"
+      -
+        code: "03"
+        label: ""
+        count: "277"
+      -
+        code: "99"
+        label: ""
+        count: "149"
+      -
+        code: "0202"
+        label: ""
+        count: "76"
+      -
+        code: "0210"
+        label: ""
+        count: "34"
+      -
+        code: "0207"
+        label: ""
+        count: "28"
+      -
+        code: "0201"
+        label: ""
+        count: "21"
+      -
+        code: "0204"
+        label: ""
+        count: "21"
+  cg_zhongbiaogs.projectjiaoyitype:
+    table: "cg_zhongbiaogs"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "13"
+    values:
+      -
+        code: "M"
+        label: ""
+        count: "12161"
+      -
+        code: "A"
+        label: ""
+        count: "3911"
+      -
+        code: "XE"
+        label: ""
+        count: "3430"
+      -
+        code: "K"
+        label: ""
+        count: "668"
+      -
+        code: "E"
+        label: ""
+        count: "549"
+      -
+        code: "LQ"
+        label: ""
+        count: "459"
+      -
+        code: "YG"
+        label: ""
+        count: "419"
+      -
+        code: "F"
+        label: ""
+        count: "360"
+      -
+        code: "NY"
+        label: ""
+        count: "178"
+      -
+        code: "I"
+        label: ""
+        count: "62"
+      -
+        code: "LY"
+        label: ""
+        count: "22"
+      -
+        code: "ZY"
+        label: ""
+        count: "22"
+      -
+        code: "W"
+        label: ""
+        count: "6"
+      -
+        code: "C02"
+        label: ""
+        count: "1"
+  cg_zhongbiaogs.zhaobiaofangshi:
+    table: "cg_zhongbiaogs"
+    field: "zhaobiaofangshi"
+    field_cn: "招标方式"
+    probe_result: "SUSPECT_CODE_FIELD"
+    result_sub_type: "TRANSLATED_CODE"
+    enum_count: "12"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "6970"
+      -
+        code: "公"
+        label: ""
+        count: "5664"
+      -
+        code: "磋"
+        label: ""
+        count: "3662"
+      -
+        code: "竞"
+        label: ""
+        count: "1849"
+      -
+        code: "C"
+        label: ""
+        count: "1651"
+      -
+        code: "Q"
+        label: ""
+        count: "888"
+      -
+        code: "99"
+        label: ""
+        count: "646"
+      -
+        code: "单"
+        label: ""
+        count: "616"
+      -
+        code: "询"
+        label: ""
+        count: "370"
+      -
+        code: "1"
+        label: ""
+        count: "349"
+      -
+        code: "5"
+        label: ""
+        count: "345"
+      -
+        code: "4"
+        label: ""
+        count: "223"
+      -
+        code: "J"
+        label: ""
+        count: "68"
+      -
+        code: "D"
+        label: ""
+        count: "12"
+      -
+        code: "X"
+        label: ""
+        count: "5"
+      -
+        code: "2"
+        label: ""
+        count: "4"
+      -
+        code: "E"
+        label: ""
+        count: "3"
+      -
+        code: "3"
+        label: ""
+        count: "3"
+      -
+        code: "邀"
+        label: ""
+        count: "1"
+  cg_zhongbiaojieguo.auditstatus:
+    table: "cg_zhongbiaojieguo"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "4491"
+      -
+        code: "2"
+        label: ""
+        count: "64"
+      -
+        code: "4"
+        label: ""
+        count: "33"
+      -
+        code: "false"
+        label: ""
+        count: "1"
+  cg_zhongbiaojieguo.projectjiaoyitype:
+    table: "cg_zhongbiaojieguo"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "7"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "3596"
+      -
+        code: "LQ"
+        label: ""
+        count: "464"
+      -
+        code: "E"
+        label: ""
+        count: "224"
+      -
+        code: "F"
+        label: ""
+        count: "191"
+      -
+        code: "NY"
+        label: ""
+        count: "105"
+      -
+        code: "I"
+        label: ""
+        count: "9"
+      -
+        code: "W"
+        label: ""
+        count: "2"
+  cg_zhongbiaojieguo.zhaobiaofangshi:
+    table: "cg_zhongbiaojieguo"
+    field: "zhaobiaofangshi"
+    field_cn: "zhaobiaofangshi"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "2"
+    values:
+      -
+        code: "G"
+        label: ""
+        count: "4114"
+      -
+        code: "Q"
+        label: ""
+        count: "11"
+  cg_zishenwj.auditstatus:
+    table: "cg_zishenwj"
+    field: "auditstatus"
+    field_cn: "审核状态"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "1290"
+      -
+        code: "1"
+        label: ""
+        count: "319"
+      -
+        code: "2"
+        label: ""
+        count: "53"
+      -
+        code: "4"
+        label: ""
+        count: "5"
+  cg_zishenwj.projectjiaoyitype:
+    table: "cg_zishenwj"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易分类"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "9"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "711"
+      -
+        code: "M"
+        label: ""
+        count: "449"
+      -
+        code: "B"
+        label: ""
+        count: "242"
+      -
+        code: "E"
+        label: ""
+        count: "132"
+      -
+        code: "K"
+        label: ""
+        count: "72"
+      -
+        code: "F"
+        label: ""
+        count: "31"
+      -
+        code: "L"
+        label: ""
+        count: "20"
+      -
+        code: "JD"
+        label: ""
+        count: "6"
+      -
+        code: "W"
+        label: ""
+        count: "1"
+  cg_zixinginfo.auditstatus:
+    table: "cg_zixinginfo"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "6"
+      -
+        code: "4"
+        label: ""
+        count: "2"
+      -
+        code: "2"
+        label: ""
+        count: "1"
+      -
+        code: "1"
+        label: ""
+        count: "1"
+  cg_zixinginfo.projectjiaoyitype:
+    table: "cg_zixinginfo"
+    field: "projectjiaoyitype"
+    field_cn: "项目交易类别"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "1"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "5"
+      -
+        code: "JD"
+        label: ""
+        count: "undefined"
+  cg_zschengqing.auditstatus:
+    table: "cg_zschengqing"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "5"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "567"
+      -
+        code: "1"
+        label: ""
+        count: "334"
+      -
+        code: "2"
+        label: ""
+        count: "21"
+      -
+        code: "4"
+        label: ""
+        count: "8"
+      -
+        code: "6"
+        label: ""
+        count: "1"
+  cg_zschengqing.projectjiaoyitype:
+    table: "cg_zschengqing"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易类型"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "7"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "375"
+      -
+        code: "B"
+        label: ""
+        count: "286"
+      -
+        code: "E"
+        label: ""
+        count: "61"
+      -
+        code: "K"
+        label: ""
+        count: "59"
+      -
+        code: "L"
+        label: ""
+        count: "18"
+      -
+        code: "F"
+        label: ""
+        count: "17"
+      -
+        code: "JD"
+        label: ""
+        count: "2"
+  cg_zuigaoxianjia.auditstatus:
+    table: "cg_zuigaoxianjia"
+    field: "auditstatus"
+    field_cn: "是否审核通过"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "3"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "3646"
+      -
+        code: "4"
+        label: ""
+        count: "10"
+      -
+        code: "2"
+        label: ""
+        count: "7"
+  cg_zuigaoxianjia.projectjiaoyitype:
+    table: "cg_zuigaoxianjia"
+    field: "projectjiaoyitype"
+    field_cn: "工程交易类别"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "A"
+        label: ""
+        count: "3445"
+      -
+        code: "F"
+        label: ""
+        count: "472"
+      -
+        code: "I"
+        label: ""
+        count: "5"
+      -
+        code: "W"
+        label: ""
+        count: "1"
+  zhgl_attachinfo_huiyuan.auditstatus:
+    table: "zhgl_attachinfo_huiyuan"
+    field: "auditstatus"
+    field_cn: "审核状态正式"
+    probe_result: "CODE_FIELD"
+    result_sub_type: "STANDARD_CODE"
+    enum_count: "4"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "6925"
+      -
+        code: "2"
+        label: ""
+        count: "1501"
+      -
+        code: "1"
+        label: ""
+        count: "539"
+      -
+        code: "4"
+        label: ""
+        count: "154"
+  h_dl_people.auditstatus:
+    table: "h_dl_people"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_award.auditstatus:
+    table: "h_tbr_award"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_hetong.auditstatus:
+    table: "h_tbr_hetong"
+    field: "auditstatus"
+    values:
+      []
+  cg_zhaobiaogginfo.gonggaoproperty:
+    table: "cg_zhaobiaogginfo"
+    field: "gonggaoproperty"
+    values:
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_biaoduaninfo.zishentype:
+    table: "cg_biaoduaninfo"
+    field: "zishentype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_biaoduaninfo.zhaobiaotype:
+    table: "cg_biaoduaninfo"
+    field: "zhaobiaotype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_biaoduaninfo.newbdthirdtype:
+    table: "cg_biaoduaninfo"
+    field: "newbdthirdtype"
+    values:
+      -
+        code: "A080201"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080104"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080301"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080205"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080109"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080213"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080801"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080808"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080804"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080107"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080201;A080205"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080803"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080302"
+        label: ""
+        count: "undefined"
+      -
+        code: "A10"
+        label: ""
+        count: "undefined"
+      -
+        code: "A040206"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080201;A080204;A080205"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080214"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080204"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080209"
+        label: ""
+        count: "undefined"
+      -
+        code: "A080101"
+        label: ""
+        count: "undefined"
+  cg_biaoduaninfo.auditstatus:
+    table: "cg_biaoduaninfo"
+    field: "auditstatus"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "undefined"
+  cg_biaoduaninfo.projecttype:
+    table: "cg_biaoduaninfo"
+    field: "projecttype"
+    values:
+      []
+  cg_caigouitem.projectjiaoyitype:
+    table: "cg_caigouitem"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_lixianginfo.projecttype:
+    table: "cg_lixianginfo"
+    field: "projecttype"
+    values:
+      []
+  cg_zhaobiaogginfo.zishentype:
+    table: "cg_zhaobiaogginfo"
+    field: "zishentype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_chubufabao.zishentype:
+    table: "cg_chubufabao"
+    field: "zishentype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+  cg_caigouyugao.projecttype:
+    table: "cg_caigouyugao"
+    field: "projecttype"
+    values:
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+  cg_chubufabao.zhaobiaotype:
+    table: "cg_chubufabao"
+    field: "zhaobiaotype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_objection.auditstatus:
+    table: "cg_objection"
+    field: "auditstatus"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "undefined"
+  cg_gzgonggao.zhaobiaotype:
+    table: "cg_gzgonggao"
+    field: "zhaobiaotype"
+    values:
+      []
+  cg_gzgonggao.zishentype:
+    table: "cg_gzgonggao"
+    field: "zishentype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+  cg_kaipingbiaoresult.auditstatus:
+    table: "cg_kaipingbiaoresult"
+    field: "auditstatus"
+    values:
+      []
+  cg_kaipingbiaoresult.projectjiaoyitype:
+    table: "cg_kaipingbiaoresult"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_projectextendinfo.projectjiaoyitype:
+    table: "cg_projectextendinfo"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_projectinfo.zhaobiaotype:
+    table: "cg_projectinfo"
+    field: "zhaobiaotype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_tzszhongbiaodetail.auditstatus:
+    table: "cg_tzszhongbiaodetail"
+    field: "auditstatus"
+    values:
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_weituoinfo.auditstatus:
+    table: "cg_weituoinfo"
+    field: "auditstatus"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "undefined"
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+  h_award.auditstatus:
+    table: "h_award"
+    field: "auditstatus"
+    values:
+      []
+  cg_zbprojectplan.auditstatus:
+    table: "cg_zbprojectplan"
+    field: "auditstatus"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "undefined"
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_zhongbiaogs.projecttype:
+    table: "cg_zhongbiaogs"
+    field: "projecttype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_zhaobiaogginfo.projecttype:
+    table: "cg_zhaobiaogginfo"
+    field: "projecttype"
+    values:
+      []
+  h_award.projectjiaoyitype:
+    table: "h_award"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_zhongbiaojieguo.projecttype:
+    table: "cg_zhongbiaojieguo"
+    field: "projecttype"
+    values:
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  cg_zhongbiaojieguo.zishentype:
+    table: "cg_zhongbiaojieguo"
+    field: "zishentype"
+    values:
+      -
+        code: "2"
+        label: ""
+        count: "undefined"
+      -
+        code: "1"
+        label: ""
+        count: "undefined"
+  h_caiwureport.auditstatus:
+    table: "h_caiwureport"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_award_temp.auditstatus:
+    table: "h_tbr_award_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_dl_basicinfo.auditstatus:
+    table: "h_dl_basicinfo"
+    field: "auditstatus"
+    values:
+      []
+  h_dl_basicinfo_temp.auditstatus:
+    table: "h_dl_basicinfo_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_dl_people_temp.auditstatus:
+    table: "h_dl_people_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_dl_zizhi.auditstatus:
+    table: "h_dl_zizhi"
+    field: "auditstatus"
+    values:
+      []
+  h_dl_zizhi_temp.auditstatus:
+    table: "h_dl_zizhi_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_basicinfo.auditstatus:
+    table: "h_tbr_basicinfo"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_peopleyeji_temp.auditstatus:
+    table: "h_tbr_peopleyeji_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_pm.auditstatus:
+    table: "h_tbr_pm"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_pm_temp.auditstatus:
+    table: "h_tbr_pm_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_qiyeyeji.auditstatus:
+    table: "h_tbr_qiyeyeji"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_zhiyezige.auditstatus:
+    table: "h_tbr_zhiyezige"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_zhiyezige_temp.auditstatus:
+    table: "h_tbr_zhiyezige_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_zizhi.auditstatus:
+    table: "h_tbr_zizhi"
+    field: "auditstatus"
+    values:
+      []
+  h_tbr_zizhi_temp.auditstatus:
+    table: "h_tbr_zizhi_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_zbr_basicinfo.auditstatus:
+    table: "h_zbr_basicinfo"
+    field: "auditstatus"
+    values:
+      []
+  huiyuan_unitblack.auditstatus:
+    table: "huiyuan_unitblack"
+    field: "auditstatus"
+    values:
+      []
+  h_zbr_basicinfo_temp.auditstatus:
+    table: "h_zbr_basicinfo_temp"
+    field: "auditstatus"
+    values:
+      []
+  h_zbr_qiyeyeji.auditstatus:
+    table: "h_zbr_qiyeyeji"
+    field: "auditstatus"
+    values:
+      []
+  h_zbr_qiyeyeji_temp.auditstatus:
+    table: "h_zbr_qiyeyeji_temp"
+    field: "auditstatus"
+    values:
+      []
+  huiyuan_unitblack.projectjiaoyitype:
+    table: "huiyuan_unitblack"
+    field: "projectjiaoyitype"
+    values:
+      []
+  huiyuan_unitblacklist.auditstatus:
+    table: "huiyuan_unitblacklist"
+    field: "auditstatus"
+    values:
+      []
+  huiyuan_unitblacklist.projectjiaoyitype:
+    table: "huiyuan_unitblacklist"
+    field: "projectjiaoyitype"
+    values:
+      []
+  huiyuan_zhiyezige.auditstatus:
+    table: "huiyuan_zhiyezige"
+    field: "auditstatus"
+    values:
+      []
+  huiyuan_zhiyezige_temp.auditstatus:
+    table: "huiyuan_zhiyezige_temp"
+    field: "auditstatus"
+    values:
+      []
+  pw_lib.auditstatus:
+    table: "pw_lib"
+    field: "auditstatus"
+    values:
+      []
+  zhgl_chengxinpj.auditstatus:
+    table: "zhgl_chengxinpj"
+    field: "auditstatus"
+    values:
+      []
+  zhgl_chengxinpj.projectjiaoyitype:
+    table: "zhgl_chengxinpj"
+    field: "projectjiaoyitype"
+    values:
+      []
+  zhgl_danweicreditscore.auditstatus:
+    table: "zhgl_danweicreditscore"
+    field: "auditstatus"
+    values:
+      []
+  zhgl_danweicreditscore.projectjiaoyitype:
+    table: "zhgl_danweicreditscore"
+    field: "projectjiaoyitype"
+    values:
+      []
+  zhgl_pingweicreditscore.auditstatus:
+    table: "zhgl_pingweicreditscore"
+    field: "auditstatus"
+    values:
+      []
+  zhgl_pingweicreditscore.projectjiaoyitype:
+    table: "zhgl_pingweicreditscore"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_complaint.auditstatus:
+    table: "cg_complaint"
+    field: "auditstatus"
+    values:
+      -
+        code: "3"
+        label: ""
+        count: "undefined"
+  cg_caigouitem.projecttype:
+    table: "cg_caigouitem"
+    field: "projecttype"
+    values:
+      []
+  cg_question.auditstatus:
+    table: "cg_question"
+    field: "auditstatus"
+    values:
+      []
+  cg_question.projectjiaoyitype:
+    table: "cg_question"
+    field: "projectjiaoyitype"
+    values:
+      []
+  cg_toubiaodanwei.auditstatus:
+    table: "cg_toubiaodanwei"
+    field: "auditstatus"
+    values:
+      []
+subject_type_audit:
+  conclusion: "探查枚举无法稳定映射勘察/设计/施工/监理四类，DWD 仅按招标/投标/中标阶段建宽表，主体信息用 bdfirsttype_desc、bdsecondtype_desc 翻译列。"
+  bdfirsttype_mapping:
+  bdsecondtype_mapping:
+  four_category_feasible: "false"
+four_fields_business_dict:
+  source_file: "四个字段取值字典.xlsx"
+  yaml_ref: "four_fields_value_dict.yaml"
+  standard_code_tables: "standard_code_info / standard_code_items (english_name=字段名)"
+  seed_script: "scripts/_seed_ggjy_four_fields_standard_codes.py"
+  merge_script: "scripts/_merge_four_fields_from_standard_code.py"
+  fields:
+    - "zhaobiaofangshi"
+    - "zhaobiaotype"
+    - "projectjiaoyitype"
+    - "leibietype"
+  note: "DWD 翻译列优先 standard_code_items，其次 four_fields_value_dict.yaml；本文件 fields 为 GGJY 探查值"

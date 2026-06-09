@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期-项目调度模型 — ER与血缘</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f8fafc;color:#1e293b;line-height:1.55}
+header{background:linear-gradient(135deg,#c2410c,#1e3a8a);color:#fff;padding:1.5rem 2rem}
+main{max-width:1520px;margin:0 auto;padding:1.5rem 2.5rem 3rem}
+@media(min-width:1600px){main{max-width:1680px;padding:1.75rem 3rem 3rem}}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+h2{font-size:1.15rem;border-bottom:2px solid #e2e8f0;padding-bottom:.4rem}
+h3{font-size:1rem;color:#475569;margin:1rem 0 .4rem}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;margin-top:.75rem;border:1px solid #e2e8f0}
+.diagram-wrap.fit-chart{display:flex;justify-content:center;align-items:flex-start;min-height:154px}
+.diagram-wrap.fit-chart .mermaid{width:100%;max-width:960px;margin:0 auto}
+.diagram-wrap.fit-chart svg{max-width:100%!important;height:auto!important}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0}
+th,td{border:1px solid #e2e8f0;padding:.45rem .6rem;vertical-align:top}
+th{background:#f1f5f9}
+code{background:#f1f5f9;padding:.1em .3em;border-radius:3px;font-size:.8em}
+.note,.warn{font-size:.85rem;padding:.6rem .85rem;border-radius:0 8px 8px 0;margin:.5rem 0}
+.note{background:#eff6ff;border-left:4px solid #3b82f6;color:#334155}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b;color:#334155}
+.badge{display:inline-block;padding:.1em .45em;border-radius:4px;font-size:.68rem;font-weight:600}
+.b-major{background:#ffedd5;color:#9a3412}.b-large{background:#dbeafe;color:#1e40af}.b-share{background:#f3e8ff;color:#6b21a8}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期-项目调度模型 — ER 与血缘（全量）</h1>
+  <p>前缀 <code>ods_xmqsmzq_</code> / <code>dwd_xmqsmzq_</code> · 数据源 <code>DS-20260403-B4160994</code>（发改-重大项目调度管理系统库）</p>
+  <p style="margin-top:.75rem;font-size:.9rem;background:rgba(255,255,255,.15);padding:.5rem .75rem;border-radius:6px">
+    完整版（现状、分析过程、SRC/ODS/DWD 全量 ER、附件）：<a href="项目全生命周期数据集-项目调度模型-综合报告.html" style="color:#fef08a">项目全生命周期数据集-项目调度模型-综合报告.html</a>
+  </p>
+</header>
+<main>
+
+<section>
+  <h2>1. 三层血缘总览</h2>
+  <div class="note">颗粒度统一为 <strong>project_id + dispatch_period_no</strong>（调度期次 <code>TASK_NUMBER</code>，YYYYMM）；同一项目每月 DWD 保留 1 行，当前段优先于历史段。</div>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px'}, 'flowchart': {'nodeSpacing': 32, 'rankSpacing': 18}}}%%
+flowchart TB
+    subgraph SRC["SRC · ZDK_SC"]
+        S1["重大链 POINT×3"]
+        S2["大中型链 LARGE/MAJOR×4"]
+        S3["任务链 ISSUED×2"]
+    end
+    subgraph SYNC["ods_tdld"]
+        TD["ods_tdld_* 同步"]
+    end
+    subgraph ODS["ods.ods_xmqsmzq_*"]
+        O9["9 张贴源 + etl_time"]
+        MAP["code_field_mapping"]
+    end
+    subgraph DWD["dwd.dwd_xmqsmzq_*"]
+        D1["zdxmddxxkb&lt;br/&gt;重大项目调度"]
+        D2["dzxxmddxxkb&lt;br/&gt;大中型调度"]
+    end
+    SRC --> TD --> O9
+    STD["public.standard_code_*"] --> MAP
+    MAP -.-> D1 & D2
+    O9 --> D1
+    O9 --> D2
+    style D1 fill:#ffedd5,stroke:#c2410c
+    style D2 fill:#dbeafe,stroke:#2563eb
+    style MAP fill:#f3e8ff,stroke:#7c3aed
+    </pre>
+  </div>
+</section>
+
+<section>
+  <h2>2. 源库 SRC — 重大项目链</h2>
+  <p class="note"><span class="badge b-major">重大项目</span> 省重点 <code>*_POINT*</code>；历史为单表 <code>HISTORY_POINT</code>（无 LARGE 桥表）。JOIN 经 <code>datasource_fields_distinct_values</code> 验证：<code>PLAN.ID = PROJECT_ID</code>（调度侧匹配率 100%），非 <code>SOURCE_PROJECT_ID</code>。见 <a href="config/point_join_diagnosis.md">point_join_diagnosis.md</a>。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    PP["COM_POINT_PLAN_TASK_PROJECT&lt;br/&gt;省重点项目表"]
+    subgraph cur["当前"]
+        IP["COM_PROJECT_DISPATCH_IMPL_POINT"]
+    end
+    subgraph hist["历史"]
+        HP["COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT"]
+    end
+    subgraph task["任务"]
+        TI["COM_DISPATCH_TASK_ISSUED"]
+        TIP["COM_DISPATCH_TASK_ISSUED_PROJECT"]
+    end
+    PP -->|ID=PROJECT_ID| IP
+    PP -->|ID=PROJECT_ID| HP
+    HP -->|TASK_ISSUED_ID=ID| TI
+    IP --> TIP --> TI
+    style PP fill:#ffedd5,stroke:#c2410c
+    </pre>
+  </div>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    COM_POINT_PLAN_TASK_PROJECT {
+        varchar ID PK
+        varchar SOURCE_PROJECT_ID FK
+        varchar PROJECT_CODE
+    }
+    COM_PROJECT_DISPATCH_IMPL_POINT {
+        varchar ID PK
+        varchar PROJECT_ID FK
+        varchar TASK_ISSUED_ID
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT {
+        varchar ID PK
+        varchar PROJECT_ID FK
+        varchar TASK_NUMBER
+        varchar TASK_ISSUED_ID FK
+    }
+    COM_DISPATCH_TASK_ISSUED {
+        varchar ID PK
+        varchar TASK_NUMBER
+    }
+    COM_DISPATCH_TASK_ISSUED_PROJECT {
+        varchar SOURCE_ID FK
+        varchar DISPATCH_TASK_ISSUED_ID FK
+    }
+    COM_POINT_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT : "PLAN.ID=PROJECT_ID"
+    COM_POINT_PLAN_TASK_PROJECT ||--o| COM_PROJECT_DISPATCH_IMPL_POINT : "PLAN.ID=PROJECT_ID"
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT }o--|| COM_DISPATCH_TASK_ISSUED : "TASK_ISSUED_ID=ID"
+    COM_PROJECT_DISPATCH_IMPL_POINT ||--o{ COM_DISPATCH_TASK_ISSUED_PROJECT : "SOURCE_ID"
+    COM_DISPATCH_TASK_ISSUED_PROJECT }o--|| COM_DISPATCH_TASK_ISSUED : "DISPATCH_TASK_ISSUED_ID"
+    </pre>
+  </div>
+</section>
+
+<section>
+  <h2>3. 源库 SRC — 大中型项目链（探查验证）</h2>
+  <p class="note"><span class="badge b-large">大中型</span> 任务 JOIN 仅用 <code>TASK_ISSUED_ID = ID</code>，禁止 <code>TASK_NUMBER</code> 关联任务表。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    CP["COM_MAJOR_PLAN_TASK_PROJECT"]
+    subgraph hist["往期"]
+        LG["HISTORY_LARGE"]
+        HM["HISTORY_MAJOR"]
+    end
+    subgraph cur["当前"]
+        CM["IMPL_MAJOR"]
+    end
+    subgraph task["任务"]
+        TI["TASK_ISSUED"]
+        IP["ISSUED_PROJECT"]
+    end
+    CP -->|ID=PROJECT_ID| LG
+    LG -->|SOURCE_ID=ID| HM
+    HM -->|TASK_ISSUED_ID| TI
+    CP -->|SOURCE_PROJECT_ID| CM
+    CM --> IP --> TI
+    style CP fill:#dbeafe,stroke:#2563eb
+    </pre>
+  </div>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    COM_MAJOR_PLAN_TASK_PROJECT {
+        varchar ID PK
+        varchar SOURCE_PROJECT_ID FK
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE {
+        varchar ID PK
+        varchar SOURCE_ID UK
+        varchar PROJECT_ID FK
+    }
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR {
+        varchar ID PK
+        varchar TASK_ISSUED_ID FK
+        varchar TASK_NUMBER
+    }
+    COM_PROJECT_DISPATCH_IMPL_MAJOR {
+        varchar ID PK
+        varchar PROJECT_ID UK
+    }
+    COM_DISPATCH_TASK_ISSUED {
+        varchar ID PK
+    }
+    COM_DISPATCH_TASK_ISSUED_PROJECT {
+        varchar DISPATCH_TASK_ISSUED_ID FK
+        varchar SOURCE_ID FK
+    }
+    COM_MAJOR_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE : "ID=PROJECT_ID"
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE ||--|| COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR : "SOURCE_ID=ID"
+    COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR }o--|| COM_DISPATCH_TASK_ISSUED : "TASK_ISSUED_ID=ID"
+    COM_MAJOR_PLAN_TASK_PROJECT ||--o{ COM_PROJECT_DISPATCH_IMPL_MAJOR : "SOURCE_PROJECT_ID"
+    COM_PROJECT_DISPATCH_IMPL_MAJOR ||--o{ COM_DISPATCH_TASK_ISSUED_PROJECT : "PROJECT_ID=SOURCE_ID"
+    COM_DISPATCH_TASK_ISSUED_PROJECT }o--|| COM_DISPATCH_TASK_ISSUED : "DISPATCH_TASK_ISSUED_ID"
+    </pre>
+  </div>
+</section>
+
+<section>
+  <h2>4. DWD 宽表 ER</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_zdxmddxxkb {
+        varchar project_id PK
+        varchar dispatch_period_no PK
+        varchar source_project_id FK
+        varchar project_code
+    }
+    dwd_dzxxmddxxkb {
+        varchar project_id PK
+        varchar dispatch_period_no PK
+        varchar source_project_id FK
+        varchar project_code
+    }
+    dwd_zdxmddxxkb }o--o| dwd_dzxxmddxxkb : "source_project_id 可对接全生命周期"
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>DWD 表</th><th>中文名</th><th>主体</th><th>颗粒度</th><th>跨域键</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>dwd.dwd_xmqsmzq_zdxmddxxkb</code></td>
+        <td>重大项目调度信息宽表</td>
+        <td><span class="badge b-major">重大项目</span></td>
+        <td>project_id + dispatch_period_no</td>
+        <td>source_project_id、project_code</td>
+      </tr>
+      <tr>
+        <td><code>dwd.dwd_xmqsmzq_dzxxmddxxkb</code></td>
+        <td>大中型项目调度信息宽表</td>
+        <td><span class="badge b-large">大中型</span></td>
+        <td>同上</td>
+        <td>同上；含投资完成率（当前段/历史 invest CTE）</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. ODS → DWD 表级血缘（全量 9 表）</h2>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '11px'}, 'flowchart': {'nodeSpacing': 28, 'rankSpacing': 16}}}%%
+flowchart LR
+    subgraph OM["重大 ODS"]
+        direction TB
+        O1["point_plan"]
+        O2["impl_point"]
+        O3["history_point"]
+    end
+    subgraph OL["大中型 ODS"]
+        direction TB
+        O4["major_plan"]
+        O5["impl_major"]
+        O6["history_large"]
+        O7["history_major"]
+    end
+    subgraph OT["共用 ODS"]
+        direction TB
+        O8["task_issued"]
+        O9["issued_project"]
+        MAP["code_mapping"]
+    end
+    D1["dwd_zdxmddxxkb"]
+    D2["dwd_dzxxmddxxkb"]
+    O1 & O2 & O3 & O8 & O9 --> D1
+    O4 & O5 & O6 & O7 & O8 & O9 --> D2
+    MAP -.-> D1 & D2
+    style D1 fill:#ffedd5,stroke:#c2410c
+    style D2 fill:#dbeafe,stroke:#2563eb
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>DWD</th><th>ODS 表明细（逻辑名）</th><th>加工段</th></tr></thead>
+    <tbody>
+      <tr><td>zdxmddxxkb</td><td>com_point_plan_task_project, com_project_dispatch_impl_history_point, com_project_dispatch_impl_point, com_dispatch_task_issued, com_dispatch_task_issued_project, code_field_mapping</td><td>history_stg ∪ current_stg → deduped</td></tr>
+      <tr><td>dzxxmddxxkb</td><td>com_major_plan_task_project, com_project_dispatch_impl_history_large, com_project_dispatch_impl_history_major, com_project_dispatch_impl_major, com_dispatch_task_issued, com_dispatch_task_issued_project, code_field_mapping</td><td>invest + history + current（sql-3 同构）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>6. DWD 加工数据流（当前 + 历史）</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    subgraph H["历史段 history_dispatch"]
+        H1["计划表 JOIN 历史表"]
+        H2["TASK_ISSUED_ID → TASK_ISSUED"]
+        H3["rn_seg=1 段内去重"]
+    end
+    subgraph C["当前段 current_dispatch"]
+        C1["计划表 JOIN 当前主表"]
+        C2["ISSUED_PROJECT 桥表取期次"]
+        C3["大中型: type=10 status=1"]
+        C4["rn_seg=1"]
+    end
+    U["UNION ALL"]
+    D["deduped rn_final=1 当前优先"]
+    H --> U
+    C --> U
+    U --> D
+    </pre>
+  </div>
+  <div class="warn"><strong>JOIN 禁令：</strong>禁止 <code>task_number = task_issued.task_number</code> 关联（探查唯一率 0.01%～36%）；必须使用 <code>task_issued_id = id</code>。</div>
+</section>
+
+</main>
+<footer style="text-align:center;color:#64748b;font-size:.75rem;padding:1.5rem">
+  项目全生命周期-项目调度模型 · output/xmqsmzq-dispatch · DS-20260403-B4160994 · 2026-06-03
+</footer>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  securityLevel: 'loose',
+  theme: 'neutral',
+  themeVariables: { fontSize: '11px', fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif' },
+  flowchart: { useMaxWidth: false, htmlLabels: true },
+  er: { useMaxWidth: true, fontSize: 10 }
+});
+</script>
+</body>
+</html>

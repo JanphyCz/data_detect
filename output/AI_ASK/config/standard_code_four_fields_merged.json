@@ -1,0 +1,348 @@
+{
+  "zhaobiaofangshi": {
+    "source": {
+      "code_table_id": "SCT-20260601-937AC4BA",
+      "code_name": "招标方式",
+      "english_name": "zhaobiaofangshi"
+    },
+    "alternate_tables": [],
+    "values": [
+      {
+        "code": "G",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "Q",
+        "label": "邀请招标",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "Z",
+        "label": "直接发包",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "B",
+        "label": "竞价",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "D",
+        "label": "单一来源",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "X",
+        "label": "询价",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "J",
+        "label": "竞争性谈判",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "框架",
+        "label": "框架协议采购",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "公",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "竞",
+        "label": "竞争性谈判",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "磋",
+        "label": "竞争性磋商",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "邀",
+        "label": "邀请招标",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "询",
+        "label": "询价",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "单",
+        "label": "单一来源",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "5",
+        "label": "其他",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "3",
+        "label": "挂牌转让",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "2",
+        "label": "拍卖",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "1",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "C",
+        "label": "竞争性磋商",
+        "parent_code": null,
+        "code_type": "招标方式"
+      },
+      {
+        "code": "E",
+        "label": "其他方式",
+        "parent_code": null,
+        "code_type": "招标方式"
+      }
+    ]
+  },
+  "zhaobiaotype": {
+    "source": {
+      "code_table_id": "SCT-20260601-83A716F3",
+      "code_name": "招标类型",
+      "english_name": "zhaobiaotype"
+    },
+    "alternate_tables": [],
+    "values": [
+      {
+        "code": "1",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "2",
+        "label": "邀请招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "公",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "单",
+        "label": "单一来源",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "询",
+        "label": "询价",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "邀",
+        "label": "邀请招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "磋",
+        "label": "竞争性磋商",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "竞",
+        "label": "竞争性谈判",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "框架",
+        "label": "框架协议采购",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "G",
+        "label": "公开招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "Q",
+        "label": "邀请招标",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "Z",
+        "label": "直接发包",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "B",
+        "label": "竞价",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "D",
+        "label": "单一来源",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "X",
+        "label": "询价",
+        "parent_code": null,
+        "code_type": "招标类型"
+      },
+      {
+        "code": "J",
+        "label": "竞争性谈判",
+        "parent_code": null,
+        "code_type": "招标类型"
+      }
+    ]
+  },
+  "projectjiaoyitype": {
+    "source": {
+      "code_table_id": "SCT-20260601-04266FEF",
+      "code_name": "项目交易类型",
+      "english_name": "projectjiaoyitype"
+    },
+    "alternate_tables": [],
+    "values": [
+      {
+        "code": "A",
+        "label": "工程建设项目招标投标",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "F",
+        "label": "土地使用权出让",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "K",
+        "label": "矿业权出让",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "XE",
+        "label": "限额以下工程/小额项目",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "W",
+        "label": "其他交易",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "M",
+        "label": "政府采购",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "ZY",
+        "label": "资源类交易",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "LY",
+        "label": "林业交易",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "NY",
+        "label": "农村产权",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "E",
+        "label": "产权交易",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "I",
+        "label": "机电产品国际招标",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "YG",
+        "label": "医药采购",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "LQ",
+        "label": "林权交易",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      },
+      {
+        "code": "R",
+        "label": "其他",
+        "parent_code": null,
+        "code_type": "项目交易类型"
+      }
+    ]
+  },
+  "leibietype": {
+    "source": {
+      "code_table_id": "SCT-20260601-94A57E4F",
+      "code_name": "类别类型",
+      "english_name": "leibietype"
+    },
+    "alternate_tables": [],
+    "values": [
+      {
+        "code": "标段名称",
+        "label": "标段名称（透传，非标准码）",
+        "parent_code": null,
+        "code_type": "类别类型"
+      }
+    ]
+  }
+}

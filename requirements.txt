@@ -1,0 +1,23 @@
+flask
+flask-cors
+flask-sqlalchemy
+waitress
+psycopg2-binary
+pymysql
+oracledb
+sqlalchemy
+python-dotenv
+pandas
+openpyxl
+xlrd
+pypinyin
+markitdown[docx,pdf]
+python-docx
+pywin32; sys_platform == "win32"
+httpx
+cursor-sdk>=0.1.7
+pypdf
+pymupdf
+pdfplumber
+pdfminer.six
+# 扫描件 OCR（可选，二选一或都装）：Tesseract-OCR + chi_sim，或 rapidocr-onnxruntime + opencv-python-headless

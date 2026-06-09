@@ -1,0 +1,269 @@
+{
+  "by_table": {
+    "cg_kaipingbiaoresult": [
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "pingbiaotype",
+        "completeness_rate": 94.92,
+        "total_count": 10890,
+        "unique_count": 103
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "biaoduanguid",
+        "completeness_rate": 100.0,
+        "total_count": 10890,
+        "unique_count": 10814
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "currentstepname",
+        "completeness_rate": 0.0,
+        "total_count": 10890,
+        "unique_count": 0
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "auditstatus",
+        "completeness_rate": 0.0,
+        "total_count": 10890,
+        "unique_count": 0
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "projectname",
+        "completeness_rate": 0.0,
+        "total_count": 10890,
+        "unique_count": 0
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "projectno",
+        "completeness_rate": 0.0,
+        "total_count": 10890,
+        "unique_count": 0
+      },
+      {
+        "table_name": "cg_kaipingbiaoresult",
+        "field_name": "projectguid",
+        "completeness_rate": 0.0,
+        "total_count": 10890,
+        "unique_count": 0
+      }
+    ],
+    "cg_biaoduaninfo": [
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "biaoduanguid",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 31512
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "projectguid",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 28788
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "fabaoguid",
+        "completeness_rate": 46.04,
+        "total_count": 31512,
+        "unique_count": 12114
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "biaoduanno",
+        "completeness_rate": 99.97,
+        "total_count": 31512,
+        "unique_count": 28611
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "biaoduanname",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 25931
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "projectno",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 27218
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "projectname",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 25019
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "statuscode",
+        "completeness_rate": 100.0,
+        "total_count": 31512,
+        "unique_count": 5
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "kaibiaodate",
+        "completeness_rate": 92.45,
+        "total_count": 31512,
+        "unique_count": 2584
+      },
+      {
+        "table_name": "cg_biaoduaninfo",
+        "field_name": "pingbiaodate",
+        "completeness_rate": 88.79,
+        "total_count": 31512,
+        "unique_count": 5524
+      }
+    ],
+    "cg_zhongbiaojieguo": [
+      {
+        "table_name": "cg_zhongbiaojieguo",
+        "field_name": "biaoduanguid",
+        "completeness_rate": 100.0,
+        "total_count": 4588,
+        "unique_count": 4513
+      },
+      {
+        "table_name": "cg_zhongbiaojieguo",
+        "field_name": "projectguid",
+        "completeness_rate": 100.0,
+        "total_count": 4588,
+        "unique_count": 4290
+      },
+      {
+        "table_name": "cg_zhongbiaojieguo",
+        "field_name": "projectname",
+        "completeness_rate": 100.0,
+        "total_count": 4588,
+        "unique_count": 4279
+      },
+      {
+        "table_name": "cg_zhongbiaojieguo",
+        "field_name": "projectno",
+        "completeness_rate": 100.0,
+        "total_count": 4588,
+        "unique_count": 4290
+      }
+    ],
+    "cg_zhaobiaogginfo": [
+      {
+        "table_name": "cg_zhaobiaogginfo",
+        "field_name": "gonggaoguid",
+        "completeness_rate": 98.06,
+        "total_count": 28136,
+        "unique_count": 27591
+      },
+      {
+        "table_name": "cg_zhaobiaogginfo",
+        "field_name": "projectguid",
+        "completeness_rate": 100.0,
+        "total_count": 28136,
+        "unique_count": 26612
+      },
+      {
+        "table_name": "cg_zhaobiaogginfo",
+        "field_name": "projectno",
+        "completeness_rate": 98.06,
+        "total_count": 28136,
+        "unique_count": 25782
+      },
+      {
+        "table_name": "cg_zhaobiaogginfo",
+        "field_name": "projectname",
+        "completeness_rate": 100.0,
+        "total_count": 28136,
+        "unique_count": 24219
+      }
+    ],
+    "cg_toubiaodanwei": [
+      {
+        "table_name": "cg_toubiaodanwei",
+        "field_name": "danweiguid",
+        "completeness_rate": null,
+        "total_count": null,
+        "unique_count": null
+      },
+      {
+        "table_name": "cg_toubiaodanwei",
+        "field_name": "biaoduanguid",
+        "completeness_rate": null,
+        "total_count": null,
+        "unique_count": null
+      }
+    ],
+    "cg_zhongbiaodetail": [
+      {
+        "table_name": "cg_zhongbiaodetail",
+        "field_name": "biaoduanguid",
+        "completeness_rate": 99.89,
+        "total_count": 23861,
+        "unique_count": 22777
+      },
+      {
+        "table_name": "cg_zhongbiaodetail",
+        "field_name": "danweiguid",
+        "completeness_rate": 99.45,
+        "total_count": 23861,
+        "unique_count": 10845
+      },
+      {
+        "table_name": "cg_zhongbiaodetail",
+        "field_name": "danweiname",
+        "completeness_rate": 99.88,
+        "total_count": 23861,
+        "unique_count": 10918
+      }
+    ],
+    "cg_zhongbiaotzs": [
+      {
+        "table_name": "cg_zhongbiaotzs",
+        "field_name": "danweiguid",
+        "completeness_rate": 100.0,
+        "total_count": 8383,
+        "unique_count": 4047
+      },
+      {
+        "table_name": "cg_zhongbiaotzs",
+        "field_name": "tongzhishuno",
+        "completeness_rate": 100.0,
+        "total_count": 8383,
+        "unique_count": 8287
+      },
+      {
+        "table_name": "cg_zhongbiaotzs",
+        "field_name": "biaoduanguid",
+        "completeness_rate": 100.0,
+        "total_count": 8383,
+        "unique_count": 4010
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "field": "projectguid",
+      "kpb_rate": 0,
+      "bd_rate": 100.0,
+      "prefer": "cg_biaoduaninfo"
+    },
+    {
+      "field": "projectno",
+      "kpb_rate": 0,
+      "bd_rate": 100.0,
+      "prefer": "cg_biaoduaninfo"
+    },
+    {
+      "field": "projectname",
+      "kpb_rate": 0,
+      "bd_rate": 100.0,
+      "prefer": "cg_biaoduaninfo"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期数据集 — 汇总模型综合报告</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#4338ca;--accent2:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:2rem 2.5rem 1.75rem}
+header h1{margin:0 0 .5rem;font-size:1.65rem;font-weight:700}
+header .meta{margin:0;opacity:.92;font-size:.9rem;max-width:980px}
+.layout{display:flex;max-width:1680px;margin:0 auto;gap:0}
+nav.toc{width:240px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--border);padding:1rem .75rem;font-size:.78rem}
+nav.toc a{display:block;padding:.35rem .5rem;color:#334155;text-decoration:none;border-radius:4px}
+nav.toc a:hover{background:#f1f5f9;color:var(--accent)}
+nav.toc .grp{font-weight:700;color:var(--muted);margin:.75rem .5rem .25rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+main{flex:1;min-width:0;padding:1.5rem 2rem 3rem}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h2{margin:0 0 .85rem;font-size:1.2rem;border-bottom:2px solid var(--border);padding-bottom:.45rem}
+h3{margin:1.1rem 0 .5rem;font-size:1rem;color:#334155}
+.note,.warn,.ok{padding:.7rem 1rem;font-size:.86rem;border-radius:0 8px 8px 0;margin:.65rem 0}
+.note{background:#eff6ff;border-left:4px solid #3b82f6}
+.ok{background:#f0fdf4;border-left:4px solid #10b981}
+.stats{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+.stat{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-size:.82rem;min-width:110px}
+.stat b{display:block;font-size:1.25rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.5rem 0}
+th,td{border:1px solid var(--border);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even){background:#fafbfc}
+code{background:#f1f5f9;padding:.12em .35em;border-radius:3px;font-size:.78em;font-family:Consolas,monospace}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;border:1px solid var(--border);margin:.75rem 0}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.65rem;margin-top:.75rem}
+.file-card{border:1px solid var(--border);border-radius:8px;padding:.75rem;font-size:.8rem;background:#fafbfc}
+.file-card a{color:#1e40af;font-weight:600;text-decoration:none}
+.file-card .desc{color:var(--muted);margin-top:.25rem;font-size:.75rem}
+.badge{display:inline-block;padding:.12em .5em;border-radius:4px;font-size:.68rem;font-weight:600}
+.b-bid{background:#dbeafe;color:#1e40af}.b-disp{background:#ffedd5;color:#9a3412}.b-fuma{background:#d1fae5;color:#065f46}
+.model-block{margin:1rem 0 1.25rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fafbfc}
+.model-block-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .65rem;padding:.65rem 1rem;font-size:.88rem;font-weight:600;border-bottom:1px solid var(--border)}
+.model-block-bid .model-block-head{background:#eff6ff;border-left:4px solid #1e40af}
+.model-block-disp .model-block-head{background:#fff7ed;border-left:4px solid #c2410c}
+.model-block-fuma .model-block-head{background:#ecfdf5;border-left:4px solid #047857}
+.model-block-ref .model-block-head{background:#f8fafc;border-left:4px solid #64748b}
+.model-block-dir{margin-left:auto;font-size:.75rem;color:var(--muted);font-weight:400;font-family:Consolas,monospace}
+.model-block .file-grid{margin:0;padding:.85rem;background:#fff}
+.model-block-summary{margin-top:.25rem}
+.dw-url{font-family:Consolas,monospace;font-size:.82rem;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1.5rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期数据集 — 汇总模型综合报告</h1>
+  <p class="meta">
+    覆盖模型：<strong>招投中标</strong> · <strong>项目调度</strong> · <strong>项目统一赋码</strong>（不含投贷联动独立模型）<br/>
+    数据源：发改-公共资源交易中心（GGJY）· 发改-重大项目调度管理系统库（ZDK_SC）· 生成日期 2026-06-04
+  </p>
+</header>
+<div class="layout">
+<nav class="toc">
+  <div class="grp">概览</div>
+  <a href="#overview">1. 整体现状</a>
+  <a href="#models">2. 三模型一览</a>
+  <a href="#dw-path" style="padding-left:1.1rem">2.2 数仓落库路径</a>
+  <a href="#keys">3. 跨域关联键</a>
+  <a href="#lineage">4. 全局血缘</a>
+  <div class="grp">交付</div>
+  <a href="#excel">5. Excel 表结构</a>
+  <a href="#files">6. 子模型报告与产物</a>
+</nav>
+<main>
+<section id="overview">
+  <h2>1. 整体现状</h2>
+  <div class="ok">本报告合并三子域模型交付物，形成项目全生命周期数据集统一视图；Excel 表结构清单中<strong>源表/源字段均追溯至 SRC 业务库</strong>（不出现 <code>ods_tdld_*</code> 作为源）。本目录可整体打包分发：<code>01-招投中标</code> · <code>02-项目调度</code> · <code>03-项目统一赋码</code> · <code>04-参考-投贷联动</code>，从本页链接均可离线打开。</div>
+  <div class="stats">
+    <div class="stat"><b>3</b> 业务模型</div>
+    <div class="stat"><b>51</b> 张 ODS 表</div>
+    <div class="stat"><b>11</b> 张 DWD 宽表/视图</div>
+    <div class="stat"><b>4,145</b> 条字段明细（Excel）</div>
+    <div class="stat"><b>2</b> 源系统</div>
+  </div>
+</section>
+<section id="models">
+  <h2>2. 三模型一览</h2>
+  <table>
+    <thead><tr><th>模型</th><th>生命周期</th><th>源系统</th><th>ODS</th><th>DWD</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-bid">招投中标</span></td>
+        <td>立项审批 → 招投中标</td>
+        <td>发改-公共资源交易中心<br/><code>DS-20260413-0C11638D</code></td>
+        <td>41 + 码表</td>
+        <td>6 宽表</td>
+        <td>CG 贴源 + 六阶段宽表（含投标报名 tbxxkb）</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-disp">项目调度</span></td>
+        <td>建设实施 → 项目调度</td>
+        <td>发改-重大项目调度管理系统库<br/><code>DS-20260403-B4160994</code></td>
+        <td>9 + 码表</td>
+        <td>2 宽表</td>
+        <td>重大 + 大中型双主体；当前/历史合并</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-fuma">项目统一赋码</span></td>
+        <td>前期谋划 → 统一赋码</td>
+        <td>发改-重大项目调度管理系统库</td>
+        <td>复用 tdld 贴源</td>
+        <td>3 VIEW</td>
+        <td>赋码主表 + 省重点/大中型项目宽表（复用 tdld 加工，对外 xmqsmzq 命名）</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>2.1 DWD 表清单</h3>
+  <table>
+    <thead><tr><th>模型</th><th>表英文名</th><th>中文名</th><th>颗粒度/驱动键</th></tr></thead>
+    <tbody>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_xmbdjbxxb</code></td><td>项目标段基本信息表</td><td>biaoduanguid</td></tr>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_zbggwjxxkb</code></td><td>招标公告文件宽表</td><td>biaoduanguid</td></tr>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_tbxxkb</code></td><td>投标报名宽表</td><td>biaoduanguid + danweiguid</td></tr>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_kpbjgxxkb</code></td><td>开评标结果宽表</td><td>biaoduanguid</td></tr>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_zbgsmxkb</code></td><td>中标公示明细宽表</td><td>biaoduanguid（最新明细）</td></tr>
+      <tr><td>招投中标</td><td><code>dwd_xmqsmzq_zbtzsjgkb</code></td><td>中标通知书结果宽表</td><td>biaoduanguid + danweiguid</td></tr>
+      <tr><td>项目调度</td><td><code>dwd_xmqsmzq_zdxmddxxkb</code></td><td>重大项目调度信息宽表</td><td>project_id + dispatch_period_no</td></tr>
+      <tr><td>项目调度</td><td><code>dwd_xmqsmzq_dzxxmddxxkb</code></td><td>大中型项目调度信息宽表</td><td>project_id + dispatch_period_no</td></tr>
+      <tr><td>项目统一赋码</td><td><code>dwd_xmqsmzq_xmtyfmxxb</code></td><td>项目统一赋码信息表</td><td>SEQ_ID / PROJECT_CODE</td></tr>
+      <tr><td>项目统一赋码</td><td><code>dwd_xmqsmzq_szdxmxxkb</code></td><td>省重点项目信息宽表</td><td>储备项目 × 最新省重点记录</td></tr>
+      <tr><td>项目统一赋码</td><td><code>dwd_xmqsmzq_sdzxxmxxkb</code></td><td>省大中型项目信息宽表</td><td>省大中型计划 × 赋码/资金/调度</td></tr>
+    </tbody>
+  </table>
+  <h3 id="dw-path">2.2 数仓落库路径</h3>
+  <p style="font-size:.88rem;margin:.35rem 0 .65rem">三模型 DWD 宽表/视图均落库于主题数仓 <strong>Proj_Theme</strong>，统一 schema 为 <code>dwd</code>，表名前缀 <code>dwd_xmqsmzq_</code>。</p>
+  <table>
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>数仓 URL（JDBC）</td><td class="dw-url"><code>jdbc:postgresql://10.8.173.4:11001/Proj_Theme</code></td></tr>
+      <tr><td>模型表（schema + 通配）</td><td><code>dwd.dwd_xmqsmzq_*</code></td></tr>
+      <tr><td>连接说明</td><td>PostgreSQL · 主机 <code>10.8.173.4</code> · 端口 <code>11001</code> · 数据库 <code>Proj_Theme</code></td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:1rem">2.3 模型表全路径（11 张 DWD）</h3>
+  <table>
+    <thead><tr><th>模型</th><th>全路径（schema.table）</th><th>中文名</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_xmbdjbxxb</code></td><td>项目标段基本信息表</td></tr>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_zbggwjxxkb</code></td><td>招标公告文件宽表</td></tr>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_tbxxkb</code></td><td>投标报名宽表</td></tr>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_kpbjgxxkb</code></td><td>开评标结果宽表</td></tr>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_zbgsmxkb</code></td><td>中标公示明细宽表</td></tr>
+      <tr><td><span class="badge b-bid">招投中标</span></td><td><code>dwd.dwd_xmqsmzq_zbtzsjgkb</code></td><td>中标通知书结果宽表</td></tr>
+      <tr><td><span class="badge b-disp">项目调度</span></td><td><code>dwd.dwd_xmqsmzq_zdxmddxxkb</code></td><td>重大项目调度信息宽表</td></tr>
+      <tr><td><span class="badge b-disp">项目调度</span></td><td><code>dwd.dwd_xmqsmzq_dzxxmddxxkb</code></td><td>大中型项目调度信息宽表</td></tr>
+      <tr><td><span class="badge b-fuma">项目统一赋码</span></td><td><code>dwd.dwd_xmqsmzq_xmtyfmxxb</code></td><td>项目统一赋码信息表（VIEW）</td></tr>
+      <tr><td><span class="badge b-fuma">项目统一赋码</span></td><td><code>dwd.dwd_xmqsmzq_szdxmxxkb</code></td><td>省重点项目信息宽表（VIEW）</td></tr>
+      <tr><td><span class="badge b-fuma">项目统一赋码</span></td><td><code>dwd.dwd_xmqsmzq_sdzxxmxxkb</code></td><td>省大中型项目信息宽表（VIEW）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">ODS 贴源表位于 <code>ods.ods_xmqsmzq_*</code>（同库）；本汇总以 DWD 模型表为对外服务层。赋码三表为 VIEW，查询路径仍为 <code>dwd.dwd_xmqsmzq_*</code>。</div>
+</section>
+<section id="keys">
+  <h2>3. 跨域关联键</h2>
+  <table>
+    <thead><tr><th>关联键</th><th>招投中标</th><th>项目调度</th><th>项目统一赋码</th></tr></thead>
+    <tbody>
+      <tr><td><code>project_code</code></td><td>cg_projectinfo.investprojectcode</td><td>计划表 PROJECT_CODE</td><td>DC_PROJECT.PROJECT_CODE</td></tr>
+      <tr><td><code>source_project_id</code></td><td>—</td><td>储备库 ID</td><td>宽表 SOURCE_PROJECT_ID ↔ 储备 BASE_PROJECT_ID</td></tr>
+      <tr><td><code>biaoduanguid</code></td><td>标段主键（六张宽表）</td><td>—</td><td>—</td></tr>
+      <tr><td><code>project_id</code></td><td>—</td><td>计划表 ID（重大/大中型）</td><td>宽表 project_id（计划侧）</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="lineage">
+  <h2>4. 全局血缘（逻辑分层）</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+  subgraph GGJY["发改-公共资源交易中心 GGJY"]
+    CG["cg_* 招投中标源表"]
+  end
+  subgraph ZDK["发改-重大项目调度 ZDK_SC"]
+    COM["COM_* 调度/计划源表"]
+    DC["DC_PROJECT 赋码源表"]
+  end
+  subgraph ODS["ods.ods_xmqsmzq_*"]
+    O1["招投 41 张贴源"]
+    O2["调度 9 张贴源"]
+    OM["码表 mapping"]
+  end
+  subgraph DWD["dwd.dwd_xmqsmzq_*"]
+    B["招投 6 宽表"]
+    D["调度 2 宽表"]
+    F["赋码 3 VIEW"]
+  end
+  CG --> O1 --> B
+  COM --> O2 --> D
+  DC --> F
+  COM --> F
+  OM --> B
+  OM --> D
+    </pre>
+  </div>
+  <div class="note">赋码三表对外命名 <code>dwd_xmqsmzq_*</code>，底层复用投贷联动加工结果；Excel 源字段列仍追溯 <code>ZDK_SC.*</code> 真实业务表。</div>
+</section>
+<section id="excel">
+  <h2>5. Excel 模型数据表结构</h2>
+  <p>文件：<a href="./项目全生命周期数据集-模型数据表结构.xlsx"><code>项目全生命周期数据集-模型数据表结构.xlsx</code></a></p>
+  <table>
+    <thead><tr><th>列名</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>模型</td><td>招投中标 / 项目调度 / 项目统一赋码</td></tr>
+      <tr><td>层级</td><td>ODS 或 DWD</td></tr>
+      <tr><td>表英文名 / 表中文名</td><td>目标库表</td></tr>
+      <tr><td>字段英文名 / 字段中文名 / 数据类型</td><td>列级元数据</td></tr>
+      <tr><td>源系统 / 源表 / 源字段/取值规则</td><td>追溯 SRC（禁止 ods_tdld_* 作为源表）</td></tr>
+    </tbody>
+  </table>
+  <p>各模型字段行数：招投中标 3,438 · 项目调度 449 · 项目统一赋码 258</p>
+</section>
+<section id="files">
+  <h2>6. 子模型报告与产物</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin:0 0 .85rem">按三个子模型分类展示；点击文件名可在本机离线打开（需与汇总报告位于同一打包目录）。</p>
+
+  <div class="model-block model-block-bid">
+    <div class="model-block-head">
+      <span class="badge b-bid">招投中标</span>
+      <span>立项审批 → 招投中标 · 6 张 DWD 宽表</span>
+      <span class="model-block-dir">01-招投中标/</span>
+    </div>
+    <div class="file-grid">
+      <div class="file-card"><a href="01-招投中标/项目全生命周期数据集-招投中标模型-综合报告.html">综合报告</a><div class="desc">6 DWD + 41 ODS + 加工 SQL · HTML</div></div>
+      <div class="file-card"><a href="01-招投中标/项目全生命周期-招投中标模型-物理模型设计.md">物理模型设计</a><div class="desc">ODS/DWD 清单、字段域、加工约束</div></div>
+      <div class="file-card"><a href="01-招投中标/项目全生命周期-招投中标模型-DWD物理模型DDL.sql">DWD 物理模型 DDL</a><div class="desc">6 张宽表 CREATE TABLE</div></div>
+      <div class="file-card"><a href="01-招投中标/项目全生命周期-招投中标模型-加工规则.sql">加工规则 SQL</a><div class="desc">ODS 贴源 + 码表 + DWD INSERT</div></div>
+      <div class="file-card"><a href="01-招投中标/项目全生命周期-招投中标模型-ER与血缘.html">ER 与血缘</a><div class="desc">ODS→DWD 交互图</div></div>
+      <div class="file-card"><a href="01-招投中标/公共资源交易中心-招投中标关键表ER分析.html">源库关键表 ER 分析</a><div class="desc">GGJY 源表 P0/P1/P2</div></div>
+    </div>
+  </div>
+
+  <div class="model-block model-block-disp">
+    <div class="model-block-head">
+      <span class="badge b-disp">项目调度</span>
+      <span>建设实施 → 项目调度 · 2 张 DWD 宽表</span>
+      <span class="model-block-dir">02-项目调度/</span>
+    </div>
+    <div class="file-grid">
+      <div class="file-card"><a href="02-项目调度/项目全生命周期数据集-项目调度模型-综合报告.html">综合报告</a><div class="desc">重大 + 大中型双主体 · HTML</div></div>
+      <div class="file-card"><a href="02-项目调度/项目全生命周期-项目调度模型-物理模型设计.md">物理模型设计</a><div class="desc">ODS 9 张 + DWD 2 张</div></div>
+      <div class="file-card"><a href="02-项目调度/项目全生命周期-项目调度模型-物理模型DDL.sql">ODS + DWD 物理模型 DDL</a><div class="desc">码表 + 贴源 + 宽表</div></div>
+      <div class="file-card"><a href="02-项目调度/项目全生命周期-项目调度模型-加工规则.sql">加工规则 SQL</a><div class="desc">§1 贴源 · §2 DWD · §3 校验</div></div>
+      <div class="file-card"><a href="02-项目调度/项目全生命周期-项目调度模型-ER与血缘.html">ER 与血缘</a><div class="desc">SRC/ODS/DWD 交互图</div></div>
+      <div class="file-card"><a href="02-项目调度/项目全生命周期-项目调度模型-模型表数据抽取更新策略.md">抽取更新策略</a><div class="desc">SRC 复核 + ODS/DWD 加载策略</div></div>
+    </div>
+  </div>
+
+  <div class="model-block model-block-fuma">
+    <div class="model-block-head">
+      <span class="badge b-fuma">项目统一赋码</span>
+      <span>前期谋划 → 统一赋码 · 3 张 DWD VIEW</span>
+      <span class="model-block-dir">03-项目统一赋码/</span>
+    </div>
+    <div class="file-grid">
+      <div class="file-card"><a href="03-项目统一赋码/项目全生命周期数据集-项目统一赋码模型-综合报告.html">综合报告</a><div class="desc">赋码主表 + 省重点/大中型宽表 · HTML</div></div>
+      <div class="file-card"><a href="03-项目统一赋码/项目统一赋码-数据源表清单分析.md">源表探查分析</a><div class="desc">DC_PROJECT 等赋码相关表清单</div></div>
+      <div class="file-card"><a href="03-项目统一赋码/data/fuma_tables_detail.json">fuma_tables_detail.json</a><div class="desc">DC_PROJECT 字段质量明细</div></div>
+    </div>
+  </div>
+
+  <div class="model-block model-block-ref model-block-summary">
+    <div class="model-block-head">
+      <span>汇总与参考</span>
+      <span style="font-weight:400;color:var(--muted)">跨模型 Excel · 赋码宽表复用参考</span>
+    </div>
+    <div class="file-grid">
+      <div class="file-card"><a href="./项目全生命周期数据集-模型数据表结构.xlsx">模型数据表结构（Excel）</a><div class="desc">三模型全量字段清单 · 4,145 行</div></div>
+      <div class="file-card"><a href="04-参考-投贷联动/投贷联动数据集-ER与血缘图谱.html">投贷联动 ER 与血缘（HTML）</a><div class="desc">szdxmxxkb / sdzxxmxxkb 加工参考</div></div>
+      <div class="file-card"><a href="04-参考-投贷联动/投贷联动数据集-ER与血缘图谱.md">投贷联动 ER 与血缘（Markdown）</a><div class="desc">同上 · 文本版</div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<footer>项目全生命周期数据集 · 汇总报告 · 2026-06-04</footer>
+<script>mermaid.initialize({startOnLoad:true, theme:'neutral'});</script>
+</body>
+</html>

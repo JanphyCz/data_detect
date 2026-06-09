@@ -1,0 +1,221 @@
+# SRC 层（本域=ods_tdld）数据增长方式 — 逐表复核规则
+# src_load_mode_preliminary=探查+语义初判；终判填写 src_load_mode_final（可覆盖初判）
+# 非 full_replace 的 UPSERT/增量字段策略见 config/load_mode_specs.yaml
+load_mode_specs_ref: config/load_mode_specs.yaml
+source_id: DS-20260403-B4160994
+src_schema: ods_tdld
+src_table_prefix: ods_tdld_
+load_mode_enum:
+  - full_replace
+  - merge_upsert
+  - incremental_watermark
+  - append_only
+  - versioned_upsert
+  - TBD
+
+common_rules:
+  R01_pk_unique:
+    purpose: 主键 id 是否唯一，支撑 MERGE/全量替换
+    sql_template: |
+      SELECT COUNT(*) AS row_cnt,
+             COUNT(DISTINCT id) AS id_distinct,
+             CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique
+      FROM {src_table};
+    pass_criteria: pk_unique = true
+    if_pass: 可按 id 做 merge_upsert 或 full_replace
+    if_fail: 存在重复 id，需 versioned_upsert 或先清洗
+
+  R02_row_delta:
+    purpose: 两次跑批间行数变化（需历史快照，见 python_rule）
+    sql_template: null
+    python_rule: scripts/_run_src_growth_verify.py 对比 config/src_row_count_history.json
+    pass_criteria: 实施方记录 row_delta_pct
+    if_pass_only_growth: 倾向 append_only
+    if_pass_shrink_or_swap: 倾向 full_replace
+
+  R03_update_time_coverage:
+    purpose: 水位字段 update_time 可用性
+    sql_template: |
+      SELECT COUNT(*) AS row_cnt,
+             COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,
+             ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,
+             MAX(update_time) AS max_update_time
+      FROM {src_table};
+    pass_criteria: null_pct < 1.0 AND max_update_time IS NOT NULL
+    if_pass: 候选 incremental_watermark（须再执行 R04）
+    if_fail: 不宜单独依赖 update_time 增量
+
+  R04_update_time_monotonic:
+    purpose: 本次 MAX(update_time) 是否大于上次跑批记录
+    sql_template: |
+      SELECT MAX(update_time) AS max_update_time FROM {src_table};
+    python_rule: 与 config/src_row_count_history.json 中 last_max_update_time 对比
+    pass_criteria: 本次 max_update_time > 上次记录
+    if_pass: 支持 incremental_watermark
+    if_fail: 全量刷新或核查同步任务
+
+  R05_version_dup:
+    purpose: 业务键是否存在多版本行
+    sql_template: |
+      SELECT COUNT(*) AS row_cnt,
+             COUNT(DISTINCT ({business_key_cols})) AS biz_distinct,
+             CASE WHEN COUNT(*) > COUNT(DISTINCT ({business_key_cols})) THEN true ELSE false END AS has_dup_biz_key
+      FROM {src_table}
+      WHERE {business_key_filter};
+    pass_criteria: 记录 has_dup_biz_key
+    if_pass_has_dup: versioned_upsert（段内 ROW_NUMBER 取最新 id）
+    if_pass_no_dup: 单版本键，可用 merge 或增量
+
+tables:
+  - source_table: COM_POINT_PLAN_TASK_PROJECT
+    src_table: ods_tdld.ods_tdld_com_point_plan_task_project
+    ods_table: ods.ods_xmqsmzq_com_point_plan_task_project
+    table_name_cn: 省重点项目表
+    probe_hint_table_type: DIM
+    verify_rule_ids: [R01_pk_unique, R02_row_delta]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    decision_tree: "R01 通过 → R02：仅增不减 → merge_upsert；波动/减少 → full_replace"
+    src_load_mode_preliminary: merge_upsert
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；水位=update_time；ON CONFLICT 全列更新；防回退 update_time"
+    verified_at: null
+    verified_by: null
+
+  - source_table: COM_PROJECT_DISPATCH_IMPL_POINT
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_point
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_point
+    table_name_cn: 省重点调度进展表
+    probe_hint_table_type: DIM
+    verify_rule_ids: [R01_pk_unique, R02_row_delta]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    extra_sql:
+      - name: project_id_cardinality
+        sql: |
+          SELECT COUNT(*) AS row_cnt,
+                 COUNT(DISTINCT project_id) AS project_cnt,
+                 CASE WHEN COUNT(*) = COUNT(DISTINCT project_id) THEN true ELSE false END AS one_row_per_project
+          FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point;
+    src_load_mode_preliminary: merge_upsert
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；自然键 project_id；merge_upsert 同 POINT_PLAN"
+
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_point
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_point
+    table_name_cn: 省重点调度历史进展表
+    probe_hint_table_type: FACT
+    verify_rule_ids: [R01_pk_unique, R03_update_time_coverage, R04_update_time_monotonic, R05_version_dup]
+    business_key_cols: "project_id, task_number"
+    business_key_filter: "task_number IS NOT NULL AND TRIM(task_number) <> ''"
+    extra_sql:
+      - name: task_number_top20
+        sql: |
+          SELECT task_number, COUNT(*) AS cnt
+          FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point
+          WHERE task_number IS NOT NULL
+          GROUP BY task_number ORDER BY cnt DESC LIMIT 20;
+    src_load_mode_preliminary: versioned_upsert
+    src_load_mode_final: null
+    load_mode_rule: "业务键=[project_id,task_number]；版本序 update_time DESC,id DESC；delta键 DELETE+INSERT 全版本"
+
+  - source_table: COM_MAJOR_PLAN_TASK_PROJECT
+    src_table: ods_tdld.ods_tdld_com_major_plan_task_project
+    ods_table: ods.ods_xmqsmzq_com_major_plan_task_project
+    table_name_cn: 省大中型项目表
+    probe_hint_table_type: DIM
+    verify_rule_ids: [R01_pk_unique, R02_row_delta]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    src_load_mode_preliminary: merge_upsert
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；merge_upsert 同维表模板"
+
+  - source_table: COM_PROJECT_DISPATCH_IMPL_MAJOR
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_major
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_major
+    table_name_cn: 调度主表
+    probe_hint_table_type: FACT
+    verify_rule_ids: [R01_pk_unique, R03_update_time_coverage, R04_update_time_monotonic]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    extra_sql:
+      - name: project_id_cardinality
+        sql: |
+          SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT project_id) AS project_cnt
+          FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;
+    src_load_mode_preliminary: incremental_watermark
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；水位=update_time；拉取 update_time>:last_wm；ON CONFLICT UPSERT"
+
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_large
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_large
+    table_name_cn: 省大中型调度历史进展表
+    probe_hint_table_type: FACT
+    verify_rule_ids: [R01_pk_unique, R05_version_dup]
+    business_key_cols: source_id
+    business_key_filter: "source_id IS NOT NULL"
+    extra_sql:
+      - name: source_id_vs_id
+        sql: |
+          SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT id) AS id_cnt, COUNT(DISTINCT source_id) AS source_cnt
+          FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_large;
+    src_load_mode_preliminary: incremental_watermark
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；水位=update_time；增量 UPSERT（历史明细）"
+
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_major
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_major
+    table_name_cn: 历史调度主表
+    probe_hint_table_type: FACT
+    verify_rule_ids: [R01_pk_unique, R03_update_time_coverage, R04_update_time_monotonic, R05_version_dup]
+    business_key_cols: "project_id, task_number"
+    business_key_filter: "task_number IS NOT NULL AND TRIM(task_number) <> ''"
+    extra_sql:
+      - name: period_dup_rate
+        sql: |
+          SELECT COUNT(*) AS row_cnt,
+                 COUNT(DISTINCT (project_id, task_number)) AS period_distinct,
+                 COUNT(*) > COUNT(DISTINCT (project_id, task_number)) AS has_dup_period
+          FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major
+          WHERE task_number IS NOT NULL;
+    src_load_mode_preliminary: versioned_upsert
+    src_load_mode_final: null
+    load_mode_rule: "业务键=[project_id,task_number]；同 HISTORY_POINT 局部键替换"
+
+  - source_table: COM_DISPATCH_TASK_ISSUED
+    src_table: ods_tdld.ods_tdld_com_dispatch_task_issued
+    ods_table: ods.ods_xmqsmzq_com_dispatch_task_issued
+    table_name_cn: 调度任务下发表
+    probe_hint_table_type: DIM
+    verify_rule_ids: [R01_pk_unique, R02_row_delta, R03_update_time_coverage]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    extra_sql:
+      - name: task_number_cnt
+        sql: |
+          SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT task_number) AS task_number_cnt
+          FROM ods_tdld.ods_tdld_com_dispatch_task_issued;
+    src_load_mode_preliminary: merge_upsert
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；JOIN 仅用 id；merge_upsert"
+
+  - source_table: COM_DISPATCH_TASK_ISSUED_PROJECT
+    src_table: ods_tdld.ods_tdld_com_dispatch_task_issued_project
+    ods_table: ods.ods_xmqsmzq_com_dispatch_task_issued_project
+    table_name_cn: 调度项目下发表
+    probe_hint_table_type: FACT
+    verify_rule_ids: [R01_pk_unique, R03_update_time_coverage, R04_update_time_monotonic]
+    business_key_cols: id
+    business_key_filter: "1=1"
+    extra_sql:
+      - name: issued_spread
+        sql: |
+          SELECT COUNT(DISTINCT dispatch_task_issued_id) AS issued_cnt, COUNT(*) AS row_cnt
+          FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;
+    src_load_mode_preliminary: incremental_watermark
+    src_load_mode_final: null
+    load_mode_rule: "冲突键=[id]；水位=update_time；FK dispatch_task_issued_id；增量 UPSERT"

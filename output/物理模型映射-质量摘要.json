@@ -1,0 +1,75 @@
+{
+  "version": "v2",
+  "logical_field_count": 1159,
+  "field_mapped_non_pending_ratio": 0.9534,
+  "field_high_confidence_ratio": 0.1519,
+  "primary_table_concentration_ratio": 0.6462,
+  "delete_pending_count": 11,
+  "supplement_pending_count": 1367,
+  "issue_count": 1032,
+  "p0_issue_count": 495,
+  "physical_table_count": 905,
+  "hub_tables": [
+    {
+      "table_id": "TBL-20260419-C6D650CC",
+      "hub_score": 4.5094
+    },
+    {
+      "table_id": "TBL-20260403-C090A71C",
+      "hub_score": 3.4212
+    },
+    {
+      "table_id": "TBL-20260403-6F4B5D7F",
+      "hub_score": 1.0747
+    },
+    {
+      "table_id": "TBL-20260403-B94B792F",
+      "hub_score": 0.7254
+    },
+    {
+      "table_id": "TBL-20260403-A218143E",
+      "hub_score": 0.6449
+    },
+    {
+      "table_id": "TBL-20260419-3413C46A",
+      "hub_score": 0.5837
+    },
+    {
+      "table_id": "TBL-20260419-1F208657",
+      "hub_score": 0.4626
+    },
+    {
+      "table_id": "TBL-20260419-E9EE0F98",
+      "hub_score": 0.4456
+    },
+    {
+      "table_id": "TBL-20260419-DA55756F",
+      "hub_score": 0.2395
+    },
+    {
+      "table_id": "TBL-20260403-A07D2699",
+      "hub_score": 0.0161
+    },
+    {
+      "table_id": "TBL-20260428-97E54D04",
+      "hub_score": 0.0
+    },
+    {
+      "table_id": "TBL-20260428-2400FB5E",
+      "hub_score": 0.0
+    },
+    {
+      "table_id": "TBL-20260403-5E4CDAC1",
+      "hub_score": 0.0
+    },
+    {
+      "table_id": "TBL-20260415-C1916DD4",
+      "hub_score": 0.0
+    },
+    {
+      "table_id": "TBL-20260428-7F3B694E",
+      "hub_score": 0.0
+    }
+  ],
+  "primary_meta_count": 0
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>项目全生命周期数据集 — 项目统一赋码模型 · 综合报告</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#047857;--accent2:#1e40af}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:2rem 2.5rem 1.75rem}
+header h1{margin:0 0 .5rem;font-size:1.65rem;font-weight:700}
+header .meta{margin:0;opacity:.92;font-size:.9rem;max-width:960px}
+.layout{display:flex;max-width:1680px;margin:0 auto;gap:0}
+nav.toc{width:240px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--border);padding:1rem .75rem;font-size:.78rem}
+nav.toc a{display:block;padding:.35rem .5rem;color:#334155;text-decoration:none;border-radius:4px}
+nav.toc a:hover{background:#f1f5f9;color:var(--accent)}
+nav.toc .grp{font-weight:700;color:var(--muted);margin:.75rem .5rem .25rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+main{flex:1;min-width:0;padding:1.5rem 2rem 3rem}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h2{margin:0 0 .85rem;font-size:1.2rem;border-bottom:2px solid var(--border);padding-bottom:.45rem}
+h3{margin:1.1rem 0 .5rem;font-size:1rem;color:#334155}
+.note,.warn,.ok{padding:.7rem 1rem;font-size:.86rem;border-radius:0 8px 8px 0;margin:.65rem 0}
+.note{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+.ok{background:#f0fdf4;border-left:4px solid #10b981}
+.stats{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+.stat{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-size:.82rem;min-width:110px}
+.stat b{display:block;font-size:1.25rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.5rem 0}
+th,td{border:1px solid var(--border);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+tr:nth-child(even){background:#fafbfc}
+code{background:#f1f5f9;padding:.12em .35em;border-radius:3px;font-size:.78em;font-family:Consolas,monospace}
+pre.sql{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:8px;font-size:.78rem;overflow-x:auto;margin:.65rem 0}
+.diagram-wrap{overflow:auto;padding:.7rem;background:#fafbfc;border-radius:8px;border:1px solid var(--border);margin:.75rem 0}
+.diagram-wrap.fit-chart .mermaid{max-width:920px;margin:0 auto}
+.badge{display:inline-block;padding:.12em .5em;border-radius:4px;font-size:.68rem;font-weight:600;margin-left:.25rem}
+.b-done{background:#dcfce7;color:#166534}.b-view{background:#d1fae5;color:#065f46}.b-reuse{background:#e0e7ff;color:#3730a3}
+.b-core{background:#ecfdf5;color:#047857}.b-point{background:#ffedd5;color:#9a3412}.b-major{background:#dbeafe;color:#1e40af}
+.timeline{border-left:3px solid var(--border);margin:1rem 0 0 1rem;padding-left:1.25rem}
+.timeline li{margin-bottom:.85rem;font-size:.88rem}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.65rem;margin-top:.75rem}
+.file-card{border:1px solid var(--border);border-radius:8px;padding:.75rem;font-size:.8rem;background:#fafbfc}
+.file-card a{color:var(--accent2);font-weight:600;text-decoration:none}
+.file-card .desc{color:var(--muted);margin-top:.25rem;font-size:.75rem}
+.file-card .tag{display:inline-block;margin-top:.35rem;padding:.1em .4em;background:#e2e8f0;border-radius:3px;font-size:.68rem}
+ol.steps{margin:.5rem 0;padding-left:1.25rem;font-size:.88rem}
+footer{text-align:center;color:var(--muted);font-size:.75rem;padding:1.5rem}
+@media(max-width:960px){.layout{flex-direction:column}nav.toc{width:100%;height:auto;position:relative}}
+</style>
+</head>
+<body>
+<header>
+  <h1>项目全生命周期数据集 — 项目统一赋码模型 · 综合报告</h1>
+  <p class="meta">
+    逻辑域：项目全生命周期 · 前期谋划 → 项目赋码 → 统一赋码<br/>
+    数据源：<strong>发改-重大项目调度管理系统库</strong>（<code>DS-20260403-B4160994</code>，源 schema <code>ZDK_SC</code>）<br/>
+    建设策略：<strong>复用投贷联动数据集</strong>（<code>ods_tdld_*</code> / <code>dwd_tdld_*</code>）→ 全生命周期命名视图 <code>dwd.dwd_xmqsmzq_*</code> · 生成日期 2026-06-03
+  </p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="grp">概览</div>
+  <a href="#status">1. 整体现状</a>
+  <a href="#tables">2. 三表一览</a>
+  <a href="#sql">3. 已执行 SQL</a>
+  <a href="#reuse">4. 复用策略</a>
+  <div class="grp">模型与血缘</div>
+  <a href="#lineage">5. 全局血缘</a>
+  <a href="#er-core">6. 赋码主表 ER</a>
+  <a href="#er-point">7. 省重点宽表 ER</a>
+  <a href="#er-major">8. 省大中型宽表 ER</a>
+  <a href="#cross">9. 跨域关联键</a>
+  <div class="grp">探查与交付</div>
+  <a href="#probe">10. 源库探查摘要</a>
+  <a href="#files">11. 附件与链接</a>
+</nav>
+
+<main>
+
+<section id="status">
+  <h2>1. 整体现状</h2>
+  <div class="ok">首版落地采用 <strong>视图复用</strong>：3 张 DWD 结果表均直接映射投贷联动数据集中已验证的物理模型，在全生命周期 schema 下以 <code>dwd_xmqsmzq_*</code> 命名对外发布，避免重复 ETL 与字段口径分叉。</div>
+  <div class="stats">
+    <div class="stat"><b>3</b> 张 DWD 视图</div>
+    <div class="stat"><b>1</b> 赋码主表 ODS</div>
+    <div class="stat"><b>2</b> 计划类信息宽表</div>
+    <div class="stat"><b>578K+</b> DC_PROJECT 行数</div>
+    <div class="stat"><b>0</b> 新增加工 SQL 段</div>
+  </div>
+
+  <h3>1.1 分层与命名</h3>
+  <table>
+    <thead><tr><th>层级</th><th>投贷联动（复用源）</th><th>全生命周期（本域视图）</th><th>落地方式</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>ODS 贴源</strong></td>
+        <td><code>ods.ods_tdld_dc_project</code></td>
+        <td>—（宽表视图直读 ODS）</td>
+        <td><span class="badge b-reuse">复用</span></td>
+      </tr>
+      <tr>
+        <td><strong>DWD 宽表</strong></td>
+        <td><code>dwd.dwd_tdld_szdxmxxkb</code></td>
+        <td><code>dwd.dwd_xmqsmzq_szdxmxxkb</code></td>
+        <td><span class="badge b-view">VIEW</span></td>
+      </tr>
+      <tr>
+        <td><strong>DWD 宽表</strong></td>
+        <td><code>dwd.dwd_tdld_sdzxxmxxkb</code></td>
+        <td><code>dwd.dwd_xmqsmzq_sdzxxmxxkb</code></td>
+        <td><span class="badge b-view">VIEW</span></td>
+      </tr>
+      <tr>
+        <td><strong>DWD 赋码基础</strong></td>
+        <td>同 ODS 结构（46 字段）</td>
+        <td><code>dwd.dwd_xmqsmzq_xmtyfmxxb</code></td>
+        <td><span class="badge b-view">VIEW → ODS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 逻辑域定位</h3>
+  <ul style="font-size:.88rem;padding-left:1.2rem">
+    <li><strong>业务阶段</strong>：前期谋划 · 项目赋码 · 统一赋码（源表 <code>DC_PROJECT</code> 语义卡生命周期标签）。</li>
+    <li><strong>核心实体</strong>：项目基本信息（赋码主数据）+ 省重点 / 省大中型两类计划申报项目信息（均 LEFT JOIN 赋码表）。</li>
+    <li><strong>与调度域关系</strong>：调度模型通过 <code>source_project_id</code> / <code>project_code</code> 对接赋码域，本域不重复建设调度期次事实表。</li>
+    <li><strong>与投贷联动关系</strong>：加工规则、字段域划分、字典翻译逻辑均以 <code>投贷联动数据集-加工规则.sql</code> 为准；本域仅增加命名空间视图。</li>
+  </ul>
+</section>
+
+<section id="tables">
+  <h2>2. 三表 DWD 一览</h2>
+  <table>
+    <thead>
+      <tr><th>序号</th><th>DWD 视图</th><th>中文名称</th><th>复用源表</th><th>颗粒度 / 说明</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>dwd.dwd_xmqsmzq_xmtyfmxxb</code></td>
+        <td>项目统一赋码信息表</td>
+        <td><code>ods.ods_tdld_dc_project</code></td>
+        <td><span class="badge b-core">赋码主数据</span> 一行一赋码项目；键 <code>seq_id</code> / <code>project_code</code>（源 <code>DC_PROJECT</code>，578,572 行）</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>dwd.dwd_xmqsmzq_szdxmxxkb</code></td>
+        <td>省重点项目信息宽表</td>
+        <td><code>dwd.dwd_tdld_szdxmxxkb</code></td>
+        <td><span class="badge b-point">省重点</span> 驱动表 <code>com_point_plan_task_project</code> 最新年份记录 × 储备 / 调整 / 调度 / 赋码</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>dwd.dwd_xmqsmzq_sdzxxmxxkb</code></td>
+        <td>省大中型项目信息宽表</td>
+        <td><code>dwd.dwd_tdld_sdzxxmxxkb</code></td>
+        <td><span class="badge b-major">省大中型</span> 2026 年已报省级项目 × 资金 / 字典 / 赋码 / 调度联系人</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.1 宽表字段域（复用投贷联动）</h3>
+  <table>
+    <thead><tr><th>DWD 表</th><th>字段域</th><th>主要来源（ods_tdld）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>xmtyfmxxb</code></td>
+        <td>赋码项目全字段（46 列）</td>
+        <td><code>dc_project</code>：项目名称、项目代码、SEQ_ID、投资、法人、行业、建设地点、申报日期、状态等</td>
+      </tr>
+      <tr>
+        <td><code>szdxmxxkb</code></td>
+        <td>A 赋码 · B 储备 · C 省重点 · D 调整 · E 调度进展 · F 元数据</td>
+        <td><code>dc_project</code>、<code>com_project_info</code>、<code>com_point_plan_task_project</code>、<code>com_point_plan_task_project_adjust</code>、<code>com_project_dispatch_impl_point</code></td>
+      </tr>
+      <tr>
+        <td><code>sdzxxmxxkb</code></td>
+        <td>大中型计划 · 赋码补充 · 资金聚合 · 字典翻译 · 计划投资 · 实际开工 · 联系人</td>
+        <td><code>com_major_plan_task_project</code>、<code>dc_project</code>、<code>com_plan_task_project_funds</code>、<code>dictionary_items</code>、<code>com_project_dispatch_impl_major</code>、<code>dispatch_contact</code></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sql">
+  <h2>3. 已执行 SQL（首版视图定义）</h2>
+  <div class="note">以下 DDL 已在目标库执行，建立全生命周期命名空间与投贷联动物理表之间的只读映射。后续若需独立 ETL，可将 VIEW 替换为物化表 + <code>INSERT … SELECT</code>，字段口径保持不变。</div>
+  <pre class="sql">-- ① 项目统一赋码信息表：直接暴露赋码 ODS 贴源（源库 DC_PROJECT）
+CREATE VIEW dwd.dwd_xmqsmzq_xmtyfmxxb AS
+SELECT * FROM ods.ods_tdld_dc_project;
+
+-- ② 省重点项目信息宽表：复用投贷联动 DWD 加工结果
+CREATE VIEW dwd.dwd_xmqsmzq_szdxmxxkb AS
+SELECT * FROM dwd.dwd_tdld_szdxmxxkb;
+
+-- ③ 省大中型项目信息宽表：复用投贷联动 DWD 加工结果
+CREATE VIEW dwd.dwd_xmqsmzq_sdzxxmxxkb AS
+SELECT * FROM dwd.dwd_tdld_sdzxxmxxkb;</pre>
+
+  <h3>3.1 视图依赖链</h3>
+  <table>
+    <thead><tr><th>视图</th><th>直接依赖</th><th>间接依赖（投贷联动 ETL）</th></tr></thead>
+    <tbody>
+      <tr><td><code>dwd_xmqsmzq_xmtyfmxxb</code></td><td><code>ods.ods_tdld_dc_project</code></td><td>SRC <code>ZDK_SC.DC_PROJECT</code> → ods_tdld 同步</td></tr>
+      <tr><td><code>dwd_xmqsmzq_szdxmxxkb</code></td><td><code>dwd.dwd_tdld_szdxmxxkb</code></td><td>5 张 ods_tdld 源表 + CTE 去重（point_latest / reserve_latest 等）</td></tr>
+      <tr><td><code>dwd_xmqsmzq_sdzxxmxxkb</code></td><td><code>dwd.dwd_tdld_sdzxxmxxkb</code></td><td>6 张 ods_tdld 源表 + 7 组字典 CTE + 资金聚合</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="reuse">
+  <h2>4. 复用策略说明</h2>
+  <div class="ok"><strong>原则</strong>：投贷联动数据集已完成赋码主表与两类计划宽表的探查验证、加工 SQL 与字段域注释；全生命周期域仅做<strong>命名空间隔离</strong>（<code>xmqsmzq</code> 前缀），不复制逻辑。</div>
+  <table>
+    <thead><tr><th>维度</th><th>投贷联动（tdld）</th><th>全生命周期（xmqsmzq）</th></tr></thead>
+    <tbody>
+      <tr><td>表前缀</td><td><code>ods_tdld_</code> / <code>dwd_tdld_</code></td><td><code>dwd_xmqsmzq_</code>（视图层）</td></tr>
+      <tr><td>加工规则</td><td><code>投贷联动数据集-加工规则.sql</code></td><td>首版无独立 §；依赖 tdld 跑批结果</td></tr>
+      <tr><td>赋码过滤</td><td>宽表 JOIN 时 <code>SEQ_ID IS NOT NULL</code></td><td>继承（见 tdld 加工 SQL）</td></tr>
+      <tr><td>字典翻译</td><td><code>ods_tdld_dictionary_items</code> 多组 CTE</td><td>已含于 <code>dwd_tdld_*</code> 宽表列</td></tr>
+      <tr><td>演进路径</td><td>继续维护 tdld 物理表</td><td>可选：物化 <code>xmqsmzq</code> 表 + 定时 REFRESH，或保持 VIEW</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><strong>注意</strong>：<code>xmtyfmxxb</code> 当前为 ODS 级透传（非经 tdld DWD 再加工）。若后续需与宽表统一加 <code>etl_time</code>、码表 <code>*_desc</code> 列，可在视图层增加投影或改为物化 DWD。</div>
+</section>
+
+<section id="lineage">
+  <h2>5. 全局数据血缘</h2>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart TB
+    subgraph src["SRC · ZDK_SC · DS-20260403-B4160994"]
+        DC["DC_PROJECT<br/>赋码项目表"]
+        PP["COM_POINT_PLAN_TASK_PROJECT<br/>省重点项目表"]
+        MP["COM_MAJOR_PLAN_TASK_PROJECT<br/>省大中型项目表"]
+        RES["COM_PROJECT_INFO<br/>储备项目表"]
+        FUND["COM_PLAN_TASK_PROJECT_FUNDS"]
+        DISP["COM_PROJECT_DISPATCH_IMPL_*"]
+        DICT["DICTIONARY_ITEMS"]
+        CON["DISPATCH_CONTACT"]
+    end
+
+    subgraph tdld_ods["ods schema · 投贷联动贴源"]
+        ODC["ods_tdld_dc_project"]
+        OPP["ods_tdld_com_point_plan_task_project"]
+        OMP["ods_tdld_com_major_plan_task_project"]
+        ORES["ods_tdld_com_project_info"]
+    end
+
+    subgraph tdld_dwd["dwd schema · 投贷联动宽表"]
+        D1["dwd_tdld_szdxmxxkb"]
+        D2["dwd_tdld_sdzxxmxxkb"]
+    end
+
+    subgraph xmqsmzq["dwd schema · 全生命周期视图"]
+        V0["dwd_xmqsmzq_xmtyfmxxb"]
+        V1["dwd_xmqsmzq_szdxmxxkb"]
+        V2["dwd_xmqsmzq_sdzxxmxxkb"]
+    end
+
+    DC --> ODC
+    PP & RES & DISP --> D1
+    ODC --> D1
+    MP & ODC & FUND & DICT & CON --> D2
+
+    ODC --> V0
+    D1 --> V1
+    D2 --> V2
+
+    style V0 fill:#d1fae5,stroke:#047857
+    style V1 fill:#ffedd5,stroke:#c2410c
+    style V2 fill:#dbeafe,stroke:#2563eb
+    style D1 fill:#e8f4fc,stroke:#2563eb
+    style D2 fill:#e8f4fc,stroke:#2563eb
+    </pre>
+  </div>
+
+  <h3>5.1 消费方读表指引</h3>
+  <ol class="steps">
+    <li>仅需<strong>赋码主数据</strong>（项目代码、名称、法人、投资等）→ 查询 <code>dwd.dwd_xmqsmzq_xmtyfmxxb</code>。</li>
+    <li>需要<strong>省重点</strong>申报上下文 + 赋码 + 储备 + 最新调度 → 查询 <code>dwd.dwd_xmqsmzq_szdxmxxkb</code>。</li>
+    <li>需要<strong>省大中型</strong>2026 已报项目 + 资金 + 字典中文 + 赋码补充 → 查询 <code>dwd.dwd_xmqsmzq_sdzxxmxxkb</code>。</li>
+    <li>跨域（调度 / 招投中标）关联键统一使用 <code>project_code</code> 或 <code>seq_id</code> / <code>source_project_id</code>。</li>
+  </ol>
+</section>
+
+<section id="er-core">
+  <h2>6. 赋码主表 ER — <code>dwd_xmqsmzq_xmtyfmxxb</code></h2>
+  <p style="font-size:.88rem">源表 <code>DC_PROJECT</code>（赋码项目表）；探查认定生命周期为「项目赋码 · 统一赋码」，逻辑实体「项目基本信息表」主表。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmqsmzq_xmtyfmxxb {
+        varchar seq_id PK "项目ID · 100%唯一"
+        varchar project_code UK "项目代码 · 100%唯一"
+        varchar project_name "项目名称"
+        varchar investment "总投资万元"
+        varchar project_content "建设规模及内容"
+        varchar enterprise_name "项目法人单位"
+        varchar lerep_certno "法人证照号码"
+        varchar industry "国标行业"
+        varchar the_industry "所属行业"
+        varchar place_code_detail "建设地点详情"
+        varchar apply_date "申报日期"
+        varchar sync_seq_id "同步审批平台赋码项目id"
+        varchar status "项目状态 1填报 2储备"
+    }
+
+    ods_tdld_dc_project {
+        varchar seq_id
+        varchar project_code
+    }
+
+    ods_tdld_dc_project ||--|| dwd_xmqsmzq_xmtyfmxxb : "VIEW 1:1"
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>关键字段</th><th>探查完整率</th><th>业务含义</th></tr></thead>
+    <tbody>
+      <tr><td><code>seq_id</code></td><td>100%</td><td>赋码项目主键；对接储备 <code>source_project_id</code></td></tr>
+      <tr><td><code>project_code</code></td><td>100%</td><td>全国统一项目代码，跨模型主关联键</td></tr>
+      <tr><td><code>sync_seq_id</code></td><td>97.8%</td><td>审批平台赋码项目 ID</td></tr>
+      <tr><td><code>project_name</code> / <code>investment</code> / <code>project_content</code></td><td>100%</td><td>项目基本信息核心三要素</td></tr>
+      <tr><td><code>enterprise_name</code> / <code>lerep_certno</code></td><td>~86.6%</td><td>项目法人及证照</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="er-point">
+  <h2>7. 省重点宽表 ER — <code>dwd_xmqsmzq_szdxmxxkb</code></h2>
+  <p style="font-size:.88rem">复用 <code>dwd_tdld_szdxmxxkb</code>；驱动表为省重点项目最新记录（<code>point_latest</code>），其余源表 LEFT JOIN。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmqsmzq_szdxmxxkb {
+        string project_code "项目代码"
+        string source_project_id "储备项目ID"
+    }
+
+    ods_point["ods_tdld_com_point_plan_task_project"] {
+        string source_project_id
+        string project_code
+    }
+
+    ods_reserve["ods_tdld_com_project_info"] {
+        string base_project_id
+    }
+
+    ods_dc["ods_tdld_dc_project"] {
+        string seq_id
+        string project_code
+    }
+
+    ods_adjust["ods_tdld_com_point_plan_task_project_adjust"] {
+        string source_project_id
+    }
+
+    ods_dispatch["ods_tdld_com_project_dispatch_impl_point"] {
+        string project_id
+    }
+
+    ods_point ||--o{ dwd_xmqsmzq_szdxmxxkb : "产出"
+    ods_point }o--|| ods_reserve : "SOURCE_PROJECT_ID"
+    ods_point }o--o| ods_adjust : "SOURCE_PROJECT_ID"
+    ods_point }o--o| ods_dispatch : "SOURCE_PROJECT_ID=PROJECT_ID"
+    ods_point }o--|| ods_dc : "PROJECT_CODE"
+    </pre>
+  </div>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+flowchart LR
+    A["com_project_info<br/>reserve_latest"] --> D["dwd_xmqsmzq_szdxmxxkb"]
+    B["com_point_plan_task_project<br/>point_latest"] --> D
+    C["com_point_plan_task_project_adjust<br/>adjust_latest"] --> D
+    E["com_project_dispatch_impl_point<br/>dispatch_latest"] --> D
+    F["dc_project<br/>SEQ_ID NOT NULL"] --> D
+    B -.->|LEFT JOIN| A & C & E & F
+    </pre>
+  </div>
+</section>
+
+<section id="er-major">
+  <h2>8. 省大中型宽表 ER — <code>dwd_xmqsmzq_sdzxxmxxkb</code></h2>
+  <p style="font-size:.88rem">复用 <code>dwd_tdld_sdzxxmxxkb</code>；主表过滤 2026 年、省级已报、审批类型有效。</p>
+  <div class="diagram-wrap">
+    <pre class="mermaid">
+erDiagram
+    dwd_xmqsmzq_sdzxxmxxkb {
+        string project_id "项目ID"
+        string project_code "项目代码"
+        string source_project_id "储备库ID"
+    }
+
+    ods_major["ods_tdld_com_major_plan_task_project"] {
+        string id
+        string source_project_id
+        string project_code
+    }
+
+    ods_dc["ods_tdld_dc_project"] {
+        string seq_id
+        string project_code
+    }
+
+    ods_funds["ods_tdld_com_plan_task_project_funds"] {
+        string project_id
+    }
+
+    ods_contact["ods_tdld_dispatch_contact"] {
+        string dc_project_id
+    }
+
+    ods_major ||--o{ dwd_xmqsmzq_sdzxxmxxkb : "产出"
+    ods_major }o--o| ods_dc : "SEQ_ID=SOURCE_PROJECT_ID"
+    ods_major }o--o| ods_funds : "ID=PROJECT_ID"
+    ods_major }o--o| ods_contact : "SOURCE_PROJECT_ID=DC_PROJECT_ID"
+    </pre>
+  </div>
+  <table>
+    <thead><tr><th>字典 CTE</th><th>字典组</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>dict_g1</code></td><td>1</td><td>地区、建设地点</td></tr>
+      <tr><td><code>dict_g7</code></td><td>7</td><td>建设性质</td></tr>
+      <tr><td><code>dict_g100017</code></td><td>100017</td><td>项目类别</td></tr>
+      <tr><td><code>dict_g100011</code> / <code>dict_g100012</code></td><td>100011 / 100012</td><td>登记注册类型 / 控股情况</td></tr>
+      <tr><td><code>dict_g1007</code></td><td>1007</td><td>行业</td></tr>
+      <tr><td><code>dict_g3</code></td><td>3</td><td>审批类型</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="cross">
+  <h2>9. 跨域关联键</h2>
+  <table>
+    <thead><tr><th>键</th><th>本域字段</th><th>对接域</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>项目代码</td><td><code>project_code</code></td><td>招投中标、审批、调度</td><td>全生命周期跨模型主键；DC_PROJECT 100% 唯一</td></tr>
+      <tr><td>赋码项目 ID</td><td><code>seq_id</code></td><td>储备 / 计划表 <code>source_project_id</code></td><td>32 位 HEX；与 COM_PROJECT_INFO.ID 衔接</td></tr>
+      <tr><td>储备库 ID</td><td>宽表 <code>source_project_id</code></td><td>项目调度模型</td><td>调度域 LEFT JOIN 储备/赋码，非调度 JOIN 键</td></tr>
+      <tr><td>计划项目 ID</td><td>宽表 <code>project_id</code></td><td>项目调度模型 DWD</td><td>对齐 <code>COM_*_PLAN_TASK_PROJECT.ID</code></td></tr>
+      <tr><td>审批平台 ID</td><td><code>sync_seq_id</code></td><td>投资项目在线审批</td><td>DC_PROJECT 同步字段</td></tr>
+    </tbody>
+  </table>
+  <div class="diagram-wrap fit-chart">
+    <pre class="mermaid">
+flowchart LR
+    FM["dwd_xmqsmzq_xmtyfmxxb<br/>赋码主数据"]
+    PT["dwd_xmqsmzq_szdxmxxkb<br/>省重点"]
+    MJ["dwd_xmqsmzq_sdzxxmxxkb<br/>省大中型"]
+    DD["dwd_xmqsmzq_*ddxxkb<br/>调度域"]
+    ZB["招投中标 DWD"]
+
+    FM -->|project_code| ZB
+    FM -->|seq_id| PT & MJ
+    PT & MJ -->|project_code| DD
+    FM -->|project_code| DD
+    </pre>
+  </div>
+</section>
+
+<section id="probe">
+  <h2>10. 源库探查摘要</h2>
+  <p style="font-size:.88rem">基于探查后端库 <code>data_detect</code> 对数据源 <code>DS-20260403-B4160994</code> 的元数据与质量探查（详见同目录 Markdown 分析报告）。</p>
+  <table>
+    <thead><tr><th>源表</th><th>中文名</th><th>行数</th><th>赋码域角色</th></tr></thead>
+    <tbody>
+      <tr><td><code>DC_PROJECT</code></td><td>赋码项目表</td><td>578,572</td><td><span class="badge b-core">赋码主表 · 项目基本信息</span></td></tr>
+      <tr><td><code>COM_PROJECT_INFO</code></td><td>储备项目表</td><td>3,752</td><td>储备衔接；含赋码等级/赋码时间字段</td></tr>
+      <tr><td><code>PROJECT_RECORD_INFO</code></td><td>资金信息表</td><td>259,321</td><td>按 project_code 扩展（首版未入 DWD）</td></tr>
+      <tr><td><code>COM_POINT_PLAN_TASK_PROJECT</code></td><td>省重点项目表</td><td>3,949</td><td>省重点宽表驱动源</td></tr>
+      <tr><td><code>COM_MAJOR_PLAN_TASK_PROJECT</code></td><td>省大中型项目表</td><td>34,404</td><td>省大中型宽表驱动源</td></tr>
+    </tbody>
+  </table>
+  <ol class="timeline">
+    <li><strong>表名/字段探查</strong> — 表中文名含「赋码」5 张；字段级命中赋码/项目代码 49 张（排除调度历史噪音）。</li>
+    <li><strong>语义卡</strong> — <code>DC_PROJECT</code> 生命周期 = 前期谋划-项目赋码-统一赋码。</li>
+    <li><strong>物理映射</strong> — 逻辑实体「项目基本信息表」主表 = <code>DC_PROJECT</code>（undisputed）。</li>
+    <li><strong>首版建模</strong> — 3 张 DWD 视图复用 tdld；赋码主表 ODS 透传，两宽表 DWD 透传。</li>
+  </ol>
+</section>
+
+<section id="files">
+  <h2>11. 附件与相关文件链接</h2>
+
+  <h3>11.1 本域交付</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="../项目全生命周期数据集-汇总模型综合报告.html">返回 · 汇总模型综合报告</a><div class="desc">三模型统一入口</div><span class="tag">HTML</span></div>
+    <div class="file-card"><a href="项目统一赋码-数据源表清单分析.md">项目统一赋码-数据源表清单分析.md</a><div class="desc">源库赋码相关表探查清单与分层建议</div><span class="tag">探查</span></div>
+    <div class="file-card"><a href="data/fuma_tables_detail.json">fuma_tables_detail.json</a><div class="desc">DC_PROJECT 字段质量明细（机器可读）</div><span class="tag">JSON</span></div>
+    <div class="file-card"><a href="项目全生命周期数据集-项目统一赋码模型-综合报告.html">综合报告.html</a><div class="desc">本页</div><span class="tag">HTML</span></div>
+  </div>
+
+  <h3>11.2 复用源 — 投贷联动数据集</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="../04-参考-投贷联动/投贷联动数据集-ER与血缘图谱.md">投贷联动数据集-ER与血缘图谱.md</a><div class="desc">szdxmxxkb / sdzxxmxxkb 加工血缘与 ER</div><span class="tag">设计</span></div>
+    <div class="file-card"><a href="../04-参考-投贷联动/投贷联动数据集-ER与血缘图谱.html">投贷联动数据集-ER与血缘图谱.html</a><div class="desc">交互版 ER / 血缘图</div><span class="tag">HTML</span></div>
+  </div>
+
+  <h3>11.3 关联域 — 项目调度模型</h3>
+  <div class="file-grid">
+    <div class="file-card"><a href="../02-项目调度/项目全生命周期数据集-项目调度模型-综合报告.html">项目调度模型-综合报告.html</a><div class="desc">调度 DWD；通过 source_project_id / project_code 对接赋码</div><span class="tag">HTML</span></div>
+    <div class="file-card"><a href="../02-项目调度/config/point_join_diagnosis.md">point_join_diagnosis.md</a><div class="desc">储备/赋码键与调度 JOIN 键分离说明</div><span class="tag">探查</span></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  项目全生命周期数据集 · 项目统一赋码模型 · 综合报告 · 2026-06-03 · 视图复用投贷联动物理模型
+</footer>
+
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
+</body>
+</html>

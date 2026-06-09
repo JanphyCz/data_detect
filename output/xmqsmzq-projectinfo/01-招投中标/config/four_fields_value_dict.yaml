@@ -1,0 +1,309 @@
+meta:
+  source_file: 四个字段取值字典.xlsx
+  imported_at: '2026-05-25'
+  note: 与 data_detect.standard_code_items 同步；维护后运行 _merge_four_fields_from_standard_code.py
+  standard_code_ref: standard_code_info.english_name IN (zhaobiaofangshi,zhaobiaotype,projectjiaoyitype,fabaotype,leibietype)
+  standard_code_seeded_at: '2026-06-02T01:49:48.940718+00:00'
+  merged_from_standard_code_at: '2026-06-01T02:18:23.374768+00:00'
+zhaobiaofangshi:
+  field_cn: 招标方式
+  groups:
+  - name: 招标方式（字母码）
+    values:
+    - code: G
+      label: 公开招标
+    - code: Q
+      label: 邀请招标
+    - code: Z
+      label: 直接发包
+    - code: B
+      label: 竞价
+    - code: D
+      label: 单一来源
+    - code: X
+      label: 询价
+    - code: J
+      label: 竞争性谈判
+  - name: 招标方式_政府采购（字样码）
+    values:
+    - code: 框架
+      label: 框架协议采购
+    - code: 公
+      label: 公开招标
+    - code: 竞
+      label: 竞争性谈判
+    - code: 磋
+      label: 竞争性磋商
+    - code: 邀
+      label: 邀请招标
+    - code: 询
+      label: 询价
+    - code: 单
+      label: 单一来源
+  - name: 竞价交易方式（数字码）
+    values:
+    - code: '1'
+      label: 公开招标
+    - code: '2'
+      label: 拍卖
+    - code: '3'
+      label: 挂牌转让
+    - code: '5'
+      label: 其他
+  probe_supplement:
+    note: 探查中存在但 Excel 未列出的高频码，按平台惯例补充
+    values:
+    - code: C
+      label: 竞争性磋商
+    - code: E
+      label: 其他方式
+  standard_code_table_id: SCT-20260601-937AC4BA
+  merged_values:
+  - code: '1'
+    label: 公开招标
+  - code: '2'
+    label: 拍卖
+  - code: '3'
+    label: 挂牌转让
+  - code: '5'
+    label: 其他
+  - code: B
+    label: 竞价
+  - code: C
+    label: 竞争性磋商
+  - code: D
+    label: 单一来源
+  - code: E
+    label: 其他方式
+  - code: G
+    label: 公开招标
+  - code: J
+    label: 竞争性谈判
+  - code: Q
+    label: 邀请招标
+  - code: X
+    label: 询价
+  - code: Z
+    label: 直接发包
+  - code: 公
+    label: 公开招标
+  - code: 单
+    label: 单一来源
+  - code: 框架
+    label: 框架协议采购
+  - code: 磋
+    label: 竞争性磋商
+  - code: 竞
+    label: 竞争性谈判
+  - code: 询
+    label: 询价
+  - code: 邀
+    label: 邀请招标
+  merge_source: standard_code_items
+zhaobiaotype:
+  field_cn: 招标类型
+  db_flag:
+    note: cg_* 表 zhaobiaotype 多为 INTEGER 标志字段（探查仅 1/2）；与下表「字样码」并存，翻译时 UNION
+    values:
+    - code: '1'
+      label: 公开招标
+    - code: '2'
+      label: 邀请招标
+  excel_sheet_method_codes:
+    note: Excel 工作表 zhaobiaotype 实为招标/采购方式字样码，与 zhaobiaofangshi 同体系，用于 VARCHAR 形态落库
+    values:
+    - code: 公
+      label: 公开招标
+    - code: 单
+      label: 单一来源
+    - code: 询
+      label: 询价
+    - code: 邀
+      label: 邀请招标
+    - code: 磋
+      label: 竞争性磋商
+    - code: 竞
+      label: 竞争性谈判
+    - code: 框架
+      label: 框架协议采购
+    - code: G
+      label: 公开招标
+    - code: Q
+      label: 邀请招标
+    - code: Z
+      label: 直接发包
+    - code: B
+      label: 竞价
+    - code: D
+      label: 单一来源
+    - code: X
+      label: 询价
+    - code: J
+      label: 竞争性谈判
+  standard_code_table_id: SCT-20260601-83A716F3
+  merged_values:
+  - code: '1'
+    label: 公开招标
+  - code: '2'
+    label: 邀请招标
+  - code: B
+    label: 竞价
+  - code: D
+    label: 单一来源
+  - code: G
+    label: 公开招标
+  - code: J
+    label: 竞争性谈判
+  - code: Q
+    label: 邀请招标
+  - code: X
+    label: 询价
+  - code: Z
+    label: 直接发包
+  - code: 公
+    label: 公开招标
+  - code: 单
+    label: 单一来源
+  - code: 框架
+    label: 框架协议采购
+  - code: 磋
+    label: 竞争性磋商
+  - code: 竞
+    label: 竞争性谈判
+  - code: 询
+    label: 询价
+  - code: 邀
+    label: 邀请招标
+  merge_source: standard_code_items
+projectjiaoyitype:
+  field_cn: 项目交易类型
+  unit_note: A、M、E、LQ 投资估算金额单位为「元」
+  label_source: standard_code_items（xlsx 无中文；释义可在后台 standard_code 管理修订）
+  values:
+  - code: A
+    label: 工程建设项目招标投标
+  - code: M
+    label: 政府采购
+  - code: E
+    label: 产权交易
+  - code: F
+    label: 土地使用权出让
+  - code: K
+    label: 矿业权出让
+  - code: XE
+    label: 限额以下工程/小额项目
+  - code: W
+    label: 其他交易
+  - code: ZY
+    label: 资源类交易
+  - code: LY
+    label: 林业交易
+  - code: NY
+    label: 农村产权
+  - code: I
+    label: 机电产品国际招标
+  - code: YG
+    label: 医药采购
+  - code: LQ
+    label: 林权交易
+  - code: R
+    label: 其他
+  standard_code_table_id: SCT-20260601-04266FEF
+  merged_values:
+  - code: A
+    label: 工程建设项目招标投标
+  - code: E
+    label: 产权交易
+  - code: F
+    label: 土地使用权出让
+  - code: I
+    label: 机电产品国际招标
+  - code: K
+    label: 矿业权出让
+  - code: LQ
+    label: 林权交易
+  - code: LY
+    label: 林业交易
+  - code: M
+    label: 政府采购
+  - code: NY
+    label: 农村产权
+  - code: R
+    label: 其他
+  - code: W
+    label: 其他交易
+  - code: XE
+    label: 限额以下工程/小额项目
+  - code: YG
+    label: 医药采购
+  - code: ZY
+    label: 资源类交易
+  merge_source: standard_code_items
+fabaotype:
+  field_cn: 发包类型
+  context_field: projectjiaoyitype
+  note: 同一 fabaotype 码在不同 projectjiaoyitype 下中文不同；见 xlsx sheet fabaotype
+  groups:
+  - projectjiaoyitype: A
+    group_name: 房建_初步发包类型
+    values:
+    - code: '1'
+      label: 设计
+    - code: '2'
+      label: 监理
+    - code: '3'
+      label: 施工
+    - code: '4'
+      label: 货物服务
+    - code: '5'
+      label: 勘察设计
+    - code: '6'
+      label: 工程总承包
+  - projectjiaoyitype: F
+    group_name: 水利_招标项目类型
+    values:
+    - code: '1'
+      label: 施工
+    - code: '2'
+      label: 监理
+    - code: '3'
+      label: EPC施工总承包（施工单位牵头)
+    - code: '4'
+      label: 勘察设计（设计单位牵头）
+  - projectjiaoyitype: I
+    group_name: 重点_初步发包类型
+    values:
+    - code: '1'
+      label: 施工
+    - code: '2'
+      label: 其他
+  - projectjiaoyitype: E
+    group_name: 交通_项目行业分类
+    values:
+    - code: '1'
+      label: 公路工程
+    - code: '2'
+      label: 水运工程
+    - code: '3'
+      label: 非自动评审
+  standard_code_table_id: SCT-20260602-ABB855F8
+leibietype:
+  field_cn: 类别类型
+  is_dictionary: false
+  note: 取值不固定，有时会传标段名称；不做标准码翻译，原值保留
+  passthrough_example:
+    code: 标段名称
+    label: 标段名称
+  standard_code_table_id: SCT-20260601-94A57E4F
+  merged_values:
+  - code: 标段名称
+    label: 标段名称（透传，非标准码）
+  merge_source: standard_code_items
+standard_code_table_ids:
+  zhaobiaofangshi: SCT-20260601-937AC4BA
+  zhaobiaotype: SCT-20260601-83A716F3
+  projectjiaoyitype: SCT-20260601-04266FEF
+  leibietype: SCT-20260601-94A57E4F
+  fabaotype: SCT-20260602-ABB855F8
+  bdfirsttype: SCT-20260601-7D9D0B05
+  bdsecondtype: SCT-20260601-8A65BFBC

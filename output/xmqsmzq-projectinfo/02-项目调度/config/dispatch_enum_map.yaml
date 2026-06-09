@@ -1,0 +1,24 @@
+# 项目调度域 — 关键分类字段枚举审计（DS-20260403-B4160994）
+source_id: DS-20260403-B4160994
+dispatch_period:
+  field: TASK_NUMBER
+  format: YYYYMM
+  samples: ["202602", "202601", "202512"]
+  note: "调度期次；禁止作为 JOIN 任务表主键"
+task_issued_join:
+  field: TASK_ISSUED_ID
+  target: COM_DISPATCH_TASK_ISSUED.ID
+  forbidden_join: TASK_NUMBER
+dwd_grain:
+  keys: [project_id, dispatch_period_no]
+  dedup: "ROW_NUMBER current优先"
+large_medium_current_filter:
+  type: "10"
+  status: "1"
+project_categories:
+  major_project:
+    label: 重大项目
+    dwd_table: dwd_xmqsmzq_zdxmddxxkb
+  large_medium_project:
+    label: 大中型项目
+    dwd_table: dwd_xmqsmzq_dzxxmddxxkb

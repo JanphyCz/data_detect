@@ -1,0 +1,532 @@
+source_id: DS-20260403-B4160994
+domain_slug: xmqsmzq-dispatch
+src_layer_note: 本域 SRC=ods_tdld；src_load_mode_preliminary 为探查+语义初判；终判见复核后 src_load_mode_final
+judgment_legend:
+  preliminary: 探查 final_table_type + 表语义 + 加工目标推导，实施前须 R01-R05 复核
+  final: 复核 SQL/Python 执行后填写，可覆盖初判
+  current_etl: 现网加工规则.sql 实际模式
+layers:
+  src:
+  - source_table: COM_POINT_PLAN_TASK_PROJECT
+    src_table: ods_tdld.ods_tdld_com_point_plan_task_project
+    table_name_cn: 省重点项目表
+    row_count_probe: 3949
+    probe_hint_table_type: DIM
+    verify_rule_ids:
+    - R01_pk_unique
+    - R02_row_delta
+    src_load_mode_preliminary: merge_upsert
+    preliminary_basis: DIM；逻辑主键 ID；有 update_time；行规模小，倾向按 id 合并
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+      source_predicate: FROM ods_tdld.ods_tdld_com_point_plan_task_project s
+      upsert_sql_pattern: "INSERT INTO ods_tdld.ods_tdld_com_point_plan_task_project\
+        \ AS t\nSELECT * FROM staging s\nON CONFLICT (id) DO UPDATE SET\n  /* 除 id\
+        \ 外全部列 */ = EXCLUDED.*,\n  update_time = EXCLUDED.update_time\nWHERE EXCLUDED.update_time\
+        \ >= t.update_time OR t.update_time IS NULL;\n"
+      field_notes:
+      - 主键 id；逻辑键 ID
+      - 变更识别优先 update_time，无命中时用全量 ods_tdld 快照
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_PROJECT_DISPATCH_IMPL_POINT
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_point
+    table_name_cn: 省重点调度进展表
+    row_count_probe: 555
+    probe_hint_table_type: DIM
+    verify_rule_ids:
+    - R01_pk_unique
+    - R02_row_delta
+    src_load_mode_preliminary: merge_upsert
+    preliminary_basis: DIM；当前重大调度；project_id 基数接近行数
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      natural_key_hint:
+      - project_id
+      watermark_field: update_time
+      upsert_sql_pattern: 同 merge_upsert 模板；冲突键 id
+      field_notes:
+      - 业务上近 1 行/ project_id，但物理主键仍为 id
+      - MERGE 后 ODS/DWD 按 project_id 关联 POINT_PLAN.id
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_point
+    table_name_cn: 省重点调度历史进展表
+    row_count_probe: 21500
+    probe_hint_table_type: FACT
+    verify_rule_ids:
+    - R01_pk_unique
+    - R03_update_time_coverage
+    - R04_update_time_monotonic
+    - R05_version_dup
+    src_load_mode_preliminary: versioned_upsert
+    preliminary_basis: FACT；历史期次表；预期 (project_id,task_number) 多版本
+    load_mode_rule_summary: versioned_upsert；业务键=['project_id', 'task_number']；水位=update_time；版本序=update_time
+      DESC NULLS LAST, id DESC
+    load_mode_spec:
+      load_mode: versioned_upsert
+      business_key:
+      - project_id
+      - task_number
+      version_order: update_time DESC NULLS LAST, id DESC
+      watermark_field: update_time
+      source_predicate: WHERE update_time > :last_wm OR 首跑无谓词
+      upsert_sql_pattern: "-- 拉取本批触及的业务键\nWITH delta AS (\n  SELECT * FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\
+        \ s\n  WHERE s.update_time > :last_wm AND s.task_number IS NOT NULL\n),\n\
+        keys AS (SELECT DISTINCT project_id, task_number FROM delta)\nDELETE FROM\
+        \ ods_tdld.ods_tdld_com_project_dispatch_impl_history_point t\nUSING keys\
+        \ k\nWHERE t.project_id = k.project_id AND t.task_number = k.task_number;\n\
+        INSERT INTO ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\nSELECT\
+        \ * FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point s\nJOIN\
+        \ keys k ON s.project_id=k.project_id AND s.task_number=k.task_number;\n"
+      field_notes:
+      - 同一 (project_id, task_number) 多 id 版本共存
+      - DWD §2.1：段内 ROW_NUMBER PARTITION BY project_id, task_number ORDER BY update_time
+        DESC, id DESC
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_MAJOR_PLAN_TASK_PROJECT
+    src_table: ods_tdld.ods_tdld_com_major_plan_task_project
+    table_name_cn: 省大中型项目表
+    row_count_probe: 34404
+    probe_hint_table_type: DIM
+    verify_rule_ids:
+    - R01_pk_unique
+    - R02_row_delta
+    src_load_mode_preliminary: merge_upsert
+    preliminary_basis: DIM；大中型计划维表
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_PROJECT_DISPATCH_IMPL_MAJOR
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_major
+    table_name_cn: 调度主表
+    row_count_probe: 29007
+    probe_hint_table_type: FACT
+    verify_rule_ids:
+    - R01_pk_unique
+    - R03_update_time_coverage
+    - R04_update_time_monotonic
+    src_load_mode_preliminary: incremental_watermark
+    preliminary_basis: FACT；当前调度主表；有 update_time
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      source_predicate: s.update_time > :last_wm AND s.update_time IS NOT NULL
+      field_notes:
+      - 当前调度主表；关联 project_id → MAJOR_PLAN
+      - 可选过滤 status/type（与 §2.2 一致，仅 DWD 层）
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_large
+    table_name_cn: 省大中型调度历史进展表
+    row_count_probe: 196077
+    probe_hint_table_type: FACT
+    verify_rule_ids:
+    - R01_pk_unique
+    - R05_version_dup
+    src_load_mode_preliminary: incremental_watermark
+    preliminary_basis: FACT；历史明细行数大；有 update_time
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      business_key_hint:
+      - source_id
+      source_predicate: s.update_time > :last_wm
+      field_notes:
+      - 历史明细；source_id 与 id 可能不一一对应，增量仍以 id UPSERT
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR
+    src_table: ods_tdld.ods_tdld_com_project_dispatch_impl_history_major
+    table_name_cn: 历史调度主表
+    row_count_probe: 822004
+    probe_hint_table_type: FACT
+    verify_rule_ids:
+    - R01_pk_unique
+    - R03_update_time_coverage
+    - R04_update_time_monotonic
+    - R05_version_dup
+    src_load_mode_preliminary: versioned_upsert
+    preliminary_basis: FACT；历史主表；期次多版本 + update_time
+    load_mode_rule_summary: versioned_upsert；业务键=['project_id', 'task_number']；水位=update_time；版本序=update_time
+      DESC NULLS LAST, id DESC
+    load_mode_spec:
+      load_mode: versioned_upsert
+      business_key:
+      - project_id
+      - task_number
+      version_order: update_time DESC NULLS LAST, id DESC
+      watermark_field: update_time
+      upsert_sql_pattern: 同 HISTORY_POINT：按 (project_id, task_number) 局部 DELETE+INSERT
+        全版本
+      field_notes:
+      - 体量大(80万+)；生产可改为仅 delta 键范围替换
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_DISPATCH_TASK_ISSUED
+    src_table: ods_tdld.ods_tdld_com_dispatch_task_issued
+    table_name_cn: 调度任务下发表
+    row_count_probe: 229
+    probe_hint_table_type: DIM
+    verify_rule_ids:
+    - R01_pk_unique
+    - R02_row_delta
+    - R03_update_time_coverage
+    src_load_mode_preliminary: merge_upsert
+    preliminary_basis: DIM；任务下发表；行数少
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+      natural_key_hint:
+      - task_number
+      field_notes:
+      - DWD JOIN 仅用 id（= TASK_ISSUED_ID），禁止 task_number JOIN
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  - source_table: COM_DISPATCH_TASK_ISSUED_PROJECT
+    src_table: ods_tdld.ods_tdld_com_dispatch_task_issued_project
+    table_name_cn: 调度项目下发表
+    row_count_probe: 884755
+    probe_hint_table_type: FACT
+    verify_rule_ids:
+    - R01_pk_unique
+    - R03_update_time_coverage
+    - R04_update_time_monotonic
+    src_load_mode_preliminary: incremental_watermark
+    preliminary_basis: FACT；项目下发桥表；行数大；有 update_time
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      fk_hint:
+      - dispatch_task_issued_id
+      source_predicate: s.update_time > :last_wm
+    src_load_mode_final: null
+    verified_at: null
+    verified_by: null
+  ods:
+  - source_table: COM_POINT_PLAN_TASK_PROJECT
+    ods_table: ods.ods_xmqsmzq_com_point_plan_task_project
+    tier: P0
+    subject: 重大
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: DIM
+    row_count_probe: 3949
+    ods_load_mode_preliminary: merge_upsert
+    ods_load_mode_hint: merge_upsert（探查 DIM 与初判一致）
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+      source_predicate: FROM ods_tdld.ods_tdld_com_point_plan_task_project s
+      upsert_sql_pattern: "INSERT INTO ods.ods_xmqsmzq_com_point_plan_task_project\
+        \ AS t\nSELECT s.*, CURRENT_TIMESTAMP AS etl_time\nFROM ods_tdld.ods_tdld_com_point_plan_task_project\
+        \ s\nON CONFLICT (id) DO UPDATE SET\n  /* 列清单与 DDL 一致，略 */,\n  etl_time =\
+        \ EXCLUDED.etl_time\nWHERE EXCLUDED.update_time >= t.update_time OR t.update_time\
+        \ IS NULL;\n"
+      exclude_from_update:
+      - id
+    current_etl_mode: append_only
+    depends_on_src_preliminary: merge_upsert
+  - source_table: COM_PROJECT_DISPATCH_IMPL_POINT
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_point
+    tier: P0
+    subject: 重大
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: DIM
+    row_count_probe: 555
+    ods_load_mode_preliminary: merge_upsert
+    ods_load_mode_hint: merge_upsert（探查 DIM 与初判一致）
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+      source_predicate: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point s
+      upsert_sql_pattern: INSERT … ON CONFLICT (id) DO UPDATE … WHERE EXCLUDED.update_time
+        >= t.update_time
+    current_etl_mode: append_only
+    depends_on_src_preliminary: merge_upsert
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_point
+    tier: P0
+    subject: 重大
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: FACT
+    row_count_probe: 21500
+    ods_load_mode_preliminary: full_replace
+    ods_load_mode_hint: full_replace（探查 FACT；SRC=versioned_upsert）
+    load_mode_rule_summary: 贴源保留全版本；若改增量见 versioned 局部替换或维持日全量 TRUNCATE+INSERT
+    load_mode_spec:
+      load_mode: full_replace
+      note: 贴源保留全版本；若改增量见 versioned 局部替换或维持日全量 TRUNCATE+INSERT
+    current_etl_mode: append_only
+    depends_on_src_preliminary: versioned_upsert
+  - source_table: COM_MAJOR_PLAN_TASK_PROJECT
+    ods_table: ods.ods_xmqsmzq_com_major_plan_task_project
+    tier: P0
+    subject: 大中型
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: DIM
+    row_count_probe: 34404
+    ods_load_mode_preliminary: merge_upsert
+    ods_load_mode_hint: merge_upsert（探查 DIM 与初判一致）
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+      upsert_sql_pattern: INSERT … ON CONFLICT (id) DO UPDATE … update_time 防回退
+    current_etl_mode: append_only
+    depends_on_src_preliminary: merge_upsert
+  - source_table: COM_PROJECT_DISPATCH_IMPL_MAJOR
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_major
+    tier: P0
+    subject: 大中型
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: FACT
+    row_count_probe: 29007
+    ods_load_mode_preliminary: incremental_watermark
+    ods_load_mode_hint: incremental_watermark（探查 FACT；SRC=incremental_watermark）
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      upsert_sql_pattern: 'INSERT INTO ods.ods_xmqsmzq_com_project_dispatch_impl_major
+        AS t
+
+        SELECT s.*, CURRENT_TIMESTAMP AS etl_time
+
+        FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major s
+
+        WHERE s.update_time > :last_wm AND s.update_time IS NOT NULL
+
+        ON CONFLICT (id) DO UPDATE SET /* 全列 */, etl_time = EXCLUDED.etl_time
+
+        WHERE EXCLUDED.update_time >= t.update_time;
+
+        '
+      post_watermark: layer=ods, table=ods_xmqsmzq_com_project_dispatch_impl_major
+    current_etl_mode: append_only
+    depends_on_src_preliminary: incremental_watermark
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_large
+    tier: P0
+    subject: 大中型
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: FACT
+    row_count_probe: 196077
+    ods_load_mode_preliminary: incremental_watermark
+    ods_load_mode_hint: incremental_watermark（探查 FACT；SRC=incremental_watermark）
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      upsert_sql_pattern: 同 IMPL_MAJOR 增量 UPSERT 模板
+    current_etl_mode: append_only
+    depends_on_src_preliminary: incremental_watermark
+  - source_table: COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR
+    ods_table: ods.ods_xmqsmzq_com_project_dispatch_impl_history_major
+    tier: P0
+    subject: 大中型
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: FACT
+    row_count_probe: 822004
+    ods_load_mode_preliminary: full_replace
+    ods_load_mode_hint: full_replace（探查 FACT；SRC=versioned_upsert）
+    load_mode_rule_summary: 默认日批 TRUNCATE+INSERT 全表；或按键局部替换（与 SRC versioned 同键）
+    load_mode_spec:
+      load_mode: full_replace
+      note: 默认日批 TRUNCATE+INSERT 全表；或按键局部替换（与 SRC versioned 同键）
+    current_etl_mode: append_only
+    depends_on_src_preliminary: versioned_upsert
+  - source_table: COM_DISPATCH_TASK_ISSUED
+    ods_table: ods.ods_xmqsmzq_com_dispatch_task_issued
+    tier: P0
+    subject: 共用
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: DIM
+    row_count_probe: 229
+    ods_load_mode_preliminary: merge_upsert
+    ods_load_mode_hint: merge_upsert（探查 DIM 与初判一致）
+    load_mode_rule_summary: merge_upsert；冲突键=['id']；水位=update_time；防回退=EXCLUDED.update_time>=TARGET.update_time
+    load_mode_spec:
+      load_mode: merge_upsert
+      conflict_key:
+      - id
+      watermark_field: update_time
+    current_etl_mode: append_only
+    depends_on_src_preliminary: merge_upsert
+  - source_table: COM_DISPATCH_TASK_ISSUED_PROJECT
+    ods_table: ods.ods_xmqsmzq_com_dispatch_task_issued_project
+    tier: P0
+    subject: 共用
+    primary_key:
+    - id
+    watermark_candidate: update_time
+    probe_hint_table_type: FACT
+    row_count_probe: 884755
+    ods_load_mode_preliminary: incremental_watermark
+    ods_load_mode_hint: incremental_watermark（探查 FACT；SRC=incremental_watermark）
+    load_mode_rule_summary: incremental_watermark；冲突键=['id']；水位=update_time
+    load_mode_spec:
+      load_mode: incremental_watermark
+      conflict_key:
+      - id
+      watermark_field: update_time
+      upsert_sql_pattern: 'INSERT INTO ods.ods_xmqsmzq_com_dispatch_task_issued_project
+        AS t
+
+        SELECT s.*, CURRENT_TIMESTAMP AS etl_time
+
+        FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project s
+
+        WHERE s.update_time > :last_wm AND s.update_time IS NOT NULL
+
+        ON CONFLICT (id) DO UPDATE SET /* 全列 */, etl_time = EXCLUDED.etl_time
+
+        WHERE EXCLUDED.update_time >= t.update_time;
+
+        '
+      post_watermark: MAX(update_time), MAX(id::text) 同秒断点
+    current_etl_mode: append_only
+    depends_on_src_preliminary: incremental_watermark
+  dwd:
+  - dwd_table: dwd.dwd_xmqsmzq_zdxmddxxkb
+    table_name_cn: 重大项目调度宽表
+    subject: 重大
+    grain: project_id + dispatch_period_no
+    dwd_load_mode_preliminary: full_replace
+    current_etl_mode: append_only
+    preliminary_basis: 宽表聚合；段内+跨段 ROW_NUMBER 去重；不继承 ODS 增量
+    depends_on: ODS 9 tables + code_mapping
+  - dwd_table: dwd.dwd_xmqsmzq_dzxxmddxxkb
+    table_name_cn: 大中型项目调度宽表
+    subject: 大中型
+    grain: project_id + dispatch_period_no
+    dwd_load_mode_preliminary: full_replace
+    current_etl_mode: append_only
+    preliminary_basis: 宽表聚合；段内+跨段 ROW_NUMBER 去重；不继承 ODS 增量
+    depends_on: ODS 9 tables + code_mapping
+  code_mapping:
+  - ods_table: ods.ods_xmqsmzq_code_field_mapping
+    ods_load_mode_preliminary: full_replace
+    current_etl_mode: full_replace
+    preliminary_basis: §1.5 已定 TRUNCATE+刷新 standard_code
+    note: §1.5 TRUNCATE + INSERT from standard_code
+batch_order_ods:
+- COM_POINT_PLAN_TASK_PROJECT
+- COM_MAJOR_PLAN_TASK_PROJECT
+- COM_DISPATCH_TASK_ISSUED
+- COM_PROJECT_DISPATCH_IMPL_POINT
+- COM_PROJECT_DISPATCH_IMPL_MAJOR
+- COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT
+- COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE
+- COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR
+- COM_DISPATCH_TASK_ISSUED_PROJECT
+batch_order_dwd:
+- dwd_xmqsmzq_zdxmddxxkb
+- dwd_xmqsmzq_dzxxmddxxkb
+load_mode_specs_ref: config/load_mode_specs.yaml
+mode_templates:
+  merge_upsert:
+    description: 按物理主键 id 合并；源行覆盖目标行（可防 update_time 回退）
+    conflict_key:
+    - id
+    source_predicate: 1=1
+    insert_columns: 源表全部列 + etl_time
+    on_conflict_update: 除 conflict_key 外全部业务列 + etl_time
+    tie_breaker: EXCLUDED.update_time >= TARGET.update_time
+    etl_time: CURRENT_TIMESTAMP
+    post_watermark: MAX(update_time) FROM 本批源数据（写入 etl_watermark）
+  incremental_watermark:
+    description: 按 update_time 水位拉取变更行，再按 id UPSERT 入 ODS
+    watermark_field: update_time
+    watermark_null_policy: update_time IS NOT NULL
+    source_predicate: s.update_time > :last_wm OR (s.update_time = :last_wm AND s.id::text
+      > :last_id)
+    conflict_key:
+    - id
+    on_conflict_update: 除 id 外全部业务列 + etl_time
+    tie_breaker: EXCLUDED.update_time >= TARGET.update_time
+    post_watermark: 本批 MAX(update_time), MAX(id) 同秒断点
+    initial_load: last_wm=1970-01-01；首跑可改全量 TRUNCATE+INSERT
+  versioned_upsert:
+    description: 业务键多版本；贴源保留全版本，按版本序取最新用于去重场景
+    business_key: []
+    version_order: update_time DESC NULLS LAST, id DESC
+    src_pull_predicate: update_time > :last_wm OR 首跑全量
+    ods_materialize: 见逐表 ods_strategy（全量镜像或按键局部替换）
+    dwd_consumer: 加工 SQL ROW_NUMBER rn_seg/rn_final=1，当前段优先
+  append_only:
+    description: 仅 INSERT 新 id；适用于 R02 证实只增不减且源无更新
+    insert_key:
+    - id
+    anti_duplicate: INSERT WHERE NOT EXISTS (SELECT 1 FROM target t WHERE t.id = s.id)
+    risk: 源端修正历史行时无法覆盖，需改 merge_upsert
+watermark_store:
+  table: etl.etl_watermark
+  columns:
+    layer: VARCHAR(16)
+    table_name: VARCHAR(128)
+    watermark_value: TIMESTAMP
+    last_max_id: VARCHAR(64)
+  init_value: '1970-01-01 00:00:00'

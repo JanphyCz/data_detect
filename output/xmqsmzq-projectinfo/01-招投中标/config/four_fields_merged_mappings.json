@@ -1,0 +1,234 @@
+{
+  "zhaobiaofangshi": {
+    "source": "standard_code_items",
+    "standard_code_count": 20,
+    "merged_count": 20,
+    "values": [
+      {
+        "code": "1",
+        "label": "公开招标"
+      },
+      {
+        "code": "2",
+        "label": "拍卖"
+      },
+      {
+        "code": "3",
+        "label": "挂牌转让"
+      },
+      {
+        "code": "5",
+        "label": "其他"
+      },
+      {
+        "code": "B",
+        "label": "竞价"
+      },
+      {
+        "code": "C",
+        "label": "竞争性磋商"
+      },
+      {
+        "code": "D",
+        "label": "单一来源"
+      },
+      {
+        "code": "E",
+        "label": "其他方式"
+      },
+      {
+        "code": "G",
+        "label": "公开招标"
+      },
+      {
+        "code": "J",
+        "label": "竞争性谈判"
+      },
+      {
+        "code": "Q",
+        "label": "邀请招标"
+      },
+      {
+        "code": "X",
+        "label": "询价"
+      },
+      {
+        "code": "Z",
+        "label": "直接发包"
+      },
+      {
+        "code": "公",
+        "label": "公开招标"
+      },
+      {
+        "code": "单",
+        "label": "单一来源"
+      },
+      {
+        "code": "框架",
+        "label": "框架协议采购"
+      },
+      {
+        "code": "磋",
+        "label": "竞争性磋商"
+      },
+      {
+        "code": "竞",
+        "label": "竞争性谈判"
+      },
+      {
+        "code": "询",
+        "label": "询价"
+      },
+      {
+        "code": "邀",
+        "label": "邀请招标"
+      }
+    ]
+  },
+  "zhaobiaotype": {
+    "source": "standard_code_items",
+    "standard_code_count": 16,
+    "merged_count": 16,
+    "values": [
+      {
+        "code": "1",
+        "label": "公开招标"
+      },
+      {
+        "code": "2",
+        "label": "邀请招标"
+      },
+      {
+        "code": "B",
+        "label": "竞价"
+      },
+      {
+        "code": "D",
+        "label": "单一来源"
+      },
+      {
+        "code": "G",
+        "label": "公开招标"
+      },
+      {
+        "code": "J",
+        "label": "竞争性谈判"
+      },
+      {
+        "code": "Q",
+        "label": "邀请招标"
+      },
+      {
+        "code": "X",
+        "label": "询价"
+      },
+      {
+        "code": "Z",
+        "label": "直接发包"
+      },
+      {
+        "code": "公",
+        "label": "公开招标"
+      },
+      {
+        "code": "单",
+        "label": "单一来源"
+      },
+      {
+        "code": "框架",
+        "label": "框架协议采购"
+      },
+      {
+        "code": "磋",
+        "label": "竞争性磋商"
+      },
+      {
+        "code": "竞",
+        "label": "竞争性谈判"
+      },
+      {
+        "code": "询",
+        "label": "询价"
+      },
+      {
+        "code": "邀",
+        "label": "邀请招标"
+      }
+    ]
+  },
+  "projectjiaoyitype": {
+    "source": "standard_code_items",
+    "standard_code_count": 14,
+    "merged_count": 14,
+    "values": [
+      {
+        "code": "A",
+        "label": "工程建设项目招标投标"
+      },
+      {
+        "code": "E",
+        "label": "产权交易"
+      },
+      {
+        "code": "F",
+        "label": "土地使用权出让"
+      },
+      {
+        "code": "I",
+        "label": "机电产品国际招标"
+      },
+      {
+        "code": "K",
+        "label": "矿业权出让"
+      },
+      {
+        "code": "LQ",
+        "label": "林权交易"
+      },
+      {
+        "code": "LY",
+        "label": "林业交易"
+      },
+      {
+        "code": "M",
+        "label": "政府采购"
+      },
+      {
+        "code": "NY",
+        "label": "农村产权"
+      },
+      {
+        "code": "R",
+        "label": "其他"
+      },
+      {
+        "code": "W",
+        "label": "其他交易"
+      },
+      {
+        "code": "XE",
+        "label": "限额以下工程/小额项目"
+      },
+      {
+        "code": "YG",
+        "label": "医药采购"
+      },
+      {
+        "code": "ZY",
+        "label": "资源类交易"
+      }
+    ]
+  },
+  "leibietype": {
+    "source": "standard_code_items",
+    "standard_code_count": 1,
+    "merged_count": 1,
+    "values": [
+      {
+        "code": "标段名称",
+        "label": "标段名称（透传，非标准码）"
+      }
+    ]
+  }
+}

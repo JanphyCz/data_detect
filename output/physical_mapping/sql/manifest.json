@@ -1,0 +1,416 @@
+[
+  {
+    "entity_code": "bei_an_qi_ye_ji_ben_qing_kuang_biao",
+    "table_cn": "备案企业基本情况表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 28,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\bei_an_qi_ye_ji_ben_qing_kuang_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\bei_an_qi_ye_ji_ben_qing_kuang_biao.sql"
+  },
+  {
+    "entity_code": "bei_an_xiang_mu_bian_geng_qing_kuang_biao",
+    "table_cn": "备案项目变更情况表",
+    "primary_table": "PROJECT_RECORD_INFO",
+    "field_count": 22,
+    "sql_mapped_fields": 10,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\bei_an_xiang_mu_bian_geng_qing_kuang_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\bei_an_xiang_mu_bian_geng_qing_kuang_biao.sql"
+  },
+  {
+    "entity_code": "bei_an_xiang_mu_dan_wei_sheng_ming_biao",
+    "table_cn": "备案项目单位声明表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 21,
+    "sql_mapped_fields": 12,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\bei_an_xiang_mu_dan_wei_sheng_ming_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\bei_an_xiang_mu_dan_wei_sheng_ming_biao.sql"
+  },
+  {
+    "entity_code": "bei_an_xiang_mu_tou_zi_qing_kuang_biao",
+    "table_cn": "备案项目投资情况表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 24,
+    "sql_mapped_fields": 15,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\bei_an_xiang_mu_tou_zi_qing_kuang_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\bei_an_xiang_mu_tou_zi_qing_kuang_biao.sql"
+  },
+  {
+    "entity_code": "chu_bu_she_ji_pi_fu_xin_xi_biao",
+    "table_cn": "初步设计批复信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 33,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\chu_bu_she_ji_pi_fu_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\chu_bu_she_ji_pi_fu_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "dang_an_zhuan_xiang_yan_shou_xin_xi_biao",
+    "table_cn": "档案专项验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\dang_an_zhuan_xiang_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\dang_an_zhuan_xiang_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "huan_jing_ying_xiang_yan_shou_xin_xi_biao",
+    "table_cn": "环境影响验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\huan_jing_ying_xiang_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\huan_jing_ying_xiang_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jian_she_gong_cheng_gui_hua_xu_ke_zheng_xin_xi_biao",
+    "table_cn": "建设工程规划许可证信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jian_she_gong_cheng_gui_hua_xu_ke_zheng_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jian_she_gong_cheng_gui_hua_xu_ke_zheng_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jian_she_yong_di_gui_hua_xu_ke_zheng_xin_xi_biao",
+    "table_cn": "建设用地规划许可证信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 33,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jian_she_yong_di_gui_hua_xu_ke_zheng_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jian_she_yong_di_gui_hua_xu_ke_zheng_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jian_zhu_gong_cheng_shi_gong_xu_ke_zheng_xin_xi_biao",
+    "table_cn": "建筑工程施工许可证信息表",
+    "primary_table": "PROJECT_LEREP_INFO",
+    "field_count": 34,
+    "sql_mapped_fields": 31,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jian_zhu_gong_cheng_shi_gong_xu_ke_zheng_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jian_zhu_gong_cheng_shi_gong_xu_ke_zheng_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jie_neng_shen_cha_xin_xi_biao",
+    "table_cn": "节能审查信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jie_neng_shen_cha_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jie_neng_shen_cha_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jun_gong_cai_wu_jue_suan_xin_xi_biao",
+    "table_cn": "竣工财务决算信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jun_gong_cai_wu_jue_suan_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jun_gong_cai_wu_jue_suan_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jun_gong_gui_hua_he_shi_xin_xi_biao",
+    "table_cn": "竣工规划核实信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jun_gong_gui_hua_he_shi_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jun_gong_gui_hua_he_shi_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "jun_gong_yan_shou_bei_an_xin_xi_biao",
+    "table_cn": "竣工验收备案信息表",
+    "primary_table": "PROJECT_RECORD_INFO",
+    "field_count": 24,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\jun_gong_yan_shou_bei_an_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\jun_gong_yan_shou_bei_an_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "kan_cha_she_ji_zhao_tou_biao_xin_xi_biao",
+    "table_cn": "勘察设计招投标信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\kan_cha_she_ji_zhao_tou_biao_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\kan_cha_she_ji_zhao_tou_biao_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao",
+    "table_cn": "可行性研究报告批复信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 36,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "neng_yuan_ying_xiang_yan_shou_xin_xi_biao",
+    "table_cn": "能源影响验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\neng_yuan_ying_xiang_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\neng_yuan_ying_xiang_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "ren_fang_shen_he_xin_xi_biao",
+    "table_cn": "人防审核信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\ren_fang_shen_he_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\ren_fang_shen_he_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "ren_fang_yan_shou_xin_xi_biao",
+    "table_cn": "人防验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\ren_fang_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\ren_fang_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_jian_li_tou_biao_wen_jian_xin_xi_biao",
+    "table_cn": "施工监理投标文件信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 38,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_jian_li_tou_biao_wen_jian_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_jian_li_tou_biao_wen_jian_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_jian_li_zhao_biao_gong_gao_xin_xi_biao",
+    "table_cn": "施工监理招标公告信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 43,
+    "sql_mapped_fields": 18,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_jian_li_zhao_biao_gong_gao_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_jian_li_zhao_biao_gong_gao_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_jian_li_zhong_biao_jie_guo_gong_shi_xin_xi_biao",
+    "table_cn": "施工监理中标结果公示信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 35,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_jian_li_zhong_biao_jie_guo_gong_shi_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_jian_li_zhong_biao_jie_guo_gong_shi_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_tu_shen_cha_xin_xi_biao",
+    "table_cn": "施工图审查信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_tu_shen_cha_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_tu_shen_cha_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_zhao_biao_gong_gao_xin_xi_biao",
+    "table_cn": "施工招标公告信息表",
+    "primary_table": "PROJECT_DOC_INFO",
+    "field_count": 59,
+    "sql_mapped_fields": 23,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_zhao_biao_gong_gao_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_zhao_biao_gong_gao_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_zhao_biao_tou_biao_wen_jian_xin_xi_biao",
+    "table_cn": "施工招标投标文件信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 53,
+    "sql_mapped_fields": 12,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_zhao_biao_tou_biao_wen_jian_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_zhao_biao_tou_biao_wen_jian_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "shi_gong_zhao_biao_zhong_biao_jie_guo_gong_shi_xin_xi_biao",
+    "table_cn": "施工招标中标结果公示信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 35,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\shi_gong_zhao_biao_zhong_biao_jie_guo_gong_shi_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\shi_gong_zhao_biao_zhong_biao_jie_guo_gong_shi_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_bei_an_zheng_ming_xin_xi_biao",
+    "table_cn": "项目备案证明信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 21,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_bei_an_zheng_ming_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_bei_an_zheng_ming_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_can_jian_dan_wei_xin_xi_biao",
+    "table_cn": "项目参建单位信息表",
+    "primary_table": "REGION_PROJECT_LEREP_INFO",
+    "field_count": 25,
+    "sql_mapped_fields": 12,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_can_jian_dan_wei_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_can_jian_dan_wei_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_gui_shu_ze_ren_xin_xi_biao",
+    "table_cn": "项目归属责任信息表",
+    "primary_table": "PROJECT_RECORD_INFO",
+    "field_count": 23,
+    "sql_mapped_fields": 16,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_gui_shu_ze_ren_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_gui_shu_ze_ren_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_hou_ping_jia_xin_xi_biao",
+    "table_cn": "项目后评价信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 26,
+    "sql_mapped_fields": 12,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_hou_ping_jia_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_hou_ping_jia_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_ji_ben_xin_xi_biao",
+    "table_cn": "项目基本信息表",
+    "primary_table": "DC_PROJECT",
+    "field_count": 13,
+    "sql_mapped_fields": 12,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_ji_ben_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_ji_ben_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao",
+    "table_cn": "项目建议书批复信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 32,
+    "sql_mapped_fields": 16,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_jin_du_jian_ce_yu_diao_du_xin_xi_biao",
+    "table_cn": "项目进度监测与调度信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_jin_du_jian_ce_yu_diao_du_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_jin_du_jian_ce_yu_diao_du_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_jin_du_yi_chang_qing_kuang_xin_xi_biao",
+    "table_cn": "项目进度异常情况信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_jin_du_yi_chang_qing_kuang_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_jin_du_yi_chang_qing_kuang_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_pi_fu_gai_yao_xin_xi_biao",
+    "table_cn": "项目批复概要信息表",
+    "primary_table": "PROJECT_RECORD_INFO",
+    "field_count": 21,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_pi_fu_gai_yao_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_pi_fu_gai_yao_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_shen_qing_bao_gao_he_zhun_xin_xi_biao",
+    "table_cn": "项目申请报告核准信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_shen_qing_bao_gao_he_zhun_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_shen_qing_bao_gao_he_zhun_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_tou_zi_xin_xi_biao",
+    "table_cn": "项目投资信息表",
+    "primary_table": "COM_RESERVE_PLAN_TASK_PROJECT",
+    "field_count": 27,
+    "sql_mapped_fields": 24,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_tou_zi_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_tou_zi_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao",
+    "table_cn": "项目用地预审与选址意见书信息表",
+    "primary_table": "PROJECT_REGISTER_APPLY_USER",
+    "field_count": 27,
+    "sql_mapped_fields": 14,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao",
+    "table_cn": "项目整体竣工验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_zhu_ti_zhao_tou_biao_xin_xi_biao",
+    "table_cn": "项目主体招投标信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_zhu_ti_zhao_tou_biao_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_zhu_ti_zhao_tou_biao_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiang_mu_zi_jin_xia_da_yu_shi_yong_xin_xi_biao",
+    "table_cn": "项目资金下达与使用信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 25,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiang_mu_zi_jin_xia_da_yu_shi_yong_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiang_mu_zi_jin_xia_da_yu_shi_yong_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiao_fang_shen_he_que_ren_xin_xi_biao",
+    "table_cn": "消防审核确认信息表",
+    "primary_table": "INVESTMENT_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 9,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiao_fang_shen_he_que_ren_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiao_fang_shen_he_que_ren_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "xiao_fang_yan_shou_xin_xi_biao",
+    "table_cn": "消防验收信息表",
+    "primary_table": "PROJECT_BATCH_SAVE",
+    "field_count": 20,
+    "sql_mapped_fields": 17,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\xiao_fang_yan_shou_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\xiao_fang_yan_shou_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "zi_jin_shen_qing_bao_gao_shen_pi_xin_xi_biao",
+    "table_cn": "资金申请报告审批信息表",
+    "primary_table": "ZX_PROJECT_BASIC_INFO",
+    "field_count": 20,
+    "sql_mapped_fields": 11,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\zi_jin_shen_qing_bao_gao_shen_pi_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\zi_jin_shen_qing_bao_gao_shen_pi_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "用地与选址_xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao",
+    "table_cn": "项目用地预审与选址意见书信息表",
+    "primary_table": "PROJECT_REGISTER_APPLY_USER",
+    "field_count": 2,
+    "sql_mapped_fields": 2,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\用地与选址_xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\用地与选址_xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao.sql"
+  },
+  {
+    "entity_code": "立项事项_xiang_mu_ji_ben_xin_xi_biao",
+    "table_cn": "项目基本信息表",
+    "primary_table": "PROJECT_INFO",
+    "field_count": 19,
+    "sql_mapped_fields": 13,
+    "ddl_file": "output\\physical_mapping\\sql\\ddl\\立项事项_xiang_mu_ji_ben_xin_xi_biao.sql",
+    "cleanse_file": "output\\physical_mapping\\sql\\cleanse\\立项事项_xiang_mu_ji_ben_xin_xi_biao.sql"
+  }
+]

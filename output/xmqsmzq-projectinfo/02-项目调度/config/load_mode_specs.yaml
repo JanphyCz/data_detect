@@ -1,0 +1,229 @@
+# 非 full_replace 的 load_mode 可执行规则（字段策略）
+# 由策略文档 §4.1 维护；export 脚本合并进 etl_refresh_strategy.yaml
+schema_version: "2026-06-03"
+watermark_store:
+  table: etl.etl_watermark
+  columns:
+    layer: VARCHAR(16)   # src | ods
+    table_name: VARCHAR(128)
+    watermark_value: TIMESTAMP
+    last_max_id: VARCHAR(64)  # 可选，同秒多行断点
+  init_value: "1970-01-01 00:00:00"
+
+mode_templates:
+  merge_upsert:
+    description: 按物理主键 id 合并；源行覆盖目标行（可防 update_time 回退）
+    conflict_key: [id]
+    source_predicate: "1=1"  # 全量读 ods_tdld；若 SRC 已水位增量则改为 update_time 条件
+    insert_columns: "源表全部列 + etl_time"
+    on_conflict_update: "除 conflict_key 外全部业务列 + etl_time"
+    tie_breaker: "EXCLUDED.update_time >= TARGET.update_time"
+    etl_time: CURRENT_TIMESTAMP
+    post_watermark: "MAX(update_time) FROM 本批源数据（写入 etl_watermark）"
+
+  incremental_watermark:
+    description: 按 update_time 水位拉取变更行，再按 id UPSERT 入 ODS
+    watermark_field: update_time
+    watermark_null_policy: "update_time IS NOT NULL"  # 空值行不进增量，须 R03 保证 null_pct<1%
+    source_predicate: "s.update_time > :last_wm OR (s.update_time = :last_wm AND s.id::text > :last_id)"
+    conflict_key: [id]
+    on_conflict_update: "除 id 外全部业务列 + etl_time"
+    tie_breaker: "EXCLUDED.update_time >= TARGET.update_time"
+    post_watermark: "本批 MAX(update_time), MAX(id) 同秒断点"
+    initial_load: "last_wm=1970-01-01；首跑可改全量 TRUNCATE+INSERT"
+
+  versioned_upsert:
+    description: 业务键多版本；贴源保留全版本，按版本序取最新用于去重场景
+    business_key: []  # 逐表覆盖
+    version_order: "update_time DESC NULLS LAST, id DESC"
+    src_pull_predicate: "update_time > :last_wm OR 首跑全量"
+    ods_materialize: "见逐表 ods_strategy（全量镜像或按键局部替换）"
+    dwd_consumer: "加工 SQL ROW_NUMBER rn_seg/rn_final=1，当前段优先"
+
+  append_only:
+    description: 仅 INSERT 新 id；适用于 R02 证实只增不减且源无更新
+    insert_key: [id]
+    anti_duplicate: "INSERT WHERE NOT EXISTS (SELECT 1 FROM target t WHERE t.id = s.id)"
+    risk: "源端修正历史行时无法覆盖，需改 merge_upsert"
+
+tables:
+  COM_POINT_PLAN_TASK_PROJECT:
+    src:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+      source_predicate: "FROM ods_tdld.ods_tdld_com_point_plan_task_project s"
+      upsert_sql_pattern: |
+        INSERT INTO ods_tdld.ods_tdld_com_point_plan_task_project AS t
+        SELECT * FROM staging s
+        ON CONFLICT (id) DO UPDATE SET
+          /* 除 id 外全部列 */ = EXCLUDED.*,
+          update_time = EXCLUDED.update_time
+        WHERE EXCLUDED.update_time >= t.update_time OR t.update_time IS NULL;
+      field_notes:
+        - "主键 id；逻辑键 ID"
+        - "变更识别优先 update_time，无命中时用全量 ods_tdld 快照"
+    ods:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+      source_predicate: "FROM ods_tdld.ods_tdld_com_point_plan_task_project s"
+      upsert_sql_pattern: |
+        INSERT INTO ods.ods_xmqsmzq_com_point_plan_task_project AS t
+        SELECT s.*, CURRENT_TIMESTAMP AS etl_time
+        FROM ods_tdld.ods_tdld_com_point_plan_task_project s
+        ON CONFLICT (id) DO UPDATE SET
+          /* 列清单与 DDL 一致，略 */,
+          etl_time = EXCLUDED.etl_time
+        WHERE EXCLUDED.update_time >= t.update_time OR t.update_time IS NULL;
+      exclude_from_update: [id]
+
+  COM_PROJECT_DISPATCH_IMPL_POINT:
+    src:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      natural_key_hint: [project_id]
+      watermark_field: update_time
+      upsert_sql_pattern: "同 merge_upsert 模板；冲突键 id"
+      field_notes:
+        - "业务上近 1 行/ project_id，但物理主键仍为 id"
+        - "MERGE 后 ODS/DWD 按 project_id 关联 POINT_PLAN.id"
+    ods:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+      source_predicate: "FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point s"
+      upsert_sql_pattern: "INSERT … ON CONFLICT (id) DO UPDATE … WHERE EXCLUDED.update_time >= t.update_time"
+
+  COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT:
+    src:
+      load_mode: versioned_upsert
+      business_key: [project_id, task_number]
+      version_order: "update_time DESC NULLS LAST, id DESC"
+      watermark_field: update_time
+      source_predicate: "WHERE update_time > :last_wm OR 首跑无谓词"
+      upsert_sql_pattern: |
+        -- 拉取本批触及的业务键
+        WITH delta AS (
+          SELECT * FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point s
+          WHERE s.update_time > :last_wm AND s.task_number IS NOT NULL
+        ),
+        keys AS (SELECT DISTINCT project_id, task_number FROM delta)
+        DELETE FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point t
+        USING keys k
+        WHERE t.project_id = k.project_id AND t.task_number = k.task_number;
+        INSERT INTO ods_tdld.ods_tdld_com_project_dispatch_impl_history_point
+        SELECT * FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point s
+        JOIN keys k ON s.project_id=k.project_id AND s.task_number=k.task_number;
+      field_notes:
+        - "同一 (project_id, task_number) 多 id 版本共存"
+        - "DWD §2.1：段内 ROW_NUMBER PARTITION BY project_id, task_number ORDER BY update_time DESC, id DESC"
+    ods:
+      load_mode: full_replace
+      note: "贴源保留全版本；若改增量见 versioned 局部替换或维持日全量 TRUNCATE+INSERT"
+
+  COM_MAJOR_PLAN_TASK_PROJECT:
+    src:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+    ods:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+      upsert_sql_pattern: "INSERT … ON CONFLICT (id) DO UPDATE … update_time 防回退"
+
+  COM_PROJECT_DISPATCH_IMPL_MAJOR:
+    src:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      source_predicate: "s.update_time > :last_wm AND s.update_time IS NOT NULL"
+      field_notes:
+        - "当前调度主表；关联 project_id → MAJOR_PLAN"
+        - "可选过滤 status/type（与 §2.2 一致，仅 DWD 层）"
+    ods:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      upsert_sql_pattern: |
+        INSERT INTO ods.ods_xmqsmzq_com_project_dispatch_impl_major AS t
+        SELECT s.*, CURRENT_TIMESTAMP AS etl_time
+        FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major s
+        WHERE s.update_time > :last_wm AND s.update_time IS NOT NULL
+        ON CONFLICT (id) DO UPDATE SET /* 全列 */, etl_time = EXCLUDED.etl_time
+        WHERE EXCLUDED.update_time >= t.update_time;
+      post_watermark: "layer=ods, table=ods_xmqsmzq_com_project_dispatch_impl_major"
+
+  COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE:
+    src:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      business_key_hint: [source_id]
+      source_predicate: "s.update_time > :last_wm"
+      field_notes:
+        - "历史明细；source_id 与 id 可能不一一对应，增量仍以 id UPSERT"
+    ods:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      upsert_sql_pattern: "同 IMPL_MAJOR 增量 UPSERT 模板"
+
+  COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR:
+    src:
+      load_mode: versioned_upsert
+      business_key: [project_id, task_number]
+      version_order: "update_time DESC NULLS LAST, id DESC"
+      watermark_field: update_time
+      upsert_sql_pattern: "同 HISTORY_POINT：按 (project_id, task_number) 局部 DELETE+INSERT 全版本"
+      field_notes:
+        - "体量大(80万+)；生产可改为仅 delta 键范围替换"
+    ods:
+      load_mode: full_replace
+      note: "默认日批 TRUNCATE+INSERT 全表；或按键局部替换（与 SRC versioned 同键）"
+
+  COM_DISPATCH_TASK_ISSUED:
+    src:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+      natural_key_hint: [task_number]
+      field_notes:
+        - "DWD JOIN 仅用 id（= TASK_ISSUED_ID），禁止 task_number JOIN"
+    ods:
+      load_mode: merge_upsert
+      conflict_key: [id]
+      watermark_field: update_time
+
+  COM_DISPATCH_TASK_ISSUED_PROJECT:
+    src:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      fk_hint: [dispatch_task_issued_id]
+      source_predicate: "s.update_time > :last_wm"
+    ods:
+      load_mode: incremental_watermark
+      conflict_key: [id]
+      watermark_field: update_time
+      upsert_sql_pattern: |
+        INSERT INTO ods.ods_xmqsmzq_com_dispatch_task_issued_project AS t
+        SELECT s.*, CURRENT_TIMESTAMP AS etl_time
+        FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project s
+        WHERE s.update_time > :last_wm AND s.update_time IS NOT NULL
+        ON CONFLICT (id) DO UPDATE SET /* 全列 */, etl_time = EXCLUDED.etl_time
+        WHERE EXCLUDED.update_time >= t.update_time;
+      post_watermark: "MAX(update_time), MAX(id::text) 同秒断点"
+
+code_mapping:
+  load_mode: full_replace
+  note: "§1.5 TRUNCATE + INSERT；键 (field_name, context_field, context_value, code_value)"
+
+dwd:
+  dwd_xmqsmzq_zdxmddxxkb:
+    load_mode: full_replace
+    note: "TRUNCATE + §2.1 INSERT；宽表不继承 ODS 增量"
+  dwd_xmqsmzq_dzxxmddxxkb:
+    load_mode: full_replace
+    note: "TRUNCATE + §2.2 INSERT"

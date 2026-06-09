@@ -1,0 +1,539 @@
+{
+  "exported_at": "2026-06-01T02:18:23.630342+00:00",
+  "total_code_tables": 16,
+  "matched_by_field": {
+    "zhaobiaofangshi": [
+      {
+        "code_table_id": "SCT-20260601-937AC4BA",
+        "code_name": "招标方式",
+        "english_name": "zhaobiaofangshi",
+        "item_count": 20,
+        "items_loaded": 20
+      }
+    ],
+    "zhaobiaotype": [
+      {
+        "code_table_id": "SCT-20260601-83A716F3",
+        "code_name": "招标类型",
+        "english_name": "zhaobiaotype",
+        "item_count": 16,
+        "items_loaded": 16
+      }
+    ],
+    "projectjiaoyitype": [
+      {
+        "code_table_id": "SCT-20260601-04266FEF",
+        "code_name": "项目交易类型",
+        "english_name": "projectjiaoyitype",
+        "item_count": 14,
+        "items_loaded": 14
+      }
+    ],
+    "leibietype": [
+      {
+        "code_table_id": "SCT-20260601-94A57E4F",
+        "code_name": "类别类型",
+        "english_name": "leibietype",
+        "item_count": 1,
+        "items_loaded": 1
+      }
+    ]
+  },
+  "tables": [
+    {
+      "code_table_id": "SCT-20260601-83A716F3",
+      "category": "公共资源交易中心-招投中标",
+      "code_name": "招标类型",
+      "english_name": "zhaobiaotype",
+      "item_count": 16,
+      "items": [
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "1",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 1
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "2",
+          "code_name": "邀请招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 2
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "公",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 3
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "单",
+          "code_name": "单一来源",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 4
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "询",
+          "code_name": "询价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 5
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "邀",
+          "code_name": "邀请招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 6
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "磋",
+          "code_name": "竞争性磋商",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 7
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "竞",
+          "code_name": "竞争性谈判",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 8
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "框架",
+          "code_name": "框架协议采购",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 9
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "G",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 10
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "Q",
+          "code_name": "邀请招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 11
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "Z",
+          "code_name": "直接发包",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 12
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "B",
+          "code_name": "竞价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 13
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "D",
+          "code_name": "单一来源",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 14
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "X",
+          "code_name": "询价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 15
+        },
+        {
+          "code_table_id": "SCT-20260601-83A716F3",
+          "code_type": "招标类型",
+          "code_value": "J",
+          "code_name": "竞争性谈判",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 16
+        }
+      ]
+    },
+    {
+      "code_table_id": "SCT-20260601-94A57E4F",
+      "category": "公共资源交易中心-招投中标",
+      "code_name": "类别类型",
+      "english_name": "leibietype",
+      "item_count": 1,
+      "items": [
+        {
+          "code_table_id": "SCT-20260601-94A57E4F",
+          "code_type": "类别类型",
+          "code_value": "标段名称",
+          "code_name": "标段名称（透传，非标准码）",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "code_table_id": "SCT-20260601-04266FEF",
+      "category": "公共资源交易中心-招投中标",
+      "code_name": "项目交易类型",
+      "english_name": "projectjiaoyitype",
+      "item_count": 14,
+      "items": [
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "A",
+          "code_name": "工程建设项目招标投标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 1
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "F",
+          "code_name": "土地使用权出让",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 2
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "K",
+          "code_name": "矿业权出让",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 3
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "XE",
+          "code_name": "限额以下工程/小额项目",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 4
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "W",
+          "code_name": "其他交易",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 5
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "M",
+          "code_name": "政府采购",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 6
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "ZY",
+          "code_name": "资源类交易",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 7
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "LY",
+          "code_name": "林业交易",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 8
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "NY",
+          "code_name": "农村产权",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 9
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "E",
+          "code_name": "产权交易",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 10
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "I",
+          "code_name": "机电产品国际招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 11
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "YG",
+          "code_name": "医药采购",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 12
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "LQ",
+          "code_name": "林权交易",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 13
+        },
+        {
+          "code_table_id": "SCT-20260601-04266FEF",
+          "code_type": "项目交易类型",
+          "code_value": "R",
+          "code_name": "其他",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 14
+        }
+      ]
+    },
+    {
+      "code_table_id": "SCT-20260601-937AC4BA",
+      "category": "公共资源交易中心-招投中标",
+      "code_name": "招标方式",
+      "english_name": "zhaobiaofangshi",
+      "item_count": 20,
+      "items": [
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "G",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 1
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "Q",
+          "code_name": "邀请招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 2
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "Z",
+          "code_name": "直接发包",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 3
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "B",
+          "code_name": "竞价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 4
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "D",
+          "code_name": "单一来源",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 5
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "X",
+          "code_name": "询价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 6
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "J",
+          "code_name": "竞争性谈判",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 7
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "框架",
+          "code_name": "框架协议采购",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 8
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "公",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 9
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "竞",
+          "code_name": "竞争性谈判",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 10
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "磋",
+          "code_name": "竞争性磋商",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 11
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "邀",
+          "code_name": "邀请招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 12
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "询",
+          "code_name": "询价",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 13
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "单",
+          "code_name": "单一来源",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 14
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "5",
+          "code_name": "其他",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 15
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "3",
+          "code_name": "挂牌转让",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 16
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "2",
+          "code_name": "拍卖",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 17
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "1",
+          "code_name": "公开招标",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 18
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "C",
+          "code_name": "竞争性磋商",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 19
+        },
+        {
+          "code_table_id": "SCT-20260601-937AC4BA",
+          "code_type": "招标方式",
+          "code_value": "E",
+          "code_name": "其他方式",
+          "parent_code": null,
+          "code_description": null,
+          "sort_order": 20
+        }
+      ]
+    }
+  ]
+}

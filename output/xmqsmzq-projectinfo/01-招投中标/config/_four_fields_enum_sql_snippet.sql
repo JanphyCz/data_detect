@@ -1,0 +1,5 @@
+-- 已废弃：DWD 不再使用 VALUES 硬编码码表。
+-- 请使用：
+--   1) python scripts/_seed_ggjy_four_fields_standard_codes.py
+--   2) 加工规则.sql §1.5 刷新 ods_xmqsmzq_code_field_mapping
+--   3) DWD LEFT JOIN ods_xmqsmzq_code_field_mapping

@@ -1,0 +1,164 @@
+{
+  "tables": [
+    {
+      "row_count": 3949,
+      "table_name_cn": "省重点项目表",
+      "final_table_type": "DIM",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_POINT_PLAN_TASK_PROJECT",
+      "ods_table": "ods.ods_xmqsmzq_com_point_plan_task_project"
+    },
+    {
+      "row_count": 555,
+      "table_name_cn": "省重点调度进展表",
+      "final_table_type": "DIM",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID",
+        "PROJECT_ID",
+        "SOURCE_ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "ods_table": "ods.ods_xmqsmzq_com_project_dispatch_impl_point"
+    },
+    {
+      "row_count": 21500,
+      "table_name_cn": "省重点调度历史进展表",
+      "final_table_type": "FACT",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID",
+        "SOURCE_ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT",
+      "ods_table": "ods.ods_xmqsmzq_com_project_dispatch_impl_history_point"
+    },
+    {
+      "row_count": 34404,
+      "table_name_cn": "省大中型项目表",
+      "final_table_type": "DIM",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "ods_table": "ods.ods_xmqsmzq_com_major_plan_task_project"
+    },
+    {
+      "row_count": 29007,
+      "table_name_cn": "调度主表",
+      "final_table_type": "FACT",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID",
+        "PROJECT_ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "ods_table": "ods.ods_xmqsmzq_com_project_dispatch_impl_major"
+    },
+    {
+      "row_count": 196077,
+      "table_name_cn": "省大中型调度历史进展表",
+      "final_table_type": "FACT",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID",
+        "SOURCE_ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE",
+      "ods_table": "ods.ods_xmqsmzq_com_project_dispatch_impl_history_large"
+    },
+    {
+      "row_count": 822004,
+      "table_name_cn": "历史调度主表",
+      "final_table_type": "FACT",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "ods_table": "ods.ods_xmqsmzq_com_project_dispatch_impl_history_major"
+    },
+    {
+      "row_count": 229,
+      "table_name_cn": "调度任务下发表",
+      "final_table_type": "DIM",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "CREATE_TIME",
+        "ID",
+        "UPDATE_TIME"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_DISPATCH_TASK_ISSUED",
+      "ods_table": "ods.ods_xmqsmzq_com_dispatch_task_issued"
+    },
+    {
+      "row_count": 884755,
+      "table_name_cn": "调度项目下发表",
+      "final_table_type": "FACT",
+      "time_increment_field": "",
+      "avg_daily_increment_7d": null,
+      "logical_primary_keys": [
+        "ID"
+      ],
+      "physical_primary_keys": [],
+      "has_update_time": true,
+      "has_create_time": true,
+      "probe_hint_only": true,
+      "not_src_final": true,
+      "source_table": "COM_DISPATCH_TASK_ISSUED_PROJECT",
+      "ods_table": "ods.ods_xmqsmzq_com_dispatch_task_issued_project"
+    }
+  ]
+}

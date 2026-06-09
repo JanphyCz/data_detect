@@ -1,0 +1,29 @@
+﻿D:\Anaconda\python.exe : <string>:7: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series
+ of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2
+.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-4d6c9964-e7ed-44b0-898f-b7f8ee510697.ps1:77 字符: 1
++ D:\Anaconda\python.exe -c "
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<string>:7: Leg...lche.me/e/b8d9):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+序号 0
+标识符 0
+数据元名称 0
+数据类型 0
+STAND 0
+ENTER 0
+'M 代表必选'
+'C 代表条件具备时必'
+'O 代表可'
+': 名代表编码单元。'
+'1、2、3、4、5，并应符合表3. 3. 3 的规'
+'表3.3.3 年'
+'类按表4. 0. 11-1、表4. 0. 11-2 确定。'
+'表4.0.11-1 城镇房屋建筑用途分类表'
+'续表4.0. 11-1'
+'表4.0.11-2'
+'农村房屋建筑用途分类表4( 可多选)'
+'1) 表示很严格，非这样做不可的】'
+'2) 表示严格，在正常情况下天应这样做的，'
+'3) 表示允许稍有选'

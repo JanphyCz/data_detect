@@ -1,0 +1,1459 @@
+{
+  "('前期谋划', '项目赋码', '统一赋码', 'xiang_mu_ji_ben_xin_xi_biao', '项目基本信息表')": {
+    "primary_table_id": "TBL-20260403-C090A71C",
+    "primary_table_name": "DC_PROJECT",
+    "primary_row_count": 578572,
+    "primary_score": 0.6897,
+    "primary_field_coverage": 0.635,
+    "candidates": [
+      {
+        "table_id": "TBL-20260403-C090A71C",
+        "table_name": "DC_PROJECT",
+        "row_count": 578572,
+        "primary_score": 0.6897,
+        "table_top_score": 0.4276
+      },
+      {
+        "table_id": "TBL-20260419-C6D650CC",
+        "table_name": "PROJECT_INFO",
+        "row_count": 940503,
+        "primary_score": 0.6027,
+        "table_top_score": 0.422
+      },
+      {
+        "table_id": "TBL-20260403-7A6EC6D2",
+        "table_name": "COM_PROJECT_INFO",
+        "row_count": 3752,
+        "primary_score": 0.4965,
+        "table_top_score": 0.4519
+      }
+    ],
+    "disputed": false
+  },
+  "('前期谋划', '项目赋码', '统一赋码', 'xiang_mu_gui_shu_ze_ren_xin_xi_biao', '项目归属责任信息表')": {
+    "primary_table_id": "TBL-20260403-6F4B5D7F",
+    "primary_table_name": "PROJECT_RECORD_INFO",
+    "primary_row_count": 259321,
+    "primary_score": 1.07,
+    "primary_field_coverage": 0.3312,
+    "candidates": [
+      {
+        "table_id": "TBL-20260403-6F4B5D7F",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 259321,
+        "primary_score": 1.07,
+        "table_top_score": 0.5
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.7109,
+        "table_top_score": 0.5046
+      },
+      {
+        "table_id": "TBL-20260428-DC6A4F29",
+        "table_name": "REGION_PROJECT_LEREP_INFO",
+        "row_count": 1380414,
+        "primary_score": 0.573,
+        "table_top_score": 0.3858
+      }
+    ],
+    "disputed": false
+  },
+  "('前期谋划', '项目赋码', '统一赋码', 'xiang_mu_pi_fu_gai_yao_xin_xi_biao', '项目批复概要信息表')": {
+    "primary_table_id": "TBL-20260403-6F4B5D7F",
+    "primary_table_name": "PROJECT_RECORD_INFO",
+    "primary_row_count": 259321,
+    "primary_score": 1.07,
+    "primary_field_coverage": 0.3498,
+    "candidates": [
+      {
+        "table_id": "TBL-20260403-6F4B5D7F",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 259321,
+        "primary_score": 1.07,
+        "table_top_score": 0.5
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.7181,
+        "table_top_score": 0.5127
+      },
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.5436,
+        "table_top_score": 0.3842
+      }
+    ],
+    "disputed": false
+  },
+  "('前期谋划', '项目赋码', '统一赋码', 'xiang_mu_tou_zi_xin_xi_biao', '项目投资信息表')": {
+    "primary_table_id": "TBL-20260407-76658D3B",
+    "primary_table_name": "COM_RESERVE_PLAN_TASK_PROJECT",
+    "primary_row_count": 16390,
+    "primary_score": 0.758,
+    "primary_field_coverage": 0.5302,
+    "candidates": [
+      {
+        "table_id": "TBL-20260407-76658D3B",
+        "table_name": "COM_RESERVE_PLAN_TASK_PROJECT",
+        "row_count": 16390,
+        "primary_score": 0.758,
+        "table_top_score": 0.4934
+      },
+      {
+        "table_id": "TBL-20260403-A5FB3D37",
+        "table_name": "COM_POINT_PLAN_TASK_PROJECT",
+        "row_count": 3949,
+        "primary_score": 0.4857,
+        "table_top_score": 0.3603
+      },
+      {
+        "table_id": "TBL-20260403-7A6EC6D2",
+        "table_name": "COM_PROJECT_INFO",
+        "row_count": 3752,
+        "primary_score": 0.4091,
+        "table_top_score": 0.3599
+      }
+    ],
+    "disputed": false
+  },
+  "('立项审批', '用地与选址', '', 'xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao', '项目用地预审与选址意见书信息表')": {
+    "primary_table_id": "TBL-20260419-D5E1409B",
+    "primary_table_name": "PROJECT_REGISTER_APPLY_USER",
+    "primary_row_count": 3837,
+    "primary_score": 0.5033,
+    "primary_field_coverage": 0.4465,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-D5E1409B",
+        "table_name": "PROJECT_REGISTER_APPLY_USER",
+        "row_count": 3837,
+        "primary_score": 0.5033,
+        "table_top_score": 0.3383
+      },
+      {
+        "table_id": "TBL-20260526-4D95A7B3",
+        "table_name": "sys_enterprise",
+        "row_count": 1920,
+        "primary_score": 0.5016,
+        "table_top_score": 0.3307
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4886,
+        "table_top_score": 0.3198
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '用地与选址', '建设工程规划许可证', 'jian_she_gong_cheng_gui_hua_xu_ke_zheng_xin_xi_biao', '建设工程规划许可证信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5986,
+    "primary_field_coverage": 0.5179,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5986,
+        "table_top_score": 0.426
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5494,
+        "table_top_score": 0.4321
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5222,
+        "table_top_score": 0.4181
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '用地与选址', '建设用地规划许可证', 'jian_she_yong_di_gui_hua_xu_ke_zheng_xin_xi_biao', '建设用地规划许可证信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5421,
+    "primary_field_coverage": 0.3694,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5421,
+        "table_top_score": 0.3653
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4944,
+        "table_top_score": 0.3729
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4617,
+        "table_top_score": 0.3532
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '用地与选址', '用地预审', '用地与选址_xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao', '项目用地预审与选址意见书信息表')": {
+    "primary_table_id": "TBL-20260403-6F4B5D7F",
+    "primary_table_name": "PROJECT_RECORD_INFO",
+    "primary_row_count": 259321,
+    "primary_score": 0.8039,
+    "primary_field_coverage": 1.0,
+    "candidates": [
+      {
+        "table_id": "TBL-20260403-6F4B5D7F",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 259321,
+        "primary_score": 0.8039,
+        "table_top_score": 0.5943
+      },
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.7818,
+        "table_top_score": 0.5865
+      },
+      {
+        "table_id": "TBL-20260419-C6D650CC",
+        "table_name": "PROJECT_INFO",
+        "row_count": 940503,
+        "primary_score": 0.781,
+        "table_top_score": 0.592
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '用地与选址', '选址规划', '用地与选址_xiang_mu_yong_di_yu_shen_yu_xuan_zhi_yi_jian_shu_xin_xi_biao', '项目用地预审与选址意见书信息表')": {
+    "primary_table_id": "TBL-20260419-D5E1409B",
+    "primary_table_name": "PROJECT_REGISTER_APPLY_USER",
+    "primary_row_count": 3837,
+    "primary_score": 0.6509,
+    "primary_field_coverage": 0.835,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-D5E1409B",
+        "table_name": "PROJECT_REGISTER_APPLY_USER",
+        "row_count": 3837,
+        "primary_score": 0.6509,
+        "table_top_score": 0.5042
+      },
+      {
+        "table_id": "TBL-20260415-1D9EF044",
+        "table_name": "ZX_INDUSTRY_UNIT_MAPPING",
+        "row_count": 1313,
+        "primary_score": 0.6296,
+        "table_top_score": 0.5003
+      },
+      {
+        "table_id": "TBL-20260415-0E07E219",
+        "table_name": "INDUSTRY_UNIT_MAPPING",
+        "row_count": 477,
+        "primary_score": 0.6135,
+        "table_top_score": 0.4982
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '初步设计【审批】', 'chu_bu_she_ji_pi_fu_xin_xi_biao', '初步设计批复信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5423,
+    "primary_field_coverage": 0.3698,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5423,
+        "table_top_score": 0.3495
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4995,
+        "table_top_score": 0.3608
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4684,
+        "table_top_score": 0.3418
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '可研性研究报告【审批】', 'ke_xing_xing_yan_jiu_bao_gao_pi_fu_xin_xi_biao', '可行性研究报告批复信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.9092,
+    "primary_field_coverage": 0.3615,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.9092,
+        "table_top_score": 0.4662
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4947,
+        "table_top_score": 0.3558
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4623,
+        "table_top_score": 0.3353
+      }
+    ],
+    "disputed": false
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', 'bei_an_qi_ye_ji_ben_qing_kuang_biao', '备案企业基本情况表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.564,
+    "primary_field_coverage": 0.427,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.564,
+        "table_top_score": 0.3743
+      },
+      {
+        "table_id": "TBL-20260419-E9EE0F98",
+        "table_name": "PROJECT_LEREP_INFO",
+        "row_count": 1979591,
+        "primary_score": 0.5301,
+        "table_top_score": 0.3656
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5087,
+        "table_top_score": 0.371
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', 'bei_an_xiang_mu_dan_wei_sheng_ming_biao', '备案项目单位声明表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.6076,
+    "primary_field_coverage": 0.5415,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.6076,
+        "table_top_score": 0.4228
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5575,
+        "table_top_score": 0.425
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5304,
+        "table_top_score": 0.4102
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', 'bei_an_xiang_mu_bian_geng_qing_kuang_biao', '备案项目变更情况表')": {
+    "primary_table_id": "TBL-20260403-6F4B5D7F",
+    "primary_table_name": "PROJECT_RECORD_INFO",
+    "primary_row_count": 259321,
+    "primary_score": 0.9184,
+    "primary_field_coverage": 0.3276,
+    "candidates": [
+      {
+        "table_id": "TBL-20260403-6F4B5D7F",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 259321,
+        "primary_score": 0.9184,
+        "table_top_score": 0.331
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.6949,
+        "table_top_score": 0.3792
+      },
+      {
+        "table_id": "TBL-20260513-B344EB87",
+        "table_name": "screen_production_class_set",
+        "row_count": 6,
+        "primary_score": 0.3643,
+        "table_top_score": 0.3293
+      }
+    ],
+    "disputed": false
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', 'bei_an_xiang_mu_tou_zi_qing_kuang_biao', '备案项目投资情况表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.581,
+    "primary_field_coverage": 0.4716,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.581,
+        "table_top_score": 0.3948
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5291,
+        "table_top_score": 0.3951
+      },
+      {
+        "table_id": "TBL-20260403-5900F88E",
+        "table_name": "COM_MAJOR_PLAN_TASK_PROJECT",
+        "row_count": 34404,
+        "primary_score": 0.5138,
+        "table_top_score": 0.3666
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', '立项事项_xiang_mu_ji_ben_xin_xi_biao', '项目基本信息表')": {
+    "primary_table_id": "TBL-20260419-C6D650CC",
+    "primary_table_name": "PROJECT_INFO",
+    "primary_row_count": 940503,
+    "primary_score": 0.6171,
+    "primary_field_coverage": 0.5686,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-C6D650CC",
+        "table_name": "PROJECT_INFO",
+        "row_count": 940503,
+        "primary_score": 0.6171,
+        "table_top_score": 0.4514
+      },
+      {
+        "table_id": "TBL-20260428-DAB2D821",
+        "table_name": "REGION_APPLY_PROJECT_INFO",
+        "row_count": 645457,
+        "primary_score": 0.5704,
+        "table_top_score": 0.4294
+      },
+      {
+        "table_id": "TBL-20260415-E9A78091",
+        "table_name": "PROJECT_INFO",
+        "row_count": 644436,
+        "primary_score": 0.5423,
+        "table_top_score": 0.4233
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '项目备案信息表(及证明)【备案】', 'xiang_mu_bei_an_zheng_ming_xin_xi_biao', '项目备案证明信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5929,
+    "primary_field_coverage": 0.5029,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5929,
+        "table_top_score": 0.4201
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5425,
+        "table_top_score": 0.422
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5162,
+        "table_top_score": 0.4071
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '立项事项', '项目建议书【审批】', 'xiang_mu_jian_yi_shu_pi_fu_xin_xi_biao', '项目建议书批复信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.9171,
+    "primary_field_coverage": 0.3823,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.9171,
+        "table_top_score": 0.4785
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.51,
+        "table_top_score": 0.3767
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4747,
+        "table_top_score": 0.3529
+      }
+    ],
+    "disputed": false
+  },
+  "('立项审批', '立项事项', '项目申请报告(及批复)【核准】', 'xiang_mu_shen_qing_bao_gao_he_zhun_xin_xi_biao', '项目申请报告核准信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5986,
+    "primary_field_coverage": 0.5179,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5986,
+        "table_top_score": 0.4198
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5494,
+        "table_top_score": 0.4254
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5222,
+        "table_top_score": 0.4109
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '资金申请', '资金申请报告编制与审批', 'zi_jin_shen_qing_bao_gao_shen_pi_xin_xi_biao', '资金申请报告审批信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5986,
+    "primary_field_coverage": 0.5179,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5986,
+        "table_top_score": 0.4188
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5494,
+        "table_top_score": 0.424
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5222,
+        "table_top_score": 0.4095
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '勘察设计招/投/中标', 'kan_cha_she_ji_zhao_tou_biao_xin_xi_biao', '勘察设计招投标信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5986,
+    "primary_field_coverage": 0.5179,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5986,
+        "table_top_score": 0.4225
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5494,
+        "table_top_score": 0.4282
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5222,
+        "table_top_score": 0.4132
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工招标招/投/中标', 'shi_gong_zhao_biao_zhong_biao_jie_guo_gong_shi_xin_xi_biao', '施工招标中标结果公示信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.582,
+    "primary_field_coverage": 0.4742,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.582,
+        "table_top_score": 0.3867
+      },
+      {
+        "table_id": "TBL-20260428-DC6A4F29",
+        "table_name": "REGION_PROJECT_LEREP_INFO",
+        "row_count": 1380414,
+        "primary_score": 0.5581,
+        "table_top_score": 0.3722
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5353,
+        "table_top_score": 0.3954
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工招标招/投/中标', 'shi_gong_zhao_biao_gong_gao_xin_xi_biao', '施工招标公告信息表')": {
+    "primary_table_id": "TBL-20260428-BA93BFD2",
+    "primary_table_name": "PROJECT_DOC_INFO",
+    "primary_row_count": 25819,
+    "primary_score": 0.4697,
+    "primary_field_coverage": 0.3335,
+    "candidates": [
+      {
+        "table_id": "TBL-20260428-BA93BFD2",
+        "table_name": "PROJECT_DOC_INFO",
+        "row_count": 25819,
+        "primary_score": 0.4697,
+        "table_top_score": 0.2861
+      },
+      {
+        "table_id": "TBL-20260419-A55053EA",
+        "table_name": "BUSINESS_PROJECT",
+        "row_count": 21764,
+        "primary_score": 0.457,
+        "table_top_score": 0.2885
+      },
+      {
+        "table_id": "TBL-20260413-77FDD8B5",
+        "table_name": "cg_biaoduaninfo",
+        "row_count": 31512,
+        "primary_score": 0.3686,
+        "table_top_score": 0.28
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工招标招/投/中标', 'shi_gong_zhao_biao_tou_biao_wen_jian_xin_xi_biao', '施工招标投标文件信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5552,
+    "primary_field_coverage": 0.4039,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5552,
+        "table_top_score": 0.3647
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5533,
+        "table_top_score": 0.3516
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4998,
+        "table_top_score": 0.3642
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工监理招/投/中标', 'shi_gong_jian_li_zhong_biao_jie_guo_gong_shi_xin_xi_biao', '施工监理中标结果公示信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5789,
+    "primary_field_coverage": 0.4662,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5789,
+        "table_top_score": 0.3835
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5342,
+        "table_top_score": 0.3938
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4942,
+        "table_top_score": 0.3654
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工监理招/投/中标', 'shi_gong_jian_li_tou_biao_wen_jian_xin_xi_biao', '施工监理投标文件信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5705,
+    "primary_field_coverage": 0.4441,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5705,
+        "table_top_score": 0.3808
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5181,
+        "table_top_score": 0.3829
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.4911,
+        "table_top_score": 0.3682
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '施工监理招/投/中标', 'shi_gong_jian_li_zhao_biao_gong_gao_xin_xi_biao', '施工监理招标公告信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5385,
+    "primary_field_coverage": 0.3598,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5385,
+        "table_top_score": 0.3471
+      },
+      {
+        "table_id": "TBL-20260419-E9EE0F98",
+        "table_name": "PROJECT_LEREP_INFO",
+        "row_count": 1979591,
+        "primary_score": 0.5048,
+        "table_top_score": 0.3373
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.4825,
+        "table_top_score": 0.3455
+      }
+    ],
+    "disputed": true
+  },
+  "('立项审批', '项目招投标', '项目主体招/投/中标', 'xiang_mu_zhu_ti_zhao_tou_biao_xin_xi_biao', '项目主体招投标信息表')": {
+    "primary_table_id": "TBL-20260415-5FC75945",
+    "primary_table_name": "ZX_PROJECT_BASIC_INFO",
+    "primary_row_count": 301363,
+    "primary_score": 0.5986,
+    "primary_field_coverage": 0.5179,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-5FC75945",
+        "table_name": "ZX_PROJECT_BASIC_INFO",
+        "row_count": 301363,
+        "primary_score": 0.5986,
+        "table_top_score": 0.4206
+      },
+      {
+        "table_id": "TBL-20260415-0CA09C8B",
+        "table_name": "ZX_PROJECT",
+        "row_count": 19669,
+        "primary_score": 0.5494,
+        "table_top_score": 0.4267
+      },
+      {
+        "table_id": "TBL-20260415-454F3028",
+        "table_name": "ZX_FEEDBACK_LIST",
+        "row_count": 1374,
+        "primary_score": 0.5222,
+        "table_top_score": 0.4113
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '人防审核', 'ren_fang_shen_he_xin_xi_biao', '人防审核信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.3724
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3828
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.4049
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '建筑工程施工许可证', 'jian_zhu_gong_cheng_shi_gong_xu_ke_zheng_xin_xi_biao', '建筑工程施工许可证信息表')": {
+    "primary_table_id": "TBL-20260419-E9EE0F98",
+    "primary_table_name": "PROJECT_LEREP_INFO",
+    "primary_row_count": 1979591,
+    "primary_score": 0.489,
+    "primary_field_coverage": 0.3606,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-E9EE0F98",
+        "table_name": "PROJECT_LEREP_INFO",
+        "row_count": 1979591,
+        "primary_score": 0.489,
+        "table_top_score": 0.326
+      },
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.4654,
+        "table_top_score": 0.3317
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4347,
+        "table_top_score": 0.3588
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '建筑工程施工许可证', 'xiang_mu_can_jian_dan_wei_xin_xi_biao', '项目参建单位信息表')": {
+    "primary_table_id": "TBL-20260428-DC6A4F29",
+    "primary_table_name": "REGION_PROJECT_LEREP_INFO",
+    "primary_row_count": 1380414,
+    "primary_score": 0.5572,
+    "primary_field_coverage": 0.5991,
+    "candidates": [
+      {
+        "table_id": "TBL-20260428-DC6A4F29",
+        "table_name": "REGION_PROJECT_LEREP_INFO",
+        "row_count": 1380414,
+        "primary_score": 0.5572,
+        "table_top_score": 0.3663
+      },
+      {
+        "table_id": "TBL-20260419-E9EE0F98",
+        "table_name": "PROJECT_LEREP_INFO",
+        "row_count": 1979591,
+        "primary_score": 0.5384,
+        "table_top_score": 0.362
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.5038,
+        "table_top_score": 0.4138
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '施工图审查', 'shi_gong_tu_shen_cha_xin_xi_biao', '施工图审查信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.3724
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3823
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.4059
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '消防审核确认', 'xiao_fang_shen_he_que_ren_xin_xi_biao', '消防审核确认信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.376
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3864
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.4085
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '施工许可事项', '节能审查', 'jie_neng_shen_cha_xin_xi_biao', '节能审查信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.3724
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3824
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.4049
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '项目调度', '资金下达与使用', 'xiang_mu_zi_jin_xia_da_yu_shi_yong_xin_xi_biao', '项目资金下达与使用信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.4943,
+    "primary_field_coverage": 0.4664,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.4943,
+        "table_top_score": 0.3583
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4818,
+        "table_top_score": 0.366
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.461,
+        "table_top_score": 0.3757
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '项目调度', '进度异常情况', 'xiang_mu_jin_du_yi_chang_qing_kuang_xin_xi_biao', '项目进度异常情况信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.3729
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3804
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.3978
+      }
+    ],
+    "disputed": true
+  },
+  "('建设实施', '项目调度', '进度监测与调度', 'xiang_mu_jin_du_jian_ce_yu_diao_du_xin_xi_biao', '项目进度监测与调度信息表')": {
+    "primary_table_id": "TBL-20260415-CA3889D0",
+    "primary_table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+    "primary_row_count": 14902,
+    "primary_score": 0.5074,
+    "primary_field_coverage": 0.5009,
+    "candidates": [
+      {
+        "table_id": "TBL-20260415-CA3889D0",
+        "table_name": "INVESTMENT_PROJECT_BASIC_INFO",
+        "row_count": 14902,
+        "primary_score": 0.5074,
+        "table_top_score": 0.37
+      },
+      {
+        "table_id": "TBL-20260415-F0D26F1F",
+        "table_name": "INFRASTRUCTURE_PROJECTS",
+        "row_count": 1775,
+        "primary_score": 0.4971,
+        "table_top_score": 0.3814
+      },
+      {
+        "table_id": "TBL-20260526-68FD4E04",
+        "table_name": "sys_indicator",
+        "row_count": 10,
+        "primary_score": 0.4858,
+        "table_top_score": 0.3978
+      }
+    ],
+    "disputed": true
+  },
+  "('竣工投产', '后评价', '项目后评价', 'xiang_mu_hou_ping_jia_xin_xi_biao', '项目后评价信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.4876,
+    "primary_field_coverage": 0.5012,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.4876,
+        "table_top_score": 0.3209
+      },
+      {
+        "table_id": "TBL-20260415-2F8A1170",
+        "table_name": "PROJECT_FUNDS_PAY_INFO",
+        "row_count": 11415,
+        "primary_score": 0.4854,
+        "table_top_score": 0.3474
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.2527,
+        "table_top_score": 0.3361
+      }
+    ],
+    "disputed": true
+  },
+  "('竣工投产', '资金清算', '竣工财务决算', 'jun_gong_cai_wu_jue_suan_xin_xi_biao', '竣工财务决算信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5425
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3697
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3762
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '人防验收', 'ren_fang_yan_shou_xin_xi_biao', '人防验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5403
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3681
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3759
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '档案专项验收', 'dang_an_zhuan_xiang_yan_shou_xin_xi_biao', '档案专项验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5439
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3742
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.38
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '消防验收', 'xiao_fang_yan_shou_xin_xi_biao', '消防验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5403
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3681
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3759
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '环节影响评价', 'huan_jing_ying_xiang_yan_shou_xin_xi_biao', '环境影响验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5342
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3652
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3708
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '竣工规划核实', 'jun_gong_gui_hua_he_shi_xin_xi_biao', '竣工规划核实信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5444
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3733
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3805
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '竣工验收备案', 'jun_gong_yan_shou_bei_an_xin_xi_biao', '竣工验收备案信息表')": {
+    "primary_table_id": "TBL-20260419-3413C46A",
+    "primary_table_name": "PROJECT_RECORD_INFO",
+    "primary_row_count": 354476,
+    "primary_score": 0.5631,
+    "primary_field_coverage": 0.4626,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5631,
+        "table_top_score": 0.3607
+      },
+      {
+        "table_id": "TBL-20260415-2F8A1170",
+        "table_name": "PROJECT_FUNDS_PAY_INFO",
+        "row_count": 11415,
+        "primary_score": 0.5043,
+        "table_top_score": 0.3765
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.2661,
+        "table_top_score": 0.3623
+      }
+    ],
+    "disputed": true
+  },
+  "('竣工投产', '项目竣工验收', '能源影响评价', 'neng_yuan_ying_xiang_yan_shou_xin_xi_biao', '能源影响验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5417
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3713
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.3772
+      }
+    ],
+    "disputed": false
+  },
+  "('竣工投产', '项目竣工验收', '项目整体竣工验收', 'xiang_mu_zheng_ti_jun_gong_yan_shou_xin_xi_biao', '项目整体竣工验收信息表')": {
+    "primary_table_id": "TBL-20260419-F18F22BA",
+    "primary_table_name": "PROJECT_BATCH_SAVE",
+    "primary_row_count": 8553,
+    "primary_score": 0.9472,
+    "primary_field_coverage": 0.5792,
+    "candidates": [
+      {
+        "table_id": "TBL-20260419-F18F22BA",
+        "table_name": "PROJECT_BATCH_SAVE",
+        "row_count": 8553,
+        "primary_score": 0.9472,
+        "table_top_score": 0.5448
+      },
+      {
+        "table_id": "TBL-20260419-3413C46A",
+        "table_name": "PROJECT_RECORD_INFO",
+        "row_count": 354476,
+        "primary_score": 0.5719,
+        "table_top_score": 0.3725
+      },
+      {
+        "table_id": "TBL-20260415-89948B80",
+        "table_name": "PROJECT_CHECK_INFO",
+        "row_count": 1,
+        "primary_score": 0.279,
+        "table_top_score": 0.378
+      }
+    ],
+    "disputed": false
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "run_at": "2026-06-03 16:29:50",
+  "note": "指标供人工裁定 src_load_mode；本脚本不写入终判",
+  "tables": [
+    {
+      "source_table": "COM_POINT_PLAN_TASK_PROJECT",
+      "src_table": "ods_tdld.ods_tdld_com_point_plan_task_project",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R02_row_delta"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_point_plan_task_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_point_plan_task_project\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_point_plan_task_project;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R02_row_delta",
+          "sql": "SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_point_plan_task_project",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_point_plan_task_project\" 不存在\nLINE 1: SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_point_...\n                                        ^\n"
+            }
+          ],
+          "prev_row_cnt": null,
+          "pass": null,
+          "decided_hint": "仅增→append_only；减少→full_replace"
+        }
+      ]
+    },
+    {
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_POINT",
+      "src_table": "ods_tdld.ods_tdld_com_project_dispatch_impl_point",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R02_row_delta"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_point;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_point\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R02_row_delta",
+          "sql": "SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_point\" 不存在\nLINE 1: SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_projec...\n                                        ^\n"
+            }
+          ],
+          "prev_row_cnt": null,
+          "pass": null,
+          "decided_hint": "仅增→append_only；减少→full_replace"
+        },
+        {
+          "rule_id": "extra:project_id_cardinality",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT project_id) AS project_cnt,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT project_id) THEN true ELSE false END AS one_row_per_project\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_point;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_point\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_point;\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_POINT",
+      "src_table": "ods_tdld.ods_tdld_com_project_dispatch_impl_history_point",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R03_update_time_coverage",
+        "R04_update_time_monotonic",
+        "R05_version_dup"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_poi...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R03_update_time_coverage",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,\n       MAX(update_time) AS max_update_time\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\" 不存在\nLINE 5: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_poi...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R04_update_time_monotonic",
+          "sql": "SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\" 不存在\nLINE 1: SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods...\n                                                        ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R05_version_dup",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT (project_id, task_number)) AS biz_distinct,\n       CASE WHEN COUNT(*) > COUNT(DISTINCT (project_id, task_number)) THEN true ELSE false END AS has_dup_biz_key\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\nWHERE task_number IS NOT NULL AND TRIM(task_number) <> '';",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_poi...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:task_number_top20",
+          "sql": "SELECT task_number, COUNT(*) AS cnt\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\nWHERE task_number IS NOT NULL\nGROUP BY task_number ORDER BY cnt DESC LIMIT 20;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_point\" 不存在\nLINE 2: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_poi...\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "src_table": "ods_tdld.ods_tdld_com_major_plan_task_project",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R02_row_delta"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_major_plan_task_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_major_plan_task_project\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_major_plan_task_project;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R02_row_delta",
+          "sql": "SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_major_plan_task_project",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_major_plan_task_project\" 不存在\nLINE 1: SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_major_...\n                                        ^\n"
+            }
+          ],
+          "prev_row_cnt": null,
+          "pass": null,
+          "decided_hint": "仅增→append_only；减少→full_replace"
+        }
+      ]
+    },
+    {
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_MAJOR",
+      "src_table": "ods_tdld.ods_tdld_com_project_dispatch_impl_major",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R03_update_time_coverage",
+        "R04_update_time_monotonic"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_major\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R03_update_time_coverage",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,\n       MAX(update_time) AS max_update_time\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_major\" 不存在\nLINE 5: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R04_update_time_monotonic",
+          "sql": "SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_major\" 不存在\nLINE 1: SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods...\n                                                        ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:project_id_cardinality",
+          "sql": "SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT project_id) AS project_cnt\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_major\" 不存在\nLINE 2: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_major;\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_LARGE",
+      "src_table": "ods_tdld.ods_tdld_com_project_dispatch_impl_history_large",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R05_version_dup"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_large;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_large\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_lar...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R05_version_dup",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT (source_id)) AS biz_distinct,\n       CASE WHEN COUNT(*) > COUNT(DISTINCT (source_id)) THEN true ELSE false END AS has_dup_biz_key\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_large\nWHERE source_id IS NOT NULL;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_large\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_lar...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:source_id_vs_id",
+          "sql": "SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT id) AS id_cnt, COUNT(DISTINCT source_id) AS source_cnt\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_large;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_large\" 不存在\nLINE 2: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_lar...\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_PROJECT_DISPATCH_IMPL_HISTORY_MAJOR",
+      "src_table": "ods_tdld.ods_tdld_com_project_dispatch_impl_history_major",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R03_update_time_coverage",
+        "R04_update_time_monotonic",
+        "R05_version_dup"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_maj...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R03_update_time_coverage",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,\n       MAX(update_time) AS max_update_time\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\" 不存在\nLINE 5: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_maj...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R04_update_time_monotonic",
+          "sql": "SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\" 不存在\nLINE 1: SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods...\n                                                        ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R05_version_dup",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT (project_id, task_number)) AS biz_distinct,\n       CASE WHEN COUNT(*) > COUNT(DISTINCT (project_id, task_number)) THEN true ELSE false END AS has_dup_biz_key\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\nWHERE task_number IS NOT NULL AND TRIM(task_number) <> '';",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_maj...\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:period_dup_rate",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT (project_id, task_number)) AS period_distinct,\n       COUNT(*) > COUNT(DISTINCT (project_id, task_number)) AS has_dup_period\nFROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\nWHERE task_number IS NOT NULL;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_project_dispatch_impl_history_major\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_project_dispatch_impl_history_maj...\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_DISPATCH_TASK_ISSUED",
+      "src_table": "ods_tdld.ods_tdld_com_dispatch_task_issued",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R02_row_delta",
+        "R03_update_time_coverage"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_dispatch_task_issued;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R02_row_delta",
+          "sql": "SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_dispatch_task_issued",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued\" 不存在\nLINE 1: SELECT COUNT(*) AS row_cnt FROM ods_tdld.ods_tdld_com_dispat...\n                                        ^\n"
+            }
+          ],
+          "prev_row_cnt": null,
+          "pass": null,
+          "decided_hint": "仅增→append_only；减少→full_replace"
+        },
+        {
+          "rule_id": "R03_update_time_coverage",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,\n       MAX(update_time) AS max_update_time\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued\" 不存在\nLINE 5: FROM ods_tdld.ods_tdld_com_dispatch_task_issued;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:task_number_cnt",
+          "sql": "SELECT COUNT(*) AS row_cnt, COUNT(DISTINCT task_number) AS task_number_cnt\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued\" 不存在\nLINE 2: FROM ods_tdld.ods_tdld_com_dispatch_task_issued;\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    },
+    {
+      "source_table": "COM_DISPATCH_TASK_ISSUED_PROJECT",
+      "src_table": "ods_tdld.ods_tdld_com_dispatch_task_issued_project",
+      "verify_rule_ids": [
+        "R01_pk_unique",
+        "R03_update_time_coverage",
+        "R04_update_time_monotonic"
+      ],
+      "src_load_mode": "TBD",
+      "rule_results": [
+        {
+          "rule_id": "R01_pk_unique",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(DISTINCT id) AS id_distinct,\n       CASE WHEN COUNT(*) = COUNT(DISTINCT id) THEN true ELSE false END AS pk_unique\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued_project\" 不存在\nLINE 4: FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R03_update_time_coverage",
+          "sql": "SELECT COUNT(*) AS row_cnt,\n       COUNT(*) FILTER (WHERE update_time IS NULL) AS null_cnt,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE update_time IS NULL) / NULLIF(COUNT(*), 0), 4) AS null_pct,\n       MAX(update_time) AS max_update_time\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued_project\" 不存在\nLINE 5: FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;\n             ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "R04_update_time_monotonic",
+          "sql": "SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued_project\" 不存在\nLINE 1: SELECT MAX(update_time) AS max_update_time FROM ods_tdld.ods...\n                                                        ^\n"
+            }
+          ],
+          "pass": null,
+          "decided_hint": null
+        },
+        {
+          "rule_id": "extra:issued_spread",
+          "sql": "SELECT COUNT(DISTINCT dispatch_task_issued_id) AS issued_cnt, COUNT(*) AS row_cnt\nFROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;",
+          "rows": [
+            {
+              "error": "错误:  关系 \"ods_tdld.ods_tdld_com_dispatch_task_issued_project\" 不存在\nLINE 2: FROM ods_tdld.ods_tdld_com_dispatch_task_issued_project;\n             ^\n"
+            }
+          ],
+          "pass": null
+        }
+      ]
+    }
+  ]
+}

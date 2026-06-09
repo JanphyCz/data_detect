@@ -1,0 +1,3261 @@
+{
+  "source_id": "DS-20260403-B4160994",
+  "source_name": "发改-重大项目调度管理系统库",
+  "direct_fuma_tables": [
+    {
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表",
+      "row_count": 578572
+    },
+    {
+      "table_name": "DC_PROJECT_STATISTIC",
+      "table_name_cn": "大屏数据统计表",
+      "row_count": 54772
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_HISTORY_DC",
+      "table_name_cn": "赋码调度历史进展表",
+      "row_count": 10634
+    },
+    {
+      "table_name": "COM_DISPATCH_TASK_ISSUED_DC_PROJECT",
+      "table_name_cn": "赋码项目调度下发表",
+      "row_count": 0
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_DC",
+      "table_name_cn": "调度任务计划下发-实施情况表-赋码项目表",
+      "row_count": 0
+    }
+  ],
+  "core_tables": [
+    {
+      "table_name": "ATTACHMENT",
+      "table_name_cn": "附件表",
+      "row_count": 297596
+    },
+    {
+      "table_name": "COM_PROJECT_INFO",
+      "table_name_cn": "储备项目表",
+      "row_count": 3752
+    },
+    {
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表",
+      "row_count": 578572
+    },
+    {
+      "table_name": "DC_PROJECT_STATISTIC",
+      "table_name_cn": "大屏数据统计表",
+      "row_count": 54772
+    },
+    {
+      "table_name": "LARGE_PROJECT",
+      "table_name_cn": "云图项目表",
+      "row_count": 15350
+    },
+    {
+      "table_name": "PROJECT_GEOGRAPHY_POSITION",
+      "table_name_cn": "地理位置信息表",
+      "row_count": 47
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "资金信息表",
+      "row_count": 259321
+    }
+  ],
+  "field_hits_ex_dispatch_history": [
+    {
+      "table_name": "DC_PROJECT",
+      "table_name_cn": "赋码项目表",
+      "row_count": 578572,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID"
+        },
+        {
+          "field_name": "SYNC_SEQ_ID",
+          "field_name_cn": "同步审批平台赋码项目id",
+          "description": "同步审批平台赋码项目id"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO",
+      "table_name_cn": "资金信息表",
+      "row_count": 259321,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码（PROJECT_CODE）",
+          "description": "项目编码（PROJECT_CODE）"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_PROGRESS_COMPARE",
+      "table_name_cn": "省大中型调度比对结果表",
+      "row_count": 103550,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "DISPATCH_CONTACT",
+      "table_name_cn": "调度联系人表",
+      "row_count": 64881,
+      "match_fields": [
+        {
+          "field_name": "DC_PROJECT_ID",
+          "field_name_cn": "审批平台项目id",
+          "description": "审批平台项目id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_FACILITY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省基础设施项目表",
+      "row_count": 37391,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT",
+      "table_name_cn": "省大中型项目表",
+      "row_count": 34404,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_RESERVE_PLAN_TASK_PROJECT",
+      "table_name_cn": "十五五规划项目表",
+      "row_count": 16390,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_PROJECT_INFO",
+      "table_name_cn": "国家项目信息表",
+      "row_count": 16264,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INDUSTRY_PLAN_TASK_PROJECT",
+      "table_name_cn": "省产业项目表",
+      "row_count": 15478,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "LARGE_PROJECT",
+      "table_name_cn": "云图项目表",
+      "row_count": 15350,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_CENTRAL_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务中央项目信息扩展表",
+      "row_count": 14902,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_CENTRAL",
+      "table_name_cn": "中央预算内调度表",
+      "row_count": 14902,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省大中型项目调整表",
+      "row_count": 7634,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_MAJOR_PLAN_TASK_PROJECT_HISTORY",
+      "table_name_cn": "省大中型项目历史表",
+      "row_count": 7284,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT",
+      "table_name_cn": "省重点项目表",
+      "row_count": 3949,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_INFO",
+      "table_name_cn": "储备项目表",
+      "row_count": 3752,
+      "match_fields": [
+        {
+          "field_name": "GJ_PRO_CODE_COUNTRY",
+          "field_name_cn": "GJ项目代码",
+          "description": "GJ项目代码"
+        },
+        {
+          "field_name": "GJ_STORE_LEVEL",
+          "field_name_cn": "赋码等级",
+          "description": "赋码等级"
+        },
+        {
+          "field_name": "GJ_STORE_TIME",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "源项目ID",
+          "description": "源项目ID"
+        }
+      ]
+    },
+    {
+      "table_name": "DEPARTMENT",
+      "table_name_cn": "部门表",
+      "row_count": 3000,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE_GEN_MODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INFRASTRUCTURE_PLAN_TASK_PROJECT",
+      "table_name_cn": "省基建任务项目表",
+      "row_count": 2815,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_INFRASTRUCTURE_PROJECT_INFO",
+      "table_name_cn": "省基建项目信息表",
+      "row_count": 2593,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_TERM_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务长期国债项目信息扩展表",
+      "row_count": 1362,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT_ADJUST",
+      "table_name_cn": "省重点项目调整表",
+      "row_count": 1247,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_POINT_PLAN_TASK_PROJECT_HISTORY",
+      "table_name_cn": "省重点项目历史表",
+      "row_count": 1110,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_TERM",
+      "table_name_cn": "超长期调度表",
+      "row_count": 681,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_CARBON_DOUBLE_PLAN_TASK_PROJECT",
+      "table_name_cn": "双碳专项资金项目",
+      "row_count": 82,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_GEOGRAPHY_POSITION",
+      "table_name_cn": "地理位置信息表",
+      "row_count": 47,
+      "match_fields": [
+        {
+          "field_name": "DC_PROJECT_ID",
+          "field_name_cn": "项目id",
+          "description": "项目id"
+        }
+      ]
+    },
+    {
+      "table_name": "PROBLEM",
+      "table_name_cn": "项目问题表",
+      "row_count": 3,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID"
+        }
+      ]
+    },
+    {
+      "table_name": "APPROVAL_PROCE76b8efc775790ba1",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "APPROVAL_PROCESS1B239C",
+      "table_name_cn": "审批事项办理状态详细信息表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "APPROVE_ITEM_INFO1122",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "COM_COUNTRY_PLACE_PLAN_TASK_PROJECT",
+      "table_name_cn": "任务地方项目信息扩展表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_IMPORTANT_PLAN_TASK_PROJECT",
+      "table_name_cn": "省重大产业项目表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "储备库id",
+          "description": "储备库id"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_DISPATCH_IMPL_PLACE",
+      "table_name_cn": "地方政府专项内调度表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "COM_PROJECT_VIDEO_STATUS",
+      "table_name_cn": "项目视频表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        }
+      ]
+    },
+    {
+      "table_name": "PROBLEM_HISTORY",
+      "table_name_cn": "项目问题历史表",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "SOURCE_PROJECT_ID",
+          "field_name_cn": "项目ID",
+          "description": "项目ID"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_BUDGET7cbda84101dab381",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_CHECK_INFO0032",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_DECISIb2692b65b5aa678d",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_FUNDS_INFO3323",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_FUNDS_PAY_INFO1132",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_INFO3022",
+      "table_name_cn": "\"PROJECT_INFO\"",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "APPLY_DATE",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目代码",
+          "description": "项目代码"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目",
+          "description": "项目"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_JOIN_U7c75a1405c9c1d21",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_LEREP_INFO0313",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO0708",
+      "table_name_cn": "PROJECT_RECORD_INFO",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码",
+          "description": "项目编码"
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_RECORD_INFO3012",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_REPORT637617554604bedd",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_TENDER1c89e560b6225240",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "PROJECT_TENDER489919740bd40176",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "table_name": "REGION_APPLY_PROJECT_INFO3111",
+      "table_name_cn": "\"REGION_APPLY_PROJECT_INFO\"",
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "APPLY_DATE",
+          "field_name_cn": "赋码时间",
+          "description": "赋码时间"
+        },
+        {
+          "field_name": "PROJECT_AUTH",
+          "field_name_cn": "JX为省内赋码项目",
+          "description": "JX为省内赋码项目"
+        },
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": "项目编码",
+          "description": "项目编码"
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": "项目主键",
+          "description": "项目主键"
+        }
+      ]
+    },
+    {
+      "table_name": "REGION_PROJECTb01e16acd48d8176",
+      "table_name_cn": null,
+      "row_count": 0,
+      "match_fields": [
+        {
+          "field_name": "PROJECT_CODE",
+          "field_name_cn": null,
+          "description": null
+        },
+        {
+          "field_name": "SEQ_ID",
+          "field_name_cn": null,
+          "description": null
+        }
+      ]
+    }
+  ],
+  "dc_project_fields": [
+    {
+      "field_name": "ADRESS",
+      "field_name_cn": "项目地址",
+      "description": "项目地址",
+      "data_type": "VARCHAR(2000)",
+      "total_count": 561274,
+      "completeness_rate": 0.07,
+      "uniqueness_rate": 0.05,
+      "sample_data": "[\"\\u8d8a\\u5357\\u5e7f\\u5b81\\u7701\\u6d77\\u6cb3\\u53bf\", \"\\u5409\\u6c34\\u53bf\\u57ce\\u897f\\u5de5\\u4e1a\\u56ed\", \"\\u9999\\u6e2f\", \"\\u7f8e\\u56fd\\u4f5b\\u7f57\\u91cc\\u8fbe\\u5ddeJacksonville\", \"\\u5370\\u5c3c\\u7279\\u514b\\u65af\\u9a6c\\u79d1\\u5de5\\u4e1a\\u56ed\", \"\\u6c5f\\u897f\\u7701\\u666f\\u5fb7\\u9547\\u5e02\\u666f\\u5fb7\\u9547\\u56fd\\u5bb6\\u9ad8\\u65b0\\u6280\\u672f\\u4ea7\\u4e1a\\u5f00\\u53d1\\u533a\\u91d1\\u6865\\u8def\\u4ee5\\u897f\\uff0c\\u822a\\u7a7a\\u5927\\u9053\\u4ee5\\u5357\\uff0c\\u9f99\\u817e\\u8def\\u4ee5\\u5317\", \"\\u6c5f\\u897f\\u7701\\u5b9c\\u6625\\u5e02\\u4e07\\u8f7d\\u53bf\\u4e09\\u5174\\u9547\\u77f3\\u86c7\\u67513\\u7ec4\", \"\\u7f8e\\u56fd\\u5bc6\\u6b47\\u6839\\u5dde\\u7f57\\u5207\\u65af\\u7279\\u5c71\\u5e02\", \"\\u9999\\u6e2f\\u4e5d\\u9f99\\u6e7e\\u5b8f\\u5149\\u90538\\u53f7\\u521b\\u8c6a\\u574a2\\u697c225-22\\u5ba4\", \"\\u6c5f\\u897f\\u7701\\u5357\\u660c\\u5e02\\u5357\\u660c\\u7ecf\\u6d4e\\u6280\\u672f\\u5f00\\u53d1\\u533a\\u5609\\u8302\\u4e94\\u8def326\\u53f7\\u56fd\\u9645\\u5148\\u8fdb\\u4ea7\\u4e1a\\u8f6c\\u79fb\\u627f\\u63a5\\u57fa\\u57303#\\u697c\"]"
+    },
+    {
+      "field_name": "APPLY_DATE",
+      "field_name_cn": "申报日期",
+      "description": "申报日期",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 97.82,
+      "uniqueness_rate": 27.31,
+      "sample_data": "[\"2023-03-01 00:00:00.0\", \"2023-03-06 00:00:00.0\", \"2023-03-21 00:00:00.0\", \"2023-03-15 00:00:00.0\", \"2023-03-13 00:00:00.0\", \"2023-03-29 00:00:00.0\", \"2023-03-06 00:00:00.0\", \"2023-04-04 00:00:00.0\", \"2023-04-04 00:00:00.0\", \"2023-04-11 00:00:00.0\"]"
+    },
+    {
+      "field_name": "CONSTRUCT_PER",
+      "field_name_cn": "建设性质",
+      "description": "建设性质",
+      "data_type": "VARCHAR(10)",
+      "total_count": 561274,
+      "completeness_rate": 97.82,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"3\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "CONTACT_NAME",
+      "field_name_cn": "联系人名称",
+      "description": "联系人名称",
+      "data_type": "VARCHAR(200)",
+      "total_count": 561274,
+      "completeness_rate": 86.61,
+      "uniqueness_rate": 23.85,
+      "sample_data": "[\"\\u4ed8\\u8d85\\u5f3a\", \"\\u4e1c\\u5175\\u5175\", \"\\u4f59\\u5dcd\", \"\\u738b\\u9f50\\u5065\", \"\\u6768\\u5149\\u660e\", \"\\u5f20\\u535a\", \"\\u51cc\\u58f0\\u840c\", \"\\u8881\\u9e4f\", \"\\u7f57\\u6ee1\\u534e\", \"\\u90b9\\u7fd4\\u9f99 \"]"
+    },
+    {
+      "field_name": "CONTACT_PHONE",
+      "field_name_cn": "联系手机",
+      "description": "联系手机",
+      "data_type": "VARCHAR(16)",
+      "total_count": 561274,
+      "completeness_rate": 85.94,
+      "uniqueness_rate": 27.8,
+      "sample_data": "[\"00000000000\", \"012345678901\", \"012345678901\", \"075586510065\", \"0790-5651069\", \" 07905695019 \", \" 07905695019 \", \"07905733999\", \"0790-58816306\", \"0790-58816306\"]"
+    },
+    {
+      "field_name": "CONTACT_TEL",
+      "field_name_cn": "联系电话(包含座机)",
+      "description": "联系电话(包含座机)",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 86.61,
+      "uniqueness_rate": 30.89,
+      "sample_data": "[\"19907051237\", \"13767681672\", \"18107093500\", \"13576707008\", \"13879291969\", \"13507982197\", \"12345607890\", \"13767425718\", \"13517989606\", \"19126736698\"]"
+    },
+    {
+      "field_name": "DIVISION_CODE",
+      "field_name_cn": "项目所属行政区划",
+      "description": "项目所属行政区划",
+      "data_type": "VARCHAR(6)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03,
+      "sample_data": "[\"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\"]"
+    },
+    {
+      "field_name": "END_YEAR",
+      "field_name_cn": "拟建成时间",
+      "description": "拟建成时间",
+      "data_type": "NUMERIC(10,0)",
+      "total_count": 561274,
+      "completeness_rate": 98.98,
+      "uniqueness_rate": 0.07,
+      "sample_data": "[\"202512\", \"202312\", \"202308\", \"202512\", \"202309\", \"202411\", \"202312\", \"202308\", \"202412\", \"202311\"]"
+    },
+    {
+      "field_name": "ENTERPRISE_NAME",
+      "field_name_cn": "项目法人单位",
+      "description": "项目法人单位",
+      "data_type": "VARCHAR(256)",
+      "total_count": 561274,
+      "completeness_rate": 86.61,
+      "uniqueness_rate": 26.09,
+      "sample_data": "[\"\\u4e8e\\u90fd\\u53bf\\u6559\\u80b2\\u79d1\\u6280\\u4f53\\u80b2\\u5c40\", \"\\u5409\\u6c34\\u53bf\\u6c11\\u653f\\u5c40\", \"\\u83b2\\u82b1\\u53bf\\u6c34\\u52a1\\u5c40\", \"\\u4f59\\u5e72\\u53bf\\u6885\\u6e2f\\u4e61\\u4eba\\u6c11\\u653f\\u5e9c\", \"\\u5e90\\u5c71\\u96f2\\u8336\\u8c37\\u65c5\\u6e38\\u53d1\\u5c55\\u6709\\u9650\\u516c\\u53f8\", \"\\u8d63\\u5dde\\u5e02\\u8d63\\u53bf\\u533a\\u4f4f\\u623f\\u548c\\u57ce\\u4e61\\u5efa\\u8bbe\\u5c40\", \"\\u6c5f\\u897f\\u4e2d\\u4f26\\u6587\\u5316\\u6559\\u80b2\\u79d1\\u6280\\u6709\\u9650\\u516c\\u53f8\", \"\\u6c5f\\u897f\\u6167\\u8fbe\\u751f\\u7269\\u79d1\\u6280\\u6709\\u9650\\u516c\\u53f8\", \"\\u8d63\\u5dde\\u5e02\\u8d63\\u53bf\\u533a\\u6c34\\u5229\\u5c40\", \"\\u5b9c\\u4e30\\u53bf\\u6797\\u4e1a\\u5c40\"]"
+    },
+    {
+      "field_name": "ENTERPRISE_NATURE",
+      "field_name_cn": "项目单位性质",
+      "description": "项目单位性质",
+      "data_type": "VARCHAR(6)",
+      "total_count": 561274,
+      "completeness_rate": 48.65,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"A00004\", \"A00004\", \"A00003\", \"A00008\", \"A00008\", \"A00003\", \"A00003\", \"A00001\", \"A00008\", \"A00008\"]"
+    },
+    {
+      "field_name": "ENTERPRISE_NATURE_SUB",
+      "field_name_cn": "组织类型",
+      "description": "组织类型",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 0.64,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"B0000104\", \"B0000104\", \"B0000203\", \"B0000104\", \"B0000104\", \"B0000104\", \"B0000104\", \"B00003\", \"B0000104\", \"B00003\"]"
+    },
+    {
+      "field_name": "EXTRACT_TIME",
+      "field_name_cn": "时间戳",
+      "description": "时间戳",
+      "data_type": "TIMESTAMP",
+      "total_count": 561274,
+      "completeness_rate": 97.83,
+      "uniqueness_rate": 24.7,
+      "sample_data": "[\"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\", \"2000-01-01 00:00:00.000000\"]"
+    },
+    {
+      "field_name": "FOREIGN_ABROAD_FLAG",
+      "field_name_cn": "是否外商投资/境外投资（0：否，1：外商投资项目，2：境外投资项目）",
+      "description": "是否外商投资/境外投资（0：否，1：外商投资项目，2：境外投资项目）",
+      "data_type": "VARCHAR(2)",
+      "total_count": 561274,
+      "completeness_rate": 97.8,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "INDUSTRIAL_PARK",
+      "field_name_cn": "产业园区",
+      "description": "产业园区",
+      "data_type": "VARCHAR(16)",
+      "total_count": 561274,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[]"
+    },
+    {
+      "field_name": "INDUSTRY",
+      "field_name_cn": "国标行业",
+      "description": "国标行业",
+      "data_type": "VARCHAR(6)",
+      "total_count": 561274,
+      "completeness_rate": 97.8,
+      "uniqueness_rate": 0.32,
+      "sample_data": "[\"A7452X\", \"A3670X\", \"A0190X\", \"A3251X\", \"A8870X\", \"A5011X\", \"A4416X\", \"A8760X\", \"A0190X\", \"A3823X\"]"
+    },
+    {
+      "field_name": "INDUSTRY_STRUCTURE",
+      "field_name_cn": "产业结构指导目录",
+      "description": "产业结构指导目录",
+      "data_type": "VARCHAR(10)",
+      "total_count": 561274,
+      "completeness_rate": 91.21,
+      "uniqueness_rate": 0.3,
+      "sample_data": "[\"AX0012\", \"AB0017\", \"AM9999\", \"AV9999\", \"AA9999\", \"AS9999\", \"BR9999\", \"BF9999\", \"AA0003\", \"AX0012\"]"
+    },
+    {
+      "field_name": "INVESTMENT",
+      "field_name_cn": "总投资（万元）",
+      "description": "总投资（万元）",
+      "data_type": "VARCHAR(200)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 17.24,
+      "sample_data": "[\"50\", \"9500\", \"53\", \"28.29\", \"1500\", \"13000\", \"100\", \"2680\", \"70.74\", \"1500\"]"
+    },
+    {
+      "field_name": "IS_DISPATCH",
+      "field_name_cn": "是否添加调度",
+      "description": "是否添加调度",
+      "data_type": "VARCHAR(1)",
+      "total_count": 561274,
+      "completeness_rate": 70.56,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "IS_HOLDUNIT",
+      "field_name_cn": "是否为该项目的控股单位",
+      "description": "是否为该项目的控股单位",
+      "data_type": "VARCHAR(2)",
+      "total_count": 561274,
+      "completeness_rate": 44.94,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "IS_SELF_BUILT",
+      "field_name_cn": "是否自建项目",
+      "description": "是否自建项目",
+      "data_type": "VARCHAR(1)",
+      "total_count": 561274,
+      "completeness_rate": 99.64,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "IS_USE",
+      "field_name_cn": "是否有效",
+      "description": "是否有效",
+      "data_type": "VARCHAR(1)",
+      "total_count": 561274,
+      "completeness_rate": 99.98,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"1\", \"1\", \"1\", \"0\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\"]"
+    },
+    {
+      "field_name": "ISPPP",
+      "field_name_cn": "是否PPP项目",
+      "description": "是否PPP项目",
+      "data_type": "VARCHAR(1)",
+      "total_count": 561274,
+      "completeness_rate": 36.28,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "ISTECHNACIL",
+      "field_name_cn": "是否技改类项目",
+      "description": "是否技改类项目",
+      "data_type": "VARCHAR(2)",
+      "total_count": 561274,
+      "completeness_rate": 97.69,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\", \"0\"]"
+    },
+    {
+      "field_name": "LABEL",
+      "field_name_cn": "项目所属标签",
+      "description": "项目所属标签",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 21.1,
+      "uniqueness_rate": 0.01,
+      "sample_data": "[\"P,01\", \"N\", \"01\", \"02\", \"02\", \"P\", \"02\", \"01\", \"02\", \"03\"]"
+    },
+    {
+      "field_name": "LEREP_CERTNO",
+      "field_name_cn": "项目法人证照号码",
+      "description": "项目法人证照号码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 86.59,
+      "uniqueness_rate": 25.64,
+      "sample_data": "[\"/\", \"/\", \"/\", \"/\", \"/\", \"/\", \"/\", \"/\", \"/\", \"/\"]"
+    },
+    {
+      "field_name": "LEREP_CERTTYPE",
+      "field_name_cn": "项目法人证照类型",
+      "description": "项目法人证照类型",
+      "data_type": "VARCHAR(6)",
+      "total_count": 561274,
+      "completeness_rate": 86.59,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"A05100\", \"A05300\", \"A05300\", \"A05300\", \"A05300\", \"A05203\", \"A05300\", \"A05300\", \"A05202\", \"A05300\"]"
+    },
+    {
+      "field_name": "LEREP_TYPE",
+      "field_name_cn": "项目单位类型",
+      "description": "项目单位类型",
+      "data_type": "VARCHAR(10)",
+      "total_count": 561274,
+      "completeness_rate": 86.59,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\", \"A00100\"]"
+    },
+    {
+      "field_name": "LINK_MAN",
+      "field_name_cn": "调度联系人",
+      "description": "调度联系人",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 48.73,
+      "uniqueness_rate": 13.9,
+      "sample_data": "[\"\\u4fde\\u4e3d\\u94a6\", \"\\u674e\\u6607\", \"\\u6a2a\\u5cf0\\u53bf\\u9f99\\u95e8\\u7548\\u4e61\\u4eba\\u6c11\\u653f\\u5e9c\", \"\\u674e\\u6625\\u6000\", \"\\u6731\\u5b87\\u5f3a\", \"\\u53f2\\u58a8\\u658c\", \"\\u9ec4\\u5f3a\", \"\\u67ef\\u6893\\u9896\", \"\\u674e\\u8354\\u82b3\", \"\\u674e\\u8354\\u82b3\"]"
+    },
+    {
+      "field_name": "LINK_PHONE",
+      "field_name_cn": "调度联系人手机号",
+      "description": "调度联系人手机号",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 48.72,
+      "uniqueness_rate": 16.04,
+      "sample_data": "[\"18170326681\", \"13607998946\", \"13479898987\", \"18870943769\", \"13929139583\", \"18770312067\", \"13970457732\", \"13767602589\", \"13367983506\", \"15179856872\"]"
+    },
+    {
+      "field_name": "PLACE_CODE",
+      "field_name_cn": "建设地点",
+      "description": "建设地点",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 97.84,
+      "uniqueness_rate": 0.05,
+      "sample_data": "[\"0\", \"0\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\", \"000000\"]"
+    },
+    {
+      "field_name": "PLACE_CODE_DETAIL",
+      "field_name_cn": "建设地点详情",
+      "description": "建设地点详情",
+      "data_type": "VARCHAR(1024)",
+      "total_count": 561274,
+      "completeness_rate": 99.92,
+      "uniqueness_rate": 0.35,
+      "sample_data": "[\"360281\", \"360281\", \"000002\", \"360000,360100,360103\", \"360000,360100,360112\", \"165\", \"361025\", \"76\", \"360000,360400,360430\", \"990000\"]"
+    },
+    {
+      "field_name": "PROJECT_ATTRIBUTES_MORE",
+      "field_name_cn": "项目属性",
+      "description": "项目属性",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 97.8,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00002\", \"A00002\", \"A00002\"]"
+    },
+    {
+      "field_name": "PROJECT_CODE",
+      "field_name_cn": "项目代码",
+      "description": "项目代码",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 100.0,
+      "sample_data": "[\"1111-111111-11-11-111111\", \"1111-111111-11-11-111112\", \"2011-360981-04-05-964102\", \"2012-000000-20-01-544767\", \"2012-000000-20-01-655450\", \"2012-000000-20-01-750792\", \"2012-000000-20-01-784474\", \"2012-000000-20-01-988944\", \"2012-000000-20-03-914927\", \"2012-000000-66-03-624637\"]"
+    },
+    {
+      "field_name": "PROJECT_CONTENT",
+      "field_name_cn": "建设规模及内容",
+      "description": "建设规模及内容",
+      "data_type": "VARCHAR(6000)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 97.16,
+      "sample_data": "[\"\\u8be5\\u9879\\u76ee\\u603b\\u5360\\u5730\\u9762\\u79ef2.1875\\u4ea9\\uff0c\\u603b\\u5efa\\u7b51\\u9762\\u79ef\\u4e3a1000\\u5e73\\u65b9\\u7c73\\uff0c\\u4e3b\\u8981\\u5efa\\u8bbe\\u4e09\\u95f4\\u5382\\u623f\\u3002\\u8d2d\\u7f6e\\u8bbe\\u5907\\u4e3b\\u8981\\u6709\\u952f\\u677f\\u673a\\u3001\\u98ce\\u710a\\u673a\\u3001\\u78e8\\u5149\\u673a\\u3001\\u538b\\u5228\\u8f66\\u3001\\u9ad8\\u901f\\u538b\\u5228\\u8f66\\u4e00\\u53f0\\u3001\\u94e3\\u5e8a\\u4e00\\u53f0\\u3001\\u7802\\u5149\\u673a\\u3001\\u6253\\u5b54\\u673a\\u3001\\u7cbe\\u5bc6\\u952f\\uff0c\\u4e3b\\u8981\\u539f\\u6750\\u6599\\u4e3a\\u6749\\u6728\\u3001\\u677e\\u6728\\u3001\\u6c34\\u6749\\u3002\\u672c\\u516c\\u53f8\\u627f\\u8bfa\\u8be5\\u9879\\u76ee\\u7b26\\u5408\\u56fd\\u5bb6\\u6700\\u65b0\\u4ea7\\u4e1a\\u653f\\u7b56\\u4e14\\u5bf9\\u9879\\u76ee\\u5907\\u6848\\u4fe1\\u606f\\u7684\\u771f\\u5b9e\\u6027\\u3001\\u5408\\u6cd5\\u6027\\u3001\\u5b8c\\u6574\\u6027\\u8d1f\\u8d23\\u3002\", \"\\u6577\\u8bbe\\u7403\\u58a8\\u94f8\\u94c1\\u7ba1\\u3001pe\\u7ba1\\u7ea636Km\", \"\\u5bf9\\u79df\\u7528\\u7684\\u529e\\u516c\\u697c\\u8fdb\\u884c\\u7ef4\\u4fee\\u5de5\\u7a0b\\u6539\\u9020\\u5982\\u4e0b\\uff1a1\\u3001\\u4fee\\u8865\\u5de5\\u7a0b\\uff1a\\u529e\\u516c\\u697c\\u5185\\u3001\\u5916\\u5899\\u4fee\\u8865\\u5e76\\u505a\\u4eff\\u74f7\\uff08\\u5185\\u5899\\u7c89\\u52372360\\u5e73\\u65b9\\u7c73\\uff0c\\u5916\\u5899\\u7c89\\u5237280\\u5e73\\u65b9\\u7c73\\uff09\\u3001\\u56f4\\u5899\\u5185\\u5916\\u7c89\\u5237220\\u5e73\\u65b9\\u7c73\\u3001\\u95e8\\u536b\\u5185\\u5916\\u5899\\u4fee\\u8865210\\u5e73\\u65b9\\u7c73\\u3001\\u961f\\u5458\\u98df\\u5802150\\u5e73\\u65b9\\u7c73\\u7b49\\u4fee\\u8865\\u5de5\\u7a0b\\uff1b2\\u3001\\u65b0\\u5efa\\u5de5\\u7a0b\\uff1a\\u4fee\\u5efa\\u8bad\\u7ec3\\u573a\\u5730700\\u5e73\\u65b9\\u7c73\\u3001\\u6539\\u5efa\\u5668\\u6750\\u5e93160\\u5e73\\u65b9\\u7c73\\u3001\\u642d\\u5efa\\u6d88\\u9632\\u8f66\\u8f66\\u68da140\\u5e73\\u65b9\\u7c73\\u3001\\u65b0\\u5efa\\u536b\\u751f\\u95f43\\u95f415\\u5e73\\u65b9\\u7c73\\u3001\\u65d7\\u674640\\u7c73\\u7b49\\u65b0\\u5efa\\u5de5\\u7a0b\\uff1b3\\u3001\\u8d2d\\u7f6e\\u8bbe\\u65bd\\uff1a\\u8d2d\\u7f6e\\u5730\\u5f39\\u7c27\\u95e8\\u3001\\u7535\\u52a8\\u4f38\\u7f29\\u95e8\\u3001\\u4e0d\\u7ee3\\u94a2\\u6276\\u624b\\u3001\\u7a7a\\u6c14\\u80fd\\u3001\\u7535\\u70ed\\u6c34\\u5668\\u3001\\u9632\\u76d7\\u7a97\\u3001\\u7535\\u7ebf\\u3001\\u7f51\\u7ebf\\u3001\\u76d1\\u63a7\\u3001\\u529e\\u516c\\u684c\\u6905\\u3001\\u961f\\u5458\\u5e8a\\u94fa\\u548c\\u7a7a\\u8c03\\u7b49\\u8bbe\\u65bd\\u3002\", \"\\u56f4\\u5899\\u6539\\u9020\\u957f168\\u7c73\\uff0c\\u5c97\\u697c\\u5efa\\u7b51\\u9762\\u79ef76\\u5e73\\u65b9\\u7c73\\uff0c\\u503c\\u73ed\\u5ba4\\u5efa\\u7b51\\u9762\\u79ef15\\u5e73\\u65b9\\u7c73\", \"\\u9879\\u76ee\\u603b\\u7528\\u5730\\u89c4\\u6a2168000\\u5e73\\u65b9\\u7c73\\uff0c\\u603b\\u5efa\\u7b51\\u9762\\u79ef20000\\u5e73\\u65b9\\u7c73\\uff0c\\u4e3b\\u8981\\u5efa\\u8bbe\\u751f\\u4ea7\\u5382\\u623f\\u7b49\\u5176\\u5b83\\u9644\\u5c5e\\u8bbe\\u65bd\\uff1b\\u9879\\u76ee\\u5efa\\u6210\\u540e\\uff0c\\u53ef\\u5e74\\u4ea75000\\u4e07\\u5757\\u9875\\u5ca9\\u7816\\u3002\", \"\\u9879\\u76ee\\u7528\\u5730\\u9762\\u79ef80\\u4ea9\\uff0c\\u5efa\\u7b51\\u9762\\u79ef\\u7ea66.7\\u4e07\\u5e73\\u65b9\\u7c73\", \"1.\\u5bf9\\u4f53\\u80b2\\u9986\\u4e8c\\u697c\\u81f3\\u56db\\u697c\\u5730\\u9762\\u7ea62000\\u5e73\\u7c73\\u5168\\u9762\\u6e05\\u7406\\u5e76\\u6539\\u94fa\\u5730\\u5851\\uff0c\\u5899\\u9762800\\u5e73\\u7c73\\u5899\\u7816\\u91cd\\u8d34\\uff1b2.\\u5bf9\\u540a\\u9876\\u7ea61000\\u5e73\\u7c73\\u8fdb\\u884c\\u62c6\\u9664\\u53ca\\u66f4\\u6362\\uff1b3.\\u5bf9\\u5395\\u6240\\u6d17\\u624b\\u53f0\\u5168\\u90e8\\u62c6\\u9664\\u91cd\\u505a\\uff1b4.\\u5bf9\\u5395\\u6240\\u7ea6175\\u5e73\\u7c73\\u5185\\u90e8\\u8fdb\\u884c\\u5168\\u9762\\u6539\\u9020\\uff1b5.\\u5bf9\\u7bee\\u7403\\u9986\\u706f\\u5149\\u8fdb\\u884c\\u6539\\u9020\\u3002\", \"\\u603b\\u9762\\u79ef\\u7ea61200\\u5e73\\u65b9\\uff0c\\u5f15\\u8fdb\\u8d85\\u524d\\u7684\\u533b\\u9662\\u7ecf\\u8425\\u7406\\u5ff5\\u53ca\\u5927\\u6279\\u4f18\\u79c0\\u533b\\u7597\\u548c\\u7ba1\\u7406\\u4eba\\u624d\\u3002\\u914d\\u7f6e\\u591a\\u529f\\u80fd\\u7f8e\\u5bb9\\u4eea\\u3001\\u9ad8\\u9891\\u7535\\u7597\\u3001\\u9634\\u9633\\u7535\\u79bb\\u5b50\\u3001\\u626b\\u6591\\u3001\\u771f\\u7a7a\\u5438\\u7ba1\\u3001\\u51b7\\u55b7\\u3001\\u51b0\\u70b9\\u8131\\u6bdb\\u3001\\u6fc0\\u5149\\u8131\\u6bdb\\u3001\\u6c34\\u5149\\u9488\\u3001\\u62bd\\u8102\\u9488\\u3001\\u6eb6\\u8102\\u9488\\u3001\\u75a4\\u75d5\\u4fee\\u590d\\uff0c\\u73bb\\u5c3f\\u9178\\u3001\\u84b8\\u6c7d\\u4eea\\u3001\\u7f8e\\u5bb9\\u5e8a\\u3001\\u7f8e\\u5bb9\\u955c\\u53f0\\u7535\\u52a8\\u7f8e\\u5bb9\\u4eea\\u5668\\u3001\\u8d85\\u58f0\\u6ce2\\u7f8e\\u5bb9\\u4eea\\u3001\\u76ae\\u80a4\\u68c0\\u6d4b\\u4eea\\u3001\\u7ea2\\u5916\\u7ebf\\u706f\\u7b49.........\", \"\\u6e05\\u7406\\u6de4\\u6ce57310\\u7acb\\u65b9\\u7c73\\u3001\\u4fee\\u590d\\u9632\\u6d2a\\u5899\\u6ea2\\u6d41\\u70b910\\u4e2a\\u7b49\\u3002\", \"\\u667a\\u80fd\\u5316\\u70d8\\u7119\\u5976\\u6cb9\\u751f\\u4ea7\\u6807\\u51c6\\u8f66\\u95f4\\u9879\\u76ee|&|&|\\u662f\\u4e00\\u5bb6\\u4e3b\\u8981\\u751f\\u4ea7\\u70d8\\u7119\\u901f\\u51bb\\u534a\\u6210\\u54c1\\u4e3a\\u4e3b\\u4f53\\u7684\\u98df\\u54c1\\u751f\\u4ea7\\u4f01\\u4e1a\\uff0c\\u516c\\u53f8\\u73b0\\u6709\\u804c\\u5de5300\\u4f59\\u4eba\\uff0c\\u5e74\\u4ea7\\u503c\\u8fbe1\\u4ebf\\u5143\\uff0c\\u4e3a\\u4e86\\u53d1\\u5c55\\u6211\\u53bf\\u98df\\u54c1\\u4f01\\u4e1a\\uff0c\\u6ee1\\u8db3\\u56fd\\u5185\\u98df\\u54c1\\u5e02\\u573a\\u5bf9\\u901f\\u51bb\\u98df\\u54c1\\u7684\\u8981\\u6c42\\uff0c\\u6269\\u5927\\u5c31\\u4e1a\\uff0c\\u6211\\u53f8\\u62df\\u65b0\\u589e\\u667a\\u80fd\\u5316\\u70d8\\u7119\\u5976\\u6cb9\\u751f\\u4ea7\\u7ebf\\u91cd\\u70b9\\u751f\\u4ea7\\u8bbe\\u5907\\u548c\\u65e0\\u83cc\\u51c0\\u5316\\u8f66\\u95f4\\u5efa\\u8bbe\\uff0c\\u901a\\u8fc7\\u6539\\u9020\\uff0c\\u63d0\\u80fd\\u589e\\u6548\\uff0c\\u4ea7\\u54c1\\u7684\\u6807\\u51c6\\u548c\\u8981\\u6c42\\u5f97\\u5230\\u4e86\\u63d0\\u9ad8\\uff0c\\u6ee1\\u8db3\\u5e7f\\u5927\\u5ba2\\u6237\\u548c\\u6d88\\u8d39\\u8005\\u7684\\u9700\\u6c42\\u3002\"]"
+    },
+    {
+      "field_name": "PROJECT_INVEST_ENTITY",
+      "field_name_cn": "项目投资主体",
+      "description": "项目投资主体",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 18.25,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\"]"
+    },
+    {
+      "field_name": "PROJECT_NAME",
+      "field_name_cn": "项目名称",
+      "description": "项目名称",
+      "data_type": "VARCHAR(500)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 97.69,
+      "sample_data": "[\"0.04MW\\u5c4b\\u9876\\u5206\\u5e03\\u5f0f\\u592a\\u9633\\u80fd\\u5149\\u4f0f\\u53d1\\u7535\\u5de5\\u7a0b\\u9879\\u76ee\", \"005\\u53bf\\u9053\\u7f57\\u4ead\\u6bb5\\u7eff\\u9053\\u65b0\\u5efa\\u5de5\\u7a0b\", \"021\\u5e74\\u82a6\\u6797\\u8857\\u9053\\u7fc1\\u5cad\\u6751\\u4ed8\\u5bb6\\u7ec4\\u57fa\\u7840\\u8bbe\\u65bd\\u5efa\\u8bbe\\u9879\\u76ee\", \"021\\u5e74\\u971e\\u5cf0\\u9547\\u5927\\u6d0b\\u6751\\u5f20\\u5bb6\\u57fa\\u7840\\u8bbe\\u65bd\\u9879\\u76ee\", \"021\\u5e74\\u971e\\u5cf0\\u9547\\u65b9\\u6751\\u5c45\\u4e0a\\u6768\\u5bb6\\u57fa\\u7840\\u8bbe\\u65bd\\u9879\\u76ee\", \"021\\u5e74\\u971e\\u5cf0\\u9547\\u4e09\\u91cc\\u6751\\u4e09\\u91cc\\u5858\\u4e8c\\u7ec4\\u57fa\\u7840\\u8bbe\\u65bd\\u9879\\u76ee\", \"\\u201c03\\u4e13\\u9879\\u201d\\u4e8c\\u671f\", \"0791MIX\\u5a31\\u4e50\\u7efc\\u5408\\u4f53\\u9879\\u76ee\", \"1\", \"10000\\u5428\\u6807\\u51c6\\u5316\\u7cae\\u98df\\u6536\\u7eb3\\u4ed3\\u53ca\\u914d\\u5957\\u8bbe\\u65bd\\u5efa\\u8bbe\\u9879\\u76ee\"]"
+    },
+    {
+      "field_name": "PROJECT_TYPE",
+      "field_name_cn": "审核备类型",
+      "description": "审核备类型",
+      "data_type": "VARCHAR(16)",
+      "total_count": 561274,
+      "completeness_rate": 97.82,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00003\", \"A00001\", \"A00001\", \"A00001\", \"A00001\", \"A00001\"]"
+    },
+    {
+      "field_name": "REGION_AUTH",
+      "field_name_cn": "项目单位隶属层级",
+      "description": "项目单位隶属层级",
+      "data_type": "VARCHAR(100)",
+      "total_count": 561274,
+      "completeness_rate": 25.0,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"05\", \"05\", \"04\", \"06\", \"04\", \"03\", \"04\", \"04\", \"03\", \"04\"]"
+    },
+    {
+      "field_name": "SEQ_ID",
+      "field_name_cn": "项目ID",
+      "description": "项目ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 100.0,
+      "sample_data": "[\"0000092659CA48D39DC92165E88F04C4\", \"00002F7BE797465AA3F68FC5B8122EE7\", \"000034FB5DE14C9D83F28BDA51437C4D\", \"0000369C5468498AA4E62E37C89C54D1\", \"000052DE67AD46079C469FD86088F89A\", \"0000755F4C3748108AC9F1567373D788\", \"00008F2404D94F6C97E0677968F92A34\", \"0000eab44a614d2a8d5eb1c828bc5444\", \"0000F934612F464A82FAEB4714483412\", \"00012A4835044E76B8531BDD05B7C1E0\"]"
+    },
+    {
+      "field_name": "START_YEAR",
+      "field_name_cn": "拟开工时间",
+      "description": "拟开工时间",
+      "data_type": "NUMERIC(10,0)",
+      "total_count": 561274,
+      "completeness_rate": 98.98,
+      "uniqueness_rate": 0.06,
+      "sample_data": "[\"2018\", \"2019\", \"2018\", \"2018\", \"2018\", \"2013\", \"2018\", \"2017\", \"2019\", \"2018\"]"
+    },
+    {
+      "field_name": "STATUS",
+      "field_name_cn": "项目状态（1-填报；2-储备）",
+      "description": "项目状态（1-填报；2-储备）",
+      "data_type": "VARCHAR(8)",
+      "total_count": 561274,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\"]"
+    },
+    {
+      "field_name": "SYNC_SEQ_ID",
+      "field_name_cn": "同步审批平台赋码项目id",
+      "description": "同步审批平台赋码项目id",
+      "data_type": "VARCHAR(38)",
+      "total_count": 561274,
+      "completeness_rate": 97.8,
+      "uniqueness_rate": 97.8,
+      "sample_data": "[\"0000092659CA48D39DC92165E88F04C4\", \"00002F7BE797465AA3F68FC5B8122EE7\", \"0000369C5468498AA4E62E37C89C54D1\", \"000052DE67AD46079C469FD86088F89A\", \"0000755F4C3748108AC9F1567373D788\", \"00008F2404D94F6C97E0677968F92A34\", \"0000eab44a614d2a8d5eb1c828bc5444\", \"0000F934612F464A82FAEB4714483412\", \"00012B316FD64CEDAF9543501920C35C\", \"000145C293734CACBF084B212201C391\"]"
+    },
+    {
+      "field_name": "THE_INDUSTRY",
+      "field_name_cn": "所属行业",
+      "description": "所属行业",
+      "data_type": "VARCHAR(16)",
+      "total_count": 561274,
+      "completeness_rate": 97.82,
+      "uniqueness_rate": 0.05,
+      "sample_data": "[\"A0000102\", \"A0000101\", \"A00099\", \"A0000505\", \"A0000102\", \"A0000103\", \"A0000102\", \"A00099\", \"A0000102\", \"A0000401\"]"
+    },
+    {
+      "field_name": "UNITHOLDING_SITUATION",
+      "field_name_cn": "控股情况",
+      "description": "控股情况",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 44.94,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"06\", \"06\", \"06\", \"03\", \"06\", \"03\", \"01\", \"03\", \"01\", \"01\"]"
+    },
+    {
+      "field_name": "UNITREGISTREGIS_TYPE",
+      "field_name_cn": "登记注册类型",
+      "description": "登记注册类型",
+      "data_type": "VARCHAR(50)",
+      "total_count": 561274,
+      "completeness_rate": 44.94,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"420\", \"160\", \"159\", \"159\", \"190\", \"173\", \"110\", \"173\", \"110\", \"110\"]"
+    },
+    {
+      "field_name": "VERSION",
+      "field_name_cn": "版本号",
+      "description": "版本号",
+      "data_type": "NUMERIC(10,0)",
+      "total_count": 561274,
+      "completeness_rate": 97.82,
+      "uniqueness_rate": 0.0,
+      "sample_data": "[\"1\", \"2\", \"2\", \"1\", \"1\", \"1\", \"1\", \"1\", \"3\", \"1\"]"
+    }
+  ],
+  "com_project_info_fields": [
+    {
+      "field_name": "ADD_CAUSE",
+      "field_name_cn": "添加原因",
+      "description": "添加原因",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "APPROVAL_AUTHORITY",
+      "field_name_cn": "审批机关",
+      "description": "审批机关",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "AREA_CODE",
+      "field_name_cn": "地区代码",
+      "description": "地区代码",
+      "data_type": "VARCHAR(6)",
+      "total_count": 3752,
+      "completeness_rate": 99.84,
+      "uniqueness_rate": 0.35
+    },
+    {
+      "field_name": "AREA_DES",
+      "field_name_cn": "区域DES",
+      "description": "区域DES",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "AREA_LEVEL",
+      "field_name_cn": "水平区域",
+      "description": "水平区域",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "ATTACH_DEPARTMENT_CODE",
+      "field_name_cn": "部门代码",
+      "description": "部门代码",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 7.92,
+      "uniqueness_rate": 0.51
+    },
+    {
+      "field_name": "BANK_ADVANCE",
+      "field_name_cn": "银行预付款",
+      "description": "银行预付款",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "BASE_PROJECT_ID",
+      "field_name_cn": "基本项目ID",
+      "description": "基本项目ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "BELONG_YEAR",
+      "field_name_cn": "归属年份",
+      "description": "归属年份",
+      "data_type": "VARCHAR(4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "BUILD_END_YEAR",
+      "field_name_cn": "构建年底",
+      "description": "构建年底",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "BUILD_NATURE",
+      "field_name_cn": "建设自然",
+      "description": "建设自然",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 0.13
+    },
+    {
+      "field_name": "BUILD_START_YEAR",
+      "field_name_cn": "建造开始年份",
+      "description": "建造开始年份",
+      "data_type": "VARCHAR(4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "BUNDLED_PARENT_ID",
+      "field_name_cn": "捆绑父ID",
+      "description": "捆绑父ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "C_GJ_BOND",
+      "field_name_cn": "C_GJ债券",
+      "description": "C_GJ债券",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_GJ_STORE",
+      "field_name_cn": "C_GJ部门",
+      "description": "C_GJ部门",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_GJ_YEAR",
+      "field_name_cn": "C_GJ年份",
+      "description": "C_GJ年份",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_KEYPOINT",
+      "field_name_cn": "关键点",
+      "description": "关键点",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_PPP",
+      "field_name_cn": "C_PP",
+      "description": "C_PP",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_PROMOTION",
+      "field_name_cn": "促销",
+      "description": "促销",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "C_ROLL",
+      "field_name_cn": "C滚动",
+      "description": "C滚动",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "CAPITAL_INJECT",
+      "field_name_cn": "资本注入",
+      "description": "资本注入",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CHECK_AID_FLAG1",
+      "field_name_cn": "检查辅助标志1",
+      "description": "检查辅助标志1",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CHECK_AID_FLAG2",
+      "field_name_cn": "检查辅助标志2",
+      "description": "检查辅助标志2",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CHECK_AID_FLAG3",
+      "field_name_cn": "检查辅助标志3",
+      "description": "检查辅助标志3",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CITY_FUND_ATANDARD",
+      "field_name_cn": "城市标准基金",
+      "description": "城市标准基金",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 7.92,
+      "uniqueness_rate": 1.23
+    },
+    {
+      "field_name": "COMPLETE_INVEST_RATIO",
+      "field_name_cn": "完全投资比率",
+      "description": "完全投资比率",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "COMPLETE_INVEST_TOTAL",
+      "field_name_cn": "全部投资总额",
+      "description": "全部投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CONSTRUCTION_BATCH",
+      "field_name_cn": "施工批次",
+      "description": "施工批次",
+      "data_type": "VARCHAR(18)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "COUNTRY",
+      "field_name_cn": "国家",
+      "description": "国家",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "COUNTY_CODE",
+      "field_name_cn": "县代码",
+      "description": "县代码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 99.23,
+      "uniqueness_rate": 3.07
+    },
+    {
+      "field_name": "CREATE_DEPARTMENT_FULLNAME",
+      "field_name_cn": "创建部门全名",
+      "description": "创建部门全名",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CREATE_DEPARTMENT_GUID",
+      "field_name_cn": "创建部门",
+      "description": "创建部门",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "CREATE_TIME",
+      "field_name_cn": "创造时间",
+      "description": "创造时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.4
+    },
+    {
+      "field_name": "CREATE_USER_ID",
+      "field_name_cn": "创建用户ID",
+      "description": "创建用户ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "CREATE_USER_NAME",
+      "field_name_cn": "创建用户名",
+      "description": "创建用户名",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 99.33,
+      "uniqueness_rate": 12.45
+    },
+    {
+      "field_name": "CURRENT_CONSTRUCTION_STAGE",
+      "field_name_cn": "当前施工阶段",
+      "description": "当前施工阶段",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CURRENT_EXPROP_DISMT_PLAN_INVESTMENT",
+      "field_name_cn": "当前外汇计划投资",
+      "description": "当前外汇计划投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CURRENT_LAND_REQUIRE",
+      "field_name_cn": "当前土地需求",
+      "description": "当前土地需求",
+      "data_type": "NUMERIC",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CURRENT_PLAN_INVESTMENT",
+      "field_name_cn": "当前计划投资",
+      "description": "当前计划投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "CURRENT_PLAN_PUB_TOTAL_INVEST",
+      "field_name_cn": "计划总投资",
+      "description": "计划总投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 19.83
+    },
+    {
+      "field_name": "CUSTOM_LABEL",
+      "field_name_cn": "成本标签",
+      "description": "成本标签",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DATA_TYPE",
+      "field_name_cn": "事件类型",
+      "description": "事件类型",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "DECLARATION_BASIS",
+      "field_name_cn": "申报依据",
+      "description": "申报依据",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DELETE_CAUSE",
+      "field_name_cn": "删除原因",
+      "description": "删除原因",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DEPARTMENT_AREA_ID",
+      "field_name_cn": "部门区域ID",
+      "description": "部门区域ID",
+      "data_type": "VARCHAR(6)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 3.01
+    },
+    {
+      "field_name": "DIRECT_CONTACTOR_NAME",
+      "field_name_cn": "直接部门名称",
+      "description": "直接部门名称",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DIRECT_CONTACTOR_PHONE",
+      "field_name_cn": "直属部门电话",
+      "description": "直属部门电话",
+      "data_type": "VARCHAR(60)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DIRECT_DEPT",
+      "field_name_cn": "直接部门",
+      "description": "直接部门",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DIRECT_INVESTMENT",
+      "field_name_cn": "直接投资",
+      "description": "直接投资",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "DRAW_UP_FINISH",
+      "field_name_cn": "起草完成",
+      "description": "起草完成",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "DUTY_DEPARTMENT_ID",
+      "field_name_cn": "值班部门ID",
+      "description": "值班部门ID",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "END_LAST_FIN_INVEST_TOTAL",
+      "field_name_cn": "期末投资总额",
+      "description": "期末投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "END_LAST_MON_INVEST_TOTAL",
+      "field_name_cn": "投资总额",
+      "description": "投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "END_MON_INVEST_TOTAL",
+      "field_name_cn": "期末投资总额",
+      "description": "期末投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "EXCLUSIVE_LABEL",
+      "field_name_cn": "独家标签",
+      "description": "独家标签",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "EXPECT_CURRENT_END_FIN_TOTAL_INVEST",
+      "field_name_cn": "预计当前期末总投资",
+      "description": "预计当前期末总投资",
+      "data_type": "NUMERIC(14,4)",
+      "total_count": 3752,
+      "completeness_rate": 92.06,
+      "uniqueness_rate": 14.63
+    },
+    {
+      "field_name": "EXPECT_CURRENT_END_IMAGE_PROGRESS",
+      "field_name_cn": "期望当前结束建设进度",
+      "description": "期望当前结束建设进度",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "EXPROP_DISMT_INVESTMENT_TOTAL",
+      "field_name_cn": "EXPROP投资总额",
+      "description": "EXPROP投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "FINANCIAL_FUND",
+      "field_name_cn": "金融基金",
+      "description": "金融基金",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "FOUR_QUARTER_PROGRESS",
+      "field_name_cn": "四季度进展",
+      "description": "四季度进展",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_ACTUAL_END_TIME",
+      "field_name_cn": "当前结束时间",
+      "description": "当前结束时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_ACTUAL_START_TIME",
+      "field_name_cn": "当前开始时间",
+      "description": "当前开始时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_BUILD_ADDRESS",
+      "field_name_cn": "归属地区",
+      "description": "归属地区",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.35
+    },
+    {
+      "field_name": "GJ_BUILD_PLACE",
+      "field_name_cn": "建设地点",
+      "description": "建设地点",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 4.08
+    },
+    {
+      "field_name": "GJ_BUILD_PLACE_DETAIL",
+      "field_name_cn": "建设地点详情",
+      "description": "建设地点详情",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.61,
+      "uniqueness_rate": 0.59
+    },
+    {
+      "field_name": "GJ_EXPECT_ENDYEAR",
+      "field_name_cn": "预计完工年份",
+      "description": "预计完工年份",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 2.85
+    },
+    {
+      "field_name": "GJ_EXPECT_NY",
+      "field_name_cn": "预计开工月",
+      "description": "预计开工月",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_EXPECT_STARTYEAR",
+      "field_name_cn": "预计开工年份",
+      "description": "预计开工年份",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 2.77
+    },
+    {
+      "field_name": "GJ_GB_INDUSTRY",
+      "field_name_cn": "GJ-GB行业",
+      "description": "GJ-GB行业",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_INDUSTRY",
+      "field_name_cn": "行业",
+      "description": "行业",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_INVESTMENT_TOTAL",
+      "field_name_cn": "总投资",
+      "description": "总投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 38.19
+    },
+    {
+      "field_name": "GJ_MAIN_BUILD_CONTENT",
+      "field_name_cn": "主要建设内容",
+      "description": "主要建设内容",
+      "data_type": "TEXT",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_MAIN_BUILD_SCALE",
+      "field_name_cn": "主要建设规模",
+      "description": "主要建设规模",
+      "data_type": "VARCHAR(2000)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 99.57
+    },
+    {
+      "field_name": "GJ_MAJOR_CODE",
+      "field_name_cn": "主要代码",
+      "description": "主要代码",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CODE_COUNTRY",
+      "field_name_cn": "GJ项目代码",
+      "description": "GJ项目代码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 99.68,
+      "uniqueness_rate": 99.41
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_MAILBOX1",
+      "field_name_cn": "项目联系人邮箱1",
+      "description": "项目联系人邮箱1",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_MAILBOX2",
+      "field_name_cn": "项目联系人邮箱2",
+      "description": "项目联系人邮箱2",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_NAME1",
+      "field_name_cn": "项目联系人1",
+      "description": "项目联系人1",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_NAME2",
+      "field_name_cn": "项目联系人2",
+      "description": "项目联系人2",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_PHONE1",
+      "field_name_cn": "项目联系人电话1",
+      "description": "项目联系人电话1",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_PHONE2",
+      "field_name_cn": "项目联系人电话2",
+      "description": "项目联系人电话2",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_TELEPHONE1",
+      "field_name_cn": "项目联系人座机1",
+      "description": "项目联系人座机1",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_TELEPHONE2",
+      "field_name_cn": "项目联系人座机2",
+      "description": "项目联系人座机2",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_WXNUMBER1",
+      "field_name_cn": "项目联系人微信1",
+      "description": "项目联系人微信1",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_CONTACTOR_WXNUMBER2",
+      "field_name_cn": "项目联系人微信2",
+      "description": "项目联系人微信2",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_NAME",
+      "field_name_cn": "项目名称",
+      "description": "项目名称",
+      "data_type": "VARCHAR(450)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 100.0
+    },
+    {
+      "field_name": "GJ_PRO_ORG",
+      "field_name_cn": "部门",
+      "description": "部门",
+      "data_type": "VARCHAR(300)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 79.34
+    },
+    {
+      "field_name": "GJ_PRO_USER_MAILBOX",
+      "field_name_cn": "用户邮箱",
+      "description": "用户邮箱",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_USER_NAME",
+      "field_name_cn": "用户名",
+      "description": "用户名",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 43.23
+    },
+    {
+      "field_name": "GJ_PRO_USER_PHONE",
+      "field_name_cn": "用户电话",
+      "description": "用户电话",
+      "data_type": "VARCHAR(30)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 42.06
+    },
+    {
+      "field_name": "GJ_PRO_USER_TELEPHONE",
+      "field_name_cn": "用户座机",
+      "description": "用户座机",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PRO_USER_WXNUMBER",
+      "field_name_cn": "用户微信",
+      "description": "用户微信",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_PROJECT_ID",
+      "field_name_cn": "项目ID",
+      "description": "项目ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_REPLY_NO_APPROVE",
+      "field_name_cn": "是否批准",
+      "description": "是否批准",
+      "data_type": "VARCHAR(150)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_REPLY_NO_FEASIBILITY",
+      "field_name_cn": "是否有可行性研究报告",
+      "description": "是否有可行性研究报告",
+      "data_type": "VARCHAR(150)",
+      "total_count": 3752,
+      "completeness_rate": 71.8,
+      "uniqueness_rate": 66.68
+    },
+    {
+      "field_name": "GJ_REPLY_NO_RECORD",
+      "field_name_cn": "是否备案",
+      "description": "是否备案",
+      "data_type": "VARCHAR(150)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_STORE_LEVEL",
+      "field_name_cn": "赋码等级",
+      "description": "赋码等级",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_STORE_TIME",
+      "field_name_cn": "赋码时间",
+      "description": "赋码时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_TOTAL_BANK_ADVANCE",
+      "field_name_cn": "银行预付款总额",
+      "description": "银行预付款总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_TOTAL_FINANCIAL_FUND",
+      "field_name_cn": "财政资金总额",
+      "description": "财政资金总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_TOTAL_OTHER_FUND",
+      "field_name_cn": "其他基金总额",
+      "description": "其他基金总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GJ_TOTAL_OWNER_FUND",
+      "field_name_cn": "所有者总基金",
+      "description": "所有者总基金",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "GOVERNMENT_INVEST_DIRECTION",
+      "field_name_cn": "政府投资方向",
+      "description": "政府投资方向",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 7.92,
+      "uniqueness_rate": 0.37
+    },
+    {
+      "field_name": "GOVERNMENT_PROJECT_START_TIME",
+      "field_name_cn": "政府项目开始时间",
+      "description": "政府项目开始时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "HISTORY_SOURCE_PROJECT_ID",
+      "field_name_cn": "历史源项目ID",
+      "description": "历史源项目ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "ID",
+      "field_name_cn": "主键ID",
+      "description": "主键ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 100.0
+    },
+    {
+      "field_name": "IMPLEMENT_SUBJECT",
+      "field_name_cn": "实施主题",
+      "description": "实施主题",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 9.62,
+      "uniqueness_rate": 3.65
+    },
+    {
+      "field_name": "INVEST_DRAW_UP_FINISH",
+      "field_name_cn": "投资起草完成",
+      "description": "投资起草完成",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 57.14,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "INVESTMENT_GRANTS",
+      "field_name_cn": "投资赠款",
+      "description": "投资赠款",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_ACROSS_CITY",
+      "field_name_cn": "横跨城市",
+      "description": "横跨城市",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_AGREE",
+      "field_name_cn": "是否同意",
+      "description": "是否同意",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_ALWAYS_USE_FARM",
+      "field_name_cn": "使用农田",
+      "description": "使用农田",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 90.35,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "IS_APPROVAL",
+      "field_name_cn": "是否批准",
+      "description": "是否批准",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_BE_DISPATCHED",
+      "field_name_cn": "已被派遣",
+      "description": "已被派遣",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_BEGIN_CONSTRUCTION",
+      "field_name_cn": "正在开始施工",
+      "description": "正在开始施工",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_BIG_PRO",
+      "field_name_cn": "大行业归属",
+      "description": "大行业归属",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 52.56,
+      "uniqueness_rate": 0.08
+    },
+    {
+      "field_name": "IS_BOND",
+      "field_name_cn": "债券",
+      "description": "债券",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_CENTRAL_FUNDS",
+      "field_name_cn": "中央基金",
+      "description": "中央基金",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_COUNT",
+      "field_name_cn": "是否计算",
+      "description": "是否计算",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_CURRENT_MAJOR_PROJECT",
+      "field_name_cn": "主要项目",
+      "description": "主要项目",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_DACLARE_INVEST_PLAN",
+      "field_name_cn": "投资计划",
+      "description": "投资计划",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_END_CONSTRUCTION",
+      "field_name_cn": "是否结束施工",
+      "description": "是否结束施工",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_FIVE_BILLION_PRO",
+      "field_name_cn": "是50亿PRO",
+      "description": "是50亿PRO",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_LAST_BIG_PRO",
+      "field_name_cn": "职业选手",
+      "description": "职业选手",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_LOCK",
+      "field_name_cn": "是否锁定",
+      "description": "是否锁定",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_OLD_PRO",
+      "field_name_cn": "是否老项目",
+      "description": "是否老项目",
+      "data_type": "VARCHAR(6)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 0.11
+    },
+    {
+      "field_name": "IS_PRIVATE",
+      "field_name_cn": "是否私人项目",
+      "description": "是否私人项目",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_PROVINCE_KEY_PROJECT",
+      "field_name_cn": "是否拟申报2022年省重点建设项目",
+      "description": "是否拟申报2022年省重点建设项目",
+      "data_type": "VARCHAR(6)",
+      "total_count": 3752,
+      "completeness_rate": 42.0,
+      "uniqueness_rate": 0.08
+    },
+    {
+      "field_name": "IS_PROVINCIAL_BUDGET",
+      "field_name_cn": "是否省预算内",
+      "description": "是否省预算内",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_PUBWEB",
+      "field_name_cn": "PUBWEB",
+      "description": "PUBWEB",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "IS_REPEAT",
+      "field_name_cn": "是否重复",
+      "description": "是否重复",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "IS_SINGLE_PLACE_PRO",
+      "field_name_cn": "职业选手",
+      "description": "职业选手",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 92.06,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "IS_USE_ZOOLOGY_REDLINE",
+      "field_name_cn": "生态红线",
+      "description": "生态红线",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 90.33,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "ISPPP",
+      "field_name_cn": "是否PPP项目",
+      "description": "是否PPP项目",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "K_CREATE_DEPARTMENT_GUID",
+      "field_name_cn": "创建部门编码",
+      "description": "创建部门编码",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "K_RECEIVE_DEP_ID",
+      "field_name_cn": "接收存款ID",
+      "description": "接收存款ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "K_STATUS",
+      "field_name_cn": "状态",
+      "description": "状态",
+      "data_type": "NUMERIC(3,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "LAND_ACQUISTION_COST",
+      "field_name_cn": "土地征用成本",
+      "description": "土地征用成本",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "LAST_YEAR_PLAN_INVESTMENT",
+      "field_name_cn": "去年计划投资",
+      "description": "去年计划投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 16.28
+    },
+    {
+      "field_name": "LEGAL",
+      "field_name_cn": "法律",
+      "description": "法律",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 57.14,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "LOCK_LEVEL",
+      "field_name_cn": "锁定级别",
+      "description": "锁定级别",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "MAJOR_STRATEGY",
+      "field_name_cn": "重大战略",
+      "description": "重大战略",
+      "data_type": "VARCHAR(500)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "MEMO",
+      "field_name_cn": "备忘录",
+      "description": "备忘录",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "MON_INVEST_TOTAL",
+      "field_name_cn": "MON投资总额",
+      "description": "MON投资总额",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "NEXT_WORK_MEASURE",
+      "field_name_cn": "下一步工作措施",
+      "description": "下一步工作措施",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 7.92,
+      "uniqueness_rate": 0.27
+    },
+    {
+      "field_name": "NEXTYEAR_LAND_REQUIRE_SCALE",
+      "field_name_cn": "明年土地需要规模",
+      "description": "明年土地需要规模",
+      "data_type": "NUMERIC",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "NEXTYEAR_LAND_REQUIRE_SCALE_BAK",
+      "field_name_cn": "明年土地需要规模",
+      "description": "明年土地需要规模",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "NOT_BIG_PRO_CAUSE",
+      "field_name_cn": "是否大项目原因",
+      "description": "是否大项目原因",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 1.12,
+      "uniqueness_rate": 0.4
+    },
+    {
+      "field_name": "ONE_QUARTER_PROGRESS",
+      "field_name_cn": "一季度进度",
+      "description": "一季度进度",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "OTHER_FUND",
+      "field_name_cn": "其他基金",
+      "description": "其他基金",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "OWNER_DEPARTMENT_GUID",
+      "field_name_cn": "业主部门",
+      "description": "业主部门",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "OWNER_FUND",
+      "field_name_cn": "所有者基金",
+      "description": "所有者基金",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PLAN",
+      "field_name_cn": "计划",
+      "description": "计划",
+      "data_type": "VARCHAR(800)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PLAN_END_TIME",
+      "field_name_cn": "计划结束时间",
+      "description": "计划结束时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PLAN_INVESTMENT",
+      "field_name_cn": "计划投资",
+      "description": "计划投资",
+      "data_type": "NUMERIC(18,4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PLAN_PRO_NAME",
+      "field_name_cn": "是结束施工",
+      "description": "是结束施工",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "POINT_SITUATION",
+      "field_name_cn": "点态势",
+      "description": "点态势",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "POINT_STATUS",
+      "field_name_cn": "点状态",
+      "description": "点状态",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "POINT_TRADE_TYPE_ID",
+      "field_name_cn": "积分交易类型ID",
+      "description": "积分交易类型ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 2.99,
+      "uniqueness_rate": 0.61
+    },
+    {
+      "field_name": "POS_LAT",
+      "field_name_cn": "最后",
+      "description": "最后",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "POS_LON",
+      "field_name_cn": "长度",
+      "description": "长度",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PPP_PUTIN",
+      "field_name_cn": "ppp补丁",
+      "description": "ppp补丁",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PPP_UP_FINISH",
+      "field_name_cn": "ppp结束",
+      "description": "ppp结束",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PREWORK_DRAW_UP_FINISH",
+      "field_name_cn": "准备工作完成",
+      "description": "准备工作完成",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 57.14,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "PRO_CONTACTOR_NAME",
+      "field_name_cn": "专属部门名称",
+      "description": "专属部门名称",
+      "data_type": "VARCHAR(30)",
+      "total_count": 3752,
+      "completeness_rate": 7.92,
+      "uniqueness_rate": 7.52
+    },
+    {
+      "field_name": "PRO_CONTACTOR_TELEPHONE",
+      "field_name_cn": "专属部门电话",
+      "description": "专属部门电话",
+      "data_type": "VARCHAR(15)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PRO_INDEX",
+      "field_name_cn": "指数",
+      "description": "指数",
+      "data_type": "NUMERIC(10,1)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PRO_POSITION",
+      "field_name_cn": "赞成立场",
+      "description": "赞成立场",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PRO_RELATION",
+      "field_name_cn": "关系",
+      "description": "关系",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PRO_SP_TYPE",
+      "field_name_cn": "项目视频类型",
+      "description": "项目视频类型",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 72.55,
+      "uniqueness_rate": 0.48
+    },
+    {
+      "field_name": "PRO_SP_TYPE_DEP_NAME",
+      "field_name_cn": "项目审批单位",
+      "description": "项目审批单位",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 72.52,
+      "uniqueness_rate": 9.65
+    },
+    {
+      "field_name": "PRO_STAGE",
+      "field_name_cn": "项目地区",
+      "description": "项目地区",
+      "data_type": "VARCHAR(8)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PRO_TYPE",
+      "field_name_cn": "项目类型",
+      "description": "项目类型",
+      "data_type": "VARCHAR(150)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 0.99
+    },
+    {
+      "field_name": "PROFESSION_CHARGE_DEPT",
+      "field_name_cn": "专业收费部",
+      "description": "专业收费部",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 57.89,
+      "uniqueness_rate": 0.48
+    },
+    {
+      "field_name": "PROJECT_CODE",
+      "field_name_cn": "项目代码",
+      "description": "项目代码",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_CONSTRUCTION",
+      "field_name_cn": "工程建设",
+      "description": "工程建设",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_OWNER_DEPT",
+      "field_name_cn": "项目业主部",
+      "description": "项目业主部",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_PREWORK_OR_PROGRESS",
+      "field_name_cn": "项目准备或进展",
+      "description": "项目准备或进展",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_SPECIAL_NAME",
+      "field_name_cn": "项目特殊名称",
+      "description": "项目特殊名称",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_TYPE",
+      "field_name_cn": "项目类型",
+      "description": "项目类型",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 57.14,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "PROJECT_VISUAL_DEPT_ID",
+      "field_name_cn": "视觉深度项目ID",
+      "description": "视觉深度项目ID",
+      "data_type": "VARCHAR(600)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROJECT_VISUAL_DEPT_NAME",
+      "field_name_cn": "可视化部门名称项目",
+      "description": "可视化部门名称项目",
+      "data_type": "VARCHAR(600)",
+      "total_count": 3752,
+      "completeness_rate": 9.89,
+      "uniqueness_rate": 3.62
+    },
+    {
+      "field_name": "PROJECTTRAIL_DEPARTMENT_GUID",
+      "field_name_cn": "项目跟踪部门",
+      "description": "项目跟踪部门",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "PROPERTY_POLICY",
+      "field_name_cn": "财产",
+      "description": "财产",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "RECEIVE_DEP_ID",
+      "field_name_cn": "接收DEP ID",
+      "description": "接收DEP ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "REPORT_CONTACTOR_PHONE",
+      "field_name_cn": "报告联系电话",
+      "description": "报告联系电话",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "REPORT_DEPT",
+      "field_name_cn": "报告部门",
+      "description": "报告部门",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "REPORT_NUM",
+      "field_name_cn": "报告编号",
+      "description": "报告编号",
+      "data_type": "NUMERIC(10,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "REPORT_USER_NAME",
+      "field_name_cn": "报表用户名",
+      "description": "报表用户名",
+      "data_type": "VARCHAR(75)",
+      "total_count": 3752,
+      "completeness_rate": 92.08,
+      "uniqueness_rate": 36.57
+    },
+    {
+      "field_name": "RESPONSIBLE_OFFICE_ID",
+      "field_name_cn": "负责办公室ID",
+      "description": "负责办公室ID",
+      "data_type": "VARCHAR(50)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SHENG_LOCK",
+      "field_name_cn": "省级锁",
+      "description": "省级锁",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.05
+    },
+    {
+      "field_name": "SHENG_STATUS",
+      "field_name_cn": "省级状态",
+      "description": "省级状态",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "SHI_LOCK",
+      "field_name_cn": "市级锁",
+      "description": "市级锁",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SHI_STATUS",
+      "field_name_cn": "市级状态",
+      "description": "市级状态",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SOCIAL_CREDIT_CODE",
+      "field_name_cn": "社会信用代码",
+      "description": "社会信用代码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 88.01,
+      "uniqueness_rate": 70.07
+    },
+    {
+      "field_name": "SOURCE_PROJECT_ID",
+      "field_name_cn": "源项目ID",
+      "description": "源项目ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SOURCE_PROJECT_TYPE",
+      "field_name_cn": "源项目类型",
+      "description": "源项目类型",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "STATS_CODE",
+      "field_name_cn": "统计代码",
+      "description": "统计代码",
+      "data_type": "VARCHAR(150)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "STATUS",
+      "field_name_cn": "状态",
+      "description": "状态",
+      "data_type": "NUMERIC(3,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "STORAGE_YEAR",
+      "field_name_cn": "储存年份",
+      "description": "储存年份",
+      "data_type": "VARCHAR(4)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "STORE_DEPARTMENT_FGW_GUID",
+      "field_name_cn": "发改委部门",
+      "description": "发改委部门",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "STORE_PUT_TIME",
+      "field_name_cn": "放置时间",
+      "description": "放置时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "STORE_TYPE",
+      "field_name_cn": "单位类型",
+      "description": "单位类型",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SUPERVISION_DEPARTMENT_GUID",
+      "field_name_cn": "监督部门",
+      "description": "监督部门",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "SYN_ROLL",
+      "field_name_cn": "SYN滚动",
+      "description": "SYN滚动",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "SYN_ZXSP",
+      "field_name_cn": "syn正式视频",
+      "description": "syn正式视频",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "SZ_DEPT",
+      "field_name_cn": "市直部门",
+      "description": "市直部门",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "THREE_QUARTER_PROGRESS",
+      "field_name_cn": "三季度进展",
+      "description": "三季度进展",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "TJ_CODE",
+      "field_name_cn": "统计代码",
+      "description": "统计代码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 38.22,
+      "uniqueness_rate": 28.89
+    },
+    {
+      "field_name": "TOTLA_USE_LAND",
+      "field_name_cn": "使用土地",
+      "description": "使用土地",
+      "data_type": "NUMERIC",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "TOWN_CODE",
+      "field_name_cn": "城镇代码",
+      "description": "城镇代码",
+      "data_type": "VARCHAR(100)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "TWO_QUARTER_PROGRESS",
+      "field_name_cn": "两季度进展",
+      "description": "两季度进展",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "TYPE",
+      "field_name_cn": "类型",
+      "description": "类型",
+      "data_type": "NUMERIC(1,0)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.03
+    },
+    {
+      "field_name": "UPDATE_TIME",
+      "field_name_cn": "更新时间",
+      "description": "更新时间",
+      "data_type": "TIMESTAMP",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 78.52
+    },
+    {
+      "field_name": "UPDATE_USER_ID",
+      "field_name_cn": "更新用户ID",
+      "description": "更新用户ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 3.14
+    },
+    {
+      "field_name": "UPDATE_USER_NAME",
+      "field_name_cn": "更新用户名",
+      "description": "更新用户名",
+      "data_type": "VARCHAR(200)",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 3.14
+    },
+    {
+      "field_name": "VERSION",
+      "field_name_cn": "版本",
+      "description": "版本",
+      "data_type": "NUMERIC",
+      "total_count": 3752,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 0.99
+    },
+    {
+      "field_name": "XIAN_LOCK",
+      "field_name_cn": "县级锁",
+      "description": "县级锁",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "XIAN_STATUS",
+      "field_name_cn": "县级状态",
+      "description": "县级状态",
+      "data_type": "VARCHAR(2)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "YEAR_GAP",
+      "field_name_cn": "年份差距",
+      "description": "年份差距",
+      "data_type": "VARCHAR(10)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    },
+    {
+      "field_name": "YEAR_PLAN_ID",
+      "field_name_cn": "年度计划ID",
+      "description": "年度计划ID",
+      "data_type": "VARCHAR(38)",
+      "total_count": 3752,
+      "completeness_rate": 0.0,
+      "uniqueness_rate": 0.0
+    }
+  ],
+  "project_record_info_key_fields": [
+    {
+      "field_name": "PROJECT_CODE",
+      "field_name_cn": "项目编码（PROJECT_CODE）",
+      "description": "项目编码（PROJECT_CODE）",
+      "data_type": "VARCHAR(40)",
+      "total_count": 244253,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 86.8
+    },
+    {
+      "field_name": "PROJECT_ID",
+      "field_name_cn": "项目ID（SEQ_ID）",
+      "description": "项目ID（SEQ_ID）",
+      "data_type": "VARCHAR(50)",
+      "total_count": 244253,
+      "completeness_rate": 100.0,
+      "uniqueness_rate": 91.51
+    }
+  ]
+}

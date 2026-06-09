@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>投贷联动数据集 — ER 图与血缘关系图谱</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-light: #e8f4fc;
+      --dwd: #dbeafe;
+      --ods: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #fff;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; font-weight: 600; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; max-width: 52rem; }
+    .layout {
+      display: flex;
+      max-width: min(100%, 1680px);
+      margin: 0 auto;
+      gap: 0;
+    }
+    nav {
+      width: 260px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.25rem 1rem;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+    }
+    nav h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 0.75rem 0.5rem;
+    }
+    nav a {
+      display: block;
+      padding: 0.4rem 0.75rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-radius: 6px;
+      margin-bottom: 2px;
+    }
+    nav a:hover { background: var(--accent-light); color: var(--accent); }
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 2rem 2.5rem 4rem;
+    }
+    section {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    section h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      color: #0f172a;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-light);
+    }
+    section h3 {
+      margin: 1.25rem 0 0.75rem;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+    .note {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      border-radius: 0 6px 6px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin: 0.75rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 600; }
+    tr:nth-child(even) { background: #fafbfc; }
+    code {
+      background: #f1f5f9;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .diagram-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: #fafbfc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .mermaid { display: flex; justify-content: center; }
+    /* —— 全局血缘总览：可读布局 —— */
+    #s2 { overflow: visible; }
+    .overview-intro {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+    .overview-lanes { display: flex; flex-direction: column; gap: 1.5rem; }
+    .overview-lane {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) 40px 1fr;
+      gap: 0.5rem 0.75rem;
+      align-items: stretch;
+    }
+    @media (max-width: 1100px) {
+      .overview-lane { grid-template-columns: 1fr; }
+      .lane-arrow { display: none; }
+    }
+    .lane-source {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .lane-source h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .lane-source .lane-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .lane-source ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .lane-source li { margin-bottom: 0.2rem; }
+    .lane-source li code { font-size: 0.72rem; word-break: break-all; }
+    .lane-source .cn { color: #475569; }
+    .lane-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: var(--accent);
+      font-weight: 300;
+    }
+    .lane-targets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+      align-content: start;
+    }
+    .target-card {
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      border: 2px solid transparent;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .target-card.dwd { border-color: #93c5fd; background: #eff6ff; }
+    .target-card.ods-result { border-color: #fcd34d; background: #fffbeb; }
+    .target-card h4 {
+      margin: 0 0 0.25rem;
+      font-size: 0.82rem;
+      font-family: Consolas, monospace;
+      font-weight: 600;
+      color: #1e40af;
+      word-break: break-all;
+    }
+    .target-card.ods-result h4 { color: #b45309; }
+    .target-card .target-cn {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .target-card .from-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    .target-card ul {
+      margin: 0;
+      padding-left: 1rem;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .overview-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .overview-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .overview-mermaid-block {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border);
+    }
+    .overview-mermaid-block summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .diagram-wrap-overview {
+      overflow: auto;
+      margin: 0.75rem 0 0;
+      padding: 1.25rem;
+      background: #fafbfc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      min-height: 200px;
+    }
+    .diagram-wrap-overview .mermaid-overview {
+      min-width: 900px;
+    }
+    .diagram-wrap-overview svg {
+      max-width: none !important;
+      height: auto !important;
+      font-size: 14px !important;
+    }
+    .zoom-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .zoom-bar button {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .zoom-bar button:hover { background: var(--accent-light); border-color: var(--accent); }
+    .zoom-bar .zoom-hint { font-size: 0.78rem; color: var(--muted); }
+    .mermaid-sub { margin-bottom: 1.5rem; }
+    .mermaid-sub h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15em 0.5em;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-dwd { background: var(--dwd); color: #1d4ed8; }
+    .badge-ods { background: var(--ods); color: #b45309; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 1rem;
+    }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      nav { width: 100%; height: auto; position: relative; }
+      main { padding: 1rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      nav { display: none; }
+      .layout { max-width: none; display: block; }
+      main { padding: 0; }
+      section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+        margin-bottom: 1rem;
+      }
+      #s2 { break-inside: auto; page-break-inside: auto; }
+      .lane-source ul { max-height: none; overflow: visible; }
+      .overview-lane { break-inside: avoid; page-break-inside: avoid; }
+      .diagram-wrap, .diagram-wrap-overview {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        overflow: visible;
+      }
+      .zoom-bar { display: none; }
+      details.overview-mermaid-block { display: block; }
+      details.overview-mermaid-block > summary { list-style: none; }
+      details.overview-mermaid-block > summary::before { content: ''; }
+      .target-card, .lane-source { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>投贷联动数据集 — 查询结果表 ER 图与血缘关系图谱</h1>
+    <p>依据 <code>99_BACKUP/投贷联动数据集-加工规则.sql</code> · 节点均为数据表（ODS 源表 / DWD·ODS 结果宽表）· 含中文表名</p>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <h2>目录</h2>
+      <a href="#s1">1. 查询结果表清单</a>
+      <a href="#s2">2. 全局血缘总览</a>
+      <a href="#s3">3. 省重点项目宽表</a>
+      <a href="#s4">4. 建议书审批宽表</a>
+      <a href="#s5">5. 省大中型信息宽表</a>
+      <a href="#s6">6. 省大中型调度宽表</a>
+      <a href="#s7">7. 建议书批复表</a>
+      <a href="#s8">8. 跨宽表关联</a>
+      <a href="#s9">9. 源表中文名速查</a>
+      <a href="#s10">10. 使用说明</a>
+    </nav>
+
+    <main>
+      <section id="s1">
+        <h2>1. 查询结果表清单</h2>
+        <div class="note">中间 CTE（如 <code>reserve_latest</code>）在血缘图中以加工步骤标注于连线上，不单独建表节点。</div>
+        <table>
+          <thead>
+            <tr><th>序号</th><th>结果表</th><th>中文名称</th><th>层级</th><th>颗粒度/说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>dwd_tdld_szdxmxxkb</code></td><td>省重点项目信息宽表</td><td><span class="badge badge-dwd">DWD</span></td><td>省重点项目 × 最新储备/调整/调度</td></tr>
+            <tr><td>2</td><td><code>dwd_tdld_tzxmjysspxx</code></td><td>投资项目建议书审批信息宽表</td><td><span class="badge badge-dwd">DWD</span></td><td>建议书审批事项 × 项目/单位/流程/批复/材料</td></tr>
+            <tr><td>3</td><td><code>dwd_tdld_sdzxxmxxkb</code></td><td>省大中型项目信息宽表</td><td><span class="badge badge-dwd">DWD</span></td><td>2026 年已报大中型 × 资金/字典/赋码/联系人</td></tr>
+            <tr><td>4</td><td><code>dwd_tdld_sdzxxmddxxkb</code></td><td>省大中型项目调度信息宽表</td><td><span class="badge badge-dwd">DWD</span></td><td>project_id + dispatch_period_no 唯一，当前优先</td></tr>
+            <tr><td>5</td><td><code>ods_tdld_xmjyspfxx</code></td><td>项目建议书批复信息表</td><td><span class="badge badge-ods">ODS</span></td><td>文档解析按 file_id 宽表化（探查平台库）</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s2">
+        <h2>2. 全局血缘总览</h2>
+        <p class="overview-intro">采用<strong>分数据源泳道</strong>展示：左侧为 ODS 源表清单，右侧为加工产出的查询结果宽表。下方可展开分源 Mermaid 简图（支持横向滚动与缩放）。</p>
+
+        <div class="overview-lanes">
+          <div class="overview-lane">
+            <div class="lane-source">
+              <h3>数据源一：重大项目库</h3>
+              <div class="lane-meta">前缀 ods_tdld_ · 14 张源表</div>
+              <ul>
+                <li><code>com_project_info</code> <span class="cn">储备项目信息表</span></li>
+                <li><code>com_point_plan_task_project</code> <span class="cn">省重点项目表</span></li>
+                <li><code>com_point_plan_task_project_adjust</code> <span class="cn">省重点项目调整表</span></li>
+                <li><code>com_project_dispatch_impl_point</code> <span class="cn">省重点调度进展表</span></li>
+                <li><code>dc_project</code> <span class="cn">赋码项目表</span></li>
+                <li><code>com_major_plan_task_project</code> <span class="cn">省大中型项目表</span></li>
+                <li><code>com_plan_task_project_funds</code> <span class="cn">项目资金表</span></li>
+                <li><code>dictionary_items</code> <span class="cn">字典项表</span></li>
+                <li><code>com_project_dispatch_impl_major</code> <span class="cn">调度主表</span></li>
+                <li><code>dispatch_contact</code> <span class="cn">调度联系人表</span></li>
+                <li><code>..._history_large</code> <span class="cn">省大中型调度历史进展表</span></li>
+                <li><code>..._history_major</code> <span class="cn">历史调度主表</span></li>
+                <li><code>com_dispatch_task_issued</code> <span class="cn">调度任务下发表</span></li>
+                <li><code>..._issued_project</code> <span class="cn">调度项目下发表</span></li>
+              </ul>
+            </div>
+            <div class="lane-arrow" aria-hidden="true">→</div>
+            <div class="lane-targets">
+              <div class="target-card dwd">
+                <h4>dwd_tdld_szdxmxxkb</h4>
+                <div class="target-cn">省重点项目信息宽表</div>
+                <div class="from-label">汇入源表</div>
+                <ul>
+                  <li>省重点项目表（驱动）</li>
+                  <li>储备项目信息表</li>
+                  <li>省重点项目调整表</li>
+                  <li>省重点调度进展表</li>
+                  <li>赋码项目表</li>
+                </ul>
+              </div>
+              <div class="target-card dwd">
+                <h4>dwd_tdld_sdzxxmxxkb</h4>
+                <div class="target-cn">省大中型项目信息宽表</div>
+                <div class="from-label">汇入源表</div>
+                <ul>
+                  <li>省大中型项目表（驱动）</li>
+                  <li>赋码项目表</li>
+                  <li>项目资金表</li>
+                  <li>字典项表</li>
+                  <li>调度主表</li>
+                  <li>调度联系人表</li>
+                </ul>
+              </div>
+              <div class="target-card dwd">
+                <h4>dwd_tdld_sdzxxmddxxkb</h4>
+                <div class="target-cn">省大中型项目调度信息宽表</div>
+                <div class="from-label">汇入源表</div>
+                <ul>
+                  <li>省大中型项目表</li>
+                  <li>调度历史进展 / 历史主表</li>
+                  <li>调度主表、任务/项目下发表</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-lane">
+            <div class="lane-source">
+              <h3>数据源二：投资项目在线审批</h3>
+              <div class="lane-meta">前缀 ods_tdld_region_ · 7 张源表</div>
+              <ul>
+                <li><code>approve_item_info</code> <span class="cn">审批事项办理状态信息表</span></li>
+                <li><code>apply_project_info</code> <span class="cn">项目申报基本信息表</span></li>
+                <li><code>project_lerep_info</code> <span class="cn">项目单位信息表</span></li>
+                <li><code>approval_process</code> <span class="cn">审批事项办理状态详细信息表</span></li>
+                <li><code>approve_doc_info</code> <span class="cn">批复文件信息表</span></li>
+                <li><code>approve_doc_att_info</code> <span class="cn">批复文件附件信息表</span></li>
+                <li><code>approve_doc_material</code> <span class="cn">审批事项申请材料表</span></li>
+              </ul>
+            </div>
+            <div class="lane-arrow" aria-hidden="true">→</div>
+            <div class="lane-targets">
+              <div class="target-card dwd">
+                <h4>dwd_tdld_tzxmjysspxx</h4>
+                <div class="target-cn">投资项目建议书审批信息宽表</div>
+                <div class="from-label">汇入源表（全部 7 张）</div>
+                <ul>
+                  <li>审批事项表为驱动（建议书审批筛选）</li>
+                  <li>LEFT JOIN 项目、单位、流程、批复、附件、材料</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-lane">
+            <div class="lane-source">
+              <h3>数据源三：探查平台库</h3>
+              <div class="lane-meta">文档解析 · 2 张源表</div>
+              <ul>
+                <li><code>doc_structured_field_result</code> <span class="cn">文档结构化字段结果表</span></li>
+                <li><code>doc_template</code> <span class="cn">文档模板表</span></li>
+              </ul>
+            </div>
+            <div class="lane-arrow" aria-hidden="true">→</div>
+            <div class="lane-targets">
+              <div class="target-card ods-result">
+                <h4>ods_tdld_xmjyspfxx</h4>
+                <div class="target-cn">项目建议书批复信息表</div>
+                <div class="from-label">加工方式</div>
+                <ul>
+                  <li>按「项目建议书批复」模板筛选</li>
+                  <li>按 file_id 行转列宽表化</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-legend">
+          <span><i class="legend-swatch" style="background:#eff6ff;border-color:#93c5fd"></i> DWD 宽表（查询结果）</span>
+          <span><i class="legend-swatch" style="background:#fffbeb;border-color:#fcd34d"></i> ODS 结果表</span>
+          <span>箭头方向：源表加工 → 结果宽表</span>
+        </div>
+
+        <details class="overview-mermaid-block" open>
+          <summary>分数据源关系简图（可横向滚动 · 支持缩放）</summary>
+          <div class="zoom-bar" data-zoom-root="overview-zoom-root">
+            <button type="button" data-zoom="in">放大 +</button>
+            <button type="button" data-zoom="out">缩小 −</button>
+            <button type="button" data-zoom="reset">重置 100%</button>
+            <span class="zoom-hint">提示：图较宽时可左右拖动；或使用按钮缩放</span>
+          </div>
+          <div id="overview-zoom-root" class="diagram-wrap-overview" style="transform-origin: top left;">
+
+            <div class="mermaid-sub">
+              <h4>重大项目库 → 省重点 / 省大中型宽表</h4>
+              <pre class="mermaid mermaid-overview">
+flowchart LR
+    subgraph S1["重大项目库源表"]
+        direction TB
+        A1["储备项目信息表"]
+        A2["省重点项目表"]
+        A3["省重点调整表"]
+        A4["省重点调度进展表"]
+        A5["赋码项目表"]
+        A6["省大中型项目表"]
+        A7["项目资金表"]
+        A8["字典项表"]
+        A9["调度主表等"]
+    end
+    subgraph T1["查询结果宽表"]
+        direction TB
+        D1["dwd_tdld_szdxmxxkb&lt;br/&gt;省重点项目信息宽表"]
+        D3["dwd_tdld_sdzxxmxxkb&lt;br/&gt;省大中型项目信息宽表"]
+        D4["dwd_tdld_sdzxxmddxxkb&lt;br/&gt;省大中型项目调度信息宽表"]
+    end
+    A2 --> D1
+    A1 --> D1
+    A3 --> D1
+    A4 --> D1
+    A5 --> D1
+    A6 --> D3
+    A5 --> D3
+    A7 --> D3
+    A8 --> D3
+    A9 --> D3
+    A6 --> D4
+    A9 --> D4
+    style D1 fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+    style D3 fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+    style D4 fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+              </pre>
+            </div>
+
+            <div class="mermaid-sub">
+              <h4>在线审批 → 建议书审批宽表</h4>
+              <pre class="mermaid mermaid-overview">
+flowchart LR
+    subgraph S2["在线审批源表"]
+        direction TB
+        B1["审批事项信息表"]
+        B2["项目申报信息表"]
+        B3["项目单位信息表"]
+        B4["审批流程表"]
+        B5["批复文件表"]
+        B6["批复附件表"]
+        B7["申请材料表"]
+    end
+    D2["dwd_tdld_tzxmjysspxx&lt;br/&gt;投资项目建议书审批信息宽表"]
+    B1 --> D2
+    B2 --> D2
+    B3 --> D2
+    B4 --> D2
+    B5 --> D2
+    B6 --> D2
+    B7 --> D2
+    style D2 fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+              </pre>
+            </div>
+
+            <div class="mermaid-sub">
+              <h4>探查平台 → 建议书批复表</h4>
+              <pre class="mermaid mermaid-overview">
+flowchart LR
+    C1["文档结构化字段结果表"] --> C3["ods_tdld_xmjyspfxx&lt;br/&gt;项目建议书批复信息表"]
+    C2["文档模板表"] --> C1
+    style C3 fill:#fef3c7,stroke:#d97706,stroke-width:2px
+              </pre>
+            </div>
+
+          </div>
+        </details>
+      </section>
+
+      <section id="s3">
+        <h2>3. 宽表一：dwd_tdld_szdxmxxkb（省重点项目信息宽表）</h2>
+        <h3>3.1 表级 ER 图</h3>
+        <p>驱动表为省重点项目最新记录（<code>point_latest</code>），其余源表 LEFT JOIN；赋码表过滤 <code>SEQ_ID IS NOT NULL</code>。</p>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+erDiagram
+    DWD_SZDXXMXXKB["dwd_tdld_szdxmxxkb&lt;br/&gt;省重点项目信息宽表"] {}
+    ODS_POINT["ods_tdld_com_point_plan_task_project&lt;br/&gt;省重点项目表"] {
+        string SOURCE_PROJECT_ID "储备项目ID"
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_RESERVE["ods_tdld_com_project_info&lt;br/&gt;储备项目信息表"] {
+        string BASE_PROJECT_ID "基础项目ID"
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_ADJUST["ods_tdld_com_point_plan_task_project_adjust&lt;br/&gt;省重点项目调整表"] {
+        string SOURCE_PROJECT_ID "储备项目ID"
+    }
+    ODS_DISPATCH["ods_tdld_com_project_dispatch_impl_point&lt;br/&gt;省重点调度进展表"] {
+        string PROJECT_ID "储备项目ID"
+    }
+    ODS_DC["ods_tdld_dc_project&lt;br/&gt;赋码项目表"] {
+        string PROJECT_CODE "项目代码"
+        string SEQ_ID "赋码项目ID"
+    }
+    ODS_POINT ||--o{ DWD_SZDXXMXXKB : "产出"
+    ODS_POINT }o--|| ODS_RESERVE : "SOURCE_PROJECT_ID = BASE_PROJECT_ID"
+    ODS_POINT }o--o| ODS_ADJUST : "SOURCE_PROJECT_ID"
+    ODS_POINT }o--o| ODS_DISPATCH : "SOURCE_PROJECT_ID = PROJECT_ID"
+    ODS_POINT }o--|| ODS_DC : "PROJECT_CODE"
+          </pre>
+        </div>
+        <h3>3.2 加工血缘</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart LR
+    A["ods_tdld_com_project_info&lt;br/&gt;储备项目信息表"] -->|按 PROJECT_CODE 取最新&lt;br/&gt;reserve_latest| D
+    B["ods_tdld_com_point_plan_task_project&lt;br/&gt;省重点项目表"] -->|按 SOURCE_PROJECT_ID 取最新年份&lt;br/&gt;point_latest| D
+    C["ods_tdld_com_point_plan_task_project_adjust&lt;br/&gt;省重点项目调整表"] -->|取最新调整&lt;br/&gt;adjust_latest| D
+    E["ods_tdld_com_project_dispatch_impl_point&lt;br/&gt;省重点调度进展表"] -->|取最新调度&lt;br/&gt;dispatch_latest| D
+    F["ods_tdld_dc_project&lt;br/&gt;赋码项目表"] --> D
+    D["dwd_tdld_szdxmxxkb&lt;br/&gt;省重点项目信息宽表"]
+    B -.->|LEFT JOIN| A
+    B -.->|LEFT JOIN| C
+    B -.->|LEFT JOIN| E
+    B -.->|LEFT JOIN| F
+    F -.->|WHERE SEQ_ID IS NOT NULL| D
+          </pre>
+        </div>
+        <table>
+          <thead><tr><th>宽表字段域</th><th>来源表</th></tr></thead>
+          <tbody>
+            <tr><td>A. 赋码项目基础</td><td><code>ods_tdld_dc_project</code></td></tr>
+            <tr><td>B. 储备项目</td><td><code>ods_tdld_com_project_info</code>（reserve_latest）</td></tr>
+            <tr><td>C. 省重点项目</td><td><code>ods_tdld_com_point_plan_task_project</code>（point_latest）</td></tr>
+            <tr><td>D. 省重点调整</td><td><code>ods_tdld_com_point_plan_task_project_adjust</code>（adjust_latest）</td></tr>
+            <tr><td>E. 省重点调度进展</td><td><code>ods_tdld_com_project_dispatch_impl_point</code>（dispatch_latest）</td></tr>
+            <tr><td>F. 元数据</td><td><code>CURRENT_TIMESTAMP</code> → etl_time</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s4">
+        <h2>4. 宽表二：dwd_tdld_tzxmjysspxx（投资项目建议书审批信息宽表）</h2>
+        <h3>4.1 表级 ER 图</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+erDiagram
+    DWD_TZ["dwd_tdld_tzxmjysspxx&lt;br/&gt;投资项目建议书审批信息宽表"] {}
+    ODS_ITEM["ods_tdld_region_approve_item_info&lt;br/&gt;审批事项办理状态信息表"] {
+        string APPROVAL_ITEMID "审批事项ID"
+        string PROJECT_CODE "项目代码"
+        string RECEIVE_NUMBER "受理号"
+    }
+    ODS_PROJ["ods_tdld_region_apply_project_info&lt;br/&gt;项目申报基本信息表"] {
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_LEREP["ods_tdld_region_project_lerep_info&lt;br/&gt;项目单位信息表"] {
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_PROC["ods_tdld_region_approval_process&lt;br/&gt;审批事项办理状态详细信息表"] {
+        string APPROVAL_ITEMID "审批事项ID"
+    }
+    ODS_DOC["ods_tdld_region_approve_doc_info&lt;br/&gt;审批事项批复文件信息表"] {
+        string APPROVAL_ITEMID "审批事项ID"
+        string APPROVAL_DOC_ID "批复文件ID"
+    }
+    ODS_ATT["ods_tdld_region_approve_doc_att_info&lt;br/&gt;审批事项批复文件附件信息表"] {
+        string APPROVAL_DOC_ID "批复文件ID"
+    }
+    ODS_MAT["ods_tdld_region_approve_doc_material&lt;br/&gt;审批事项申请材料表"] {
+        string APPLY_NUMBER "申请编号"
+    }
+    ODS_ITEM ||--o{ DWD_TZ : "产出"
+    ODS_ITEM }o--o| ODS_PROJ : "PROJECT_CODE"
+    ODS_ITEM }o--o| ODS_LEREP : "PROJECT_CODE"
+    ODS_ITEM }o--o| ODS_PROC : "APPROVAL_ITEMID"
+    ODS_ITEM }o--o| ODS_DOC : "APPROVAL_ITEMID"
+    ODS_DOC ||--o{ ODS_ATT : "APPROVAL_DOC_ID"
+    ODS_ITEM }o--o| ODS_MAT : "RECEIVE_NUMBER = APPLY_NUMBER"
+          </pre>
+        </div>
+        <h3>4.2 加工血缘</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart TB
+    I["ods_tdld_region_approve_item_info&lt;br/&gt;审批事项办理状态信息表"] -->|筛选建议书审批&lt;br/&gt;item_core| D["dwd_tdld_tzxmjysspxx&lt;br/&gt;投资项目建议书审批信息宽表"]
+    P["ods_tdld_region_apply_project_info&lt;br/&gt;项目申报基本信息表"] -->|project_base| D
+    L["ods_tdld_region_project_lerep_info&lt;br/&gt;项目单位信息表"] -->|lerep_base| D
+    PR["ods_tdld_region_approval_process&lt;br/&gt;审批事项办理状态详细信息表"] -->|process_latest| D
+    DOC["ods_tdld_region_approve_doc_info&lt;br/&gt;审批事项批复文件信息表"] -->|doc_agg| D
+    DOC --> ATT["ods_tdld_region_approve_doc_att_info&lt;br/&gt;批复文件附件信息表"]
+    ATT -->|doc_att_agg| D
+    MAT["ods_tdld_region_approve_doc_material&lt;br/&gt;审批事项申请材料表"] -->|material_agg| D
+    I -->|PROJECT_CODE| P
+    I -->|PROJECT_CODE| L
+    I -->|APPROVAL_ITEMID| PR
+    I -->|APPROVAL_ITEMID| DOC
+    I -->|RECEIVE_NUMBER = APPLY_NUMBER| MAT
+          </pre>
+        </div>
+      </section>
+
+      <section id="s5">
+        <h2>5. 宽表三：dwd_tdld_sdzxxmxxkb（省大中型项目信息宽表）</h2>
+        <h3>5.1 表级 ER 图</h3>
+        <p>主表 t7 过滤：2026 年、省级已报、审批类型非空且非 A00002/A00003。</p>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+erDiagram
+    DWD_SDZX["dwd_tdld_sdzxxmxxkb&lt;br/&gt;省大中型项目信息宽表"] {}
+    ODS_MAJOR["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] {
+        string ID "项目ID"
+        string SOURCE_PROJECT_ID "储备库ID"
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_DC["ods_tdld_dc_project&lt;br/&gt;赋码项目表"] {
+        string SEQ_ID "赋码项目ID"
+        string PROJECT_CODE "项目代码"
+    }
+    ODS_FUNDS["ods_tdld_com_plan_task_project_funds&lt;br/&gt;项目资金表"] {
+        string PROJECT_ID "项目ID"
+    }
+    ODS_DICT["ods_tdld_dictionary_items&lt;br/&gt;字典项表"] {
+        string ITEM_KEY "字典键"
+        string GROUP_NO "字典组"
+    }
+    ODS_DISP["ods_tdld_com_project_dispatch_impl_major&lt;br/&gt;调度主表"] {
+        string PROJECT_ID "储备项目ID"
+    }
+    ODS_CONTACT["ods_tdld_dispatch_contact&lt;br/&gt;调度联系人表"] {
+        string DC_PROJECT_ID "赋码项目ID"
+    }
+    ODS_MAJOR ||--o{ DWD_SDZX : "产出"
+    ODS_MAJOR }o--o| ODS_DC : "SEQ_ID = SOURCE_PROJECT_ID"
+    ODS_MAJOR }o--o| ODS_DC : "PROJECT_CODE"
+    ODS_MAJOR }o--o| ODS_FUNDS : "ID = PROJECT_ID"
+    ODS_MAJOR }o--o| ODS_DICT : "代码翻译"
+    ODS_MAJOR }o--o| ODS_MAJOR : "同表 t5 计划投资"
+    ODS_MAJOR }o--o| ODS_DISP : "SOURCE_PROJECT_ID"
+    ODS_MAJOR }o--o| ODS_CONTACT : "SOURCE_PROJECT_ID"
+          </pre>
+        </div>
+        <h3>5.2 加工血缘</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart LR
+    M["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] --> D["dwd_tdld_sdzxxmxxkb&lt;br/&gt;省大中型项目信息宽表"]
+    DC["ods_tdld_dc_project&lt;br/&gt;赋码项目表"] --> D
+    F["ods_tdld_com_plan_task_project_funds&lt;br/&gt;项目资金表"] -->|funds| D
+    DICT["ods_tdld_dictionary_items&lt;br/&gt;字典项表"] -->|dict_g*| D
+    M2["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] -->|t5| D
+    DISP["ods_tdld_com_project_dispatch_impl_major&lt;br/&gt;调度主表"] --> D
+    CON["ods_tdld_dispatch_contact&lt;br/&gt;调度联系人表"] --> D
+          </pre>
+        </div>
+        <table>
+          <thead><tr><th>CTE</th><th>字典组</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>dict_g1</td><td>1</td><td>地区、建设地点</td></tr>
+            <tr><td>dict_g7</td><td>7</td><td>建设性质</td></tr>
+            <tr><td>dict_g100017</td><td>100017</td><td>项目类别</td></tr>
+            <tr><td>dict_g100011</td><td>100011</td><td>登记注册类型</td></tr>
+            <tr><td>dict_g100012</td><td>100012</td><td>控股情况</td></tr>
+            <tr><td>dict_g1007</td><td>1007</td><td>行业</td></tr>
+            <tr><td>dict_g3</td><td>3</td><td>审批类型</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s6">
+        <h2>6. 宽表四：dwd_tdld_sdzxxmddxxkb（省大中型项目调度信息宽表）</h2>
+        <h3>6.1 表级 ER 图</h3>
+        <p>往期：LARGE → MAJOR → 任务下发；当前：调度主表 + 项目下发表 + 任务下发表；按 project_id + dispatch_period_no 去重，当前优先。</p>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+erDiagram
+    DWD_DD["dwd_tdld_sdzxxmddxxkb&lt;br/&gt;省大中型项目调度信息宽表"] {
+        string project_id "项目ID"
+        string dispatch_period_no "调度期次号"
+    }
+    ODS_CP["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] {
+        string ID "项目ID"
+        string SOURCE_PROJECT_ID "储备库ID"
+    }
+    ODS_LARGE["ods_tdld_com_project_dispatch_impl_history_large&lt;br/&gt;省大中型调度历史进展表"] {
+        string PROJECT_ID "项目ID"
+        string SOURCE_ID "历史主表ID"
+    }
+    ODS_HMAJ["ods_tdld_com_project_dispatch_impl_history_major&lt;br/&gt;历史调度主表"] {
+        string ID "记录ID"
+        string TASK_ISSUED_ID "任务下发ID"
+    }
+    ODS_MAJ["ods_tdld_com_project_dispatch_impl_major&lt;br/&gt;调度主表"] {
+        string PROJECT_ID "储备项目ID"
+        string TASK_ISSUED_ID "任务下发ID"
+    }
+    ODS_IP["ods_tdld_com_dispatch_task_issued_project&lt;br/&gt;调度项目下发表"] {
+        string SOURCE_ID "来源项目ID"
+        string DISPATCH_TASK_ISSUED_ID "任务下发ID"
+    }
+    ODS_CDTI["ods_tdld_com_dispatch_task_issued&lt;br/&gt;调度任务下发表"] {
+        string ID "任务下发ID"
+        string TASK_NUMBER "期次号"
+    }
+    DWD_DD }o--|| ODS_CP : "project_id"
+    ODS_CP ||--o{ ODS_LARGE : "往期 ID = PROJECT_ID"
+    ODS_LARGE }o--|| ODS_HMAJ : "SOURCE_ID = ID"
+    ODS_HMAJ }o--o| ODS_CDTI : "TASK_ISSUED_ID = ID"
+    ODS_CP ||--o{ ODS_MAJ : "当前 SOURCE_PROJECT_ID"
+    ODS_MAJ ||--o{ ODS_IP : "SOURCE_ID"
+    ODS_IP }o--|| ODS_CDTI : "DISPATCH_TASK_ISSUED_ID = ID"
+          </pre>
+        </div>
+        <h3>6.2 加工血缘</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart TB
+    subgraph hist["往期链路 history"]
+        H1["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] --> H2["ods_tdld_com_project_dispatch_impl_history_large&lt;br/&gt;省大中型调度历史进展表"]
+        H2 --> H3["ods_tdld_com_project_dispatch_impl_history_major&lt;br/&gt;历史调度主表"]
+        H3 --> H4["ods_tdld_com_dispatch_task_issued&lt;br/&gt;调度任务下发表"]
+        H1 & H2 & H3 & H4 --> HS["history_dispatch rn_seg=1"]
+    end
+    subgraph cur["当前链路 current"]
+        C1["ods_tdld_com_major_plan_task_project&lt;br/&gt;省大中型项目表"] --> C2["ods_tdld_com_project_dispatch_impl_major&lt;br/&gt;调度主表"]
+        C2 --> C3["ods_tdld_com_dispatch_task_issued_project&lt;br/&gt;调度项目下发表"]
+        C3 --> C4["ods_tdld_com_dispatch_task_issued&lt;br/&gt;调度任务下发表"]
+        C1 & C2 & C3 & C4 --> CS["current_dispatch rn_seg=1"]
+    end
+    HS --> U["combined UNION ALL"]
+    CS --> U
+    U --> DED["deduped 当前优先"]
+    IB["invest_base → invest"] --> DED
+    DED --> OUT["dwd_tdld_sdzxxmddxxkb&lt;br/&gt;省大中型项目调度信息宽表"]
+          </pre>
+        </div>
+        <table>
+          <thead><tr><th>链路</th><th>关联键</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>往期任务</td><td><code>cdti.id = cpm.task_issued_id</code></td><td>禁止仅用 task_number</td></tr>
+            <tr><td>当前任务</td><td><code>ip.dispatch_task_issued_id = cdti.id</code></td><td>task_issued_id 为空走桥表</td></tr>
+            <tr><td>投资率</td><td>invest LEFT JOIN</td><td>往期段由 invest CTE 补全</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s7">
+        <h2>7. 宽表五：ods_tdld_xmjyspfxx（项目建议书批复信息表）</h2>
+        <h3>7.1 表级 ER 图</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+erDiagram
+    ODS_XM["ods_tdld_xmjyspfxx&lt;br/&gt;项目建议书批复信息表"] {
+        string file_id "文件ID"
+    }
+    ODS_FIELD["doc_structured_field_result&lt;br/&gt;文档结构化字段结果表"] {
+        string file_id "文件ID"
+        string field_code "字段编码"
+    }
+    ODS_TPL["doc_template&lt;br/&gt;文档模板表"] {
+        string template_id "模板ID"
+    }
+    ODS_FIELD }o--|| ODS_TPL : "template_id"
+    ODS_FIELD ||--o{ ODS_XM : "按 file_id 行转列"
+          </pre>
+        </div>
+        <h3>7.2 加工血缘</h3>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart LR
+    R["doc_structured_field_result&lt;br/&gt;文档结构化字段结果表"] --> B["base 筛选建议书批复"]
+    T["doc_template&lt;br/&gt;文档模板表"] --> B
+    B --> FM["file_meta"]
+    FM --> X["ods_tdld_xmjyspfxx&lt;br/&gt;项目建议书批复信息表"]
+    B -->|MAX CASE 行转列| X
+          </pre>
+        </div>
+      </section>
+
+      <section id="s8">
+        <h2>8. 跨宽表逻辑关联（业务视角）</h2>
+        <div class="diagram-wrap">
+          <pre class="mermaid">
+flowchart LR
+    D1["dwd_tdld_szdxmxxkb&lt;br/&gt;省重点项目信息宽表"]
+    D3["dwd_tdld_sdzxxmxxkb&lt;br/&gt;省大中型项目信息宽表"]
+    D4["dwd_tdld_sdzxxmddxxkb&lt;br/&gt;省大中型项目调度信息宽表"]
+    D2["dwd_tdld_tzxmjysspxx&lt;br/&gt;投资项目建议书审批信息宽表"]
+    D5["ods_tdld_xmjyspfxx&lt;br/&gt;项目建议书批复信息表"]
+    DC["ods_tdld_dc_project&lt;br/&gt;赋码项目表"]
+    D1 -->|project_code| DC
+    D3 -->|project_code / source_project_id| DC
+    D2 -->|project_code| DC
+    D5 -.->|project_code 解析| DC
+    D3 -->|project_id| D4
+          </pre>
+        </div>
+        <table>
+          <thead><tr><th>关联键</th><th>可关联宽表</th></tr></thead>
+          <tbody>
+            <tr><td><code>project_code</code></td><td>省重点、省大中型、建议书审批、建议书批复</td></tr>
+            <tr><td><code>project_id</code></td><td>省大中型信息 ↔ 省大中型调度</td></tr>
+            <tr><td><code>source_project_id</code></td><td>省重点、省大中型与赋码 seq_id</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s9">
+        <h2>9. 源表中文名速查</h2>
+        <table>
+          <thead><tr><th>物理表名</th><th>中文名称</th><th>使用宽表</th></tr></thead>
+          <tbody>
+            <tr><td><code>ods_tdld_com_project_info</code></td><td>储备项目信息表</td><td>省重点</td></tr>
+            <tr><td><code>ods_tdld_com_point_plan_task_project</code></td><td>省重点项目表</td><td>省重点</td></tr>
+            <tr><td><code>ods_tdld_com_point_plan_task_project_adjust</code></td><td>省重点项目调整表</td><td>省重点</td></tr>
+            <tr><td><code>ods_tdld_com_project_dispatch_impl_point</code></td><td>省重点调度进展表</td><td>省重点</td></tr>
+            <tr><td><code>ods_tdld_dc_project</code></td><td>赋码项目表</td><td>省重点、省大中型</td></tr>
+            <tr><td><code>ods_tdld_region_approve_item_info</code></td><td>审批事项办理状态信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_apply_project_info</code></td><td>项目申报基本信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_project_lerep_info</code></td><td>项目单位信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_approval_process</code></td><td>审批事项办理状态详细信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_approve_doc_info</code></td><td>审批事项批复文件信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_approve_doc_att_info</code></td><td>审批事项批复文件附件信息表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_region_approve_doc_material</code></td><td>审批事项申请材料表</td><td>建议书审批</td></tr>
+            <tr><td><code>ods_tdld_com_major_plan_task_project</code></td><td>省大中型项目表</td><td>省大中型信息、调度</td></tr>
+            <tr><td><code>ods_tdld_com_plan_task_project_funds</code></td><td>项目资金表</td><td>省大中型信息</td></tr>
+            <tr><td><code>ods_tdld_dictionary_items</code></td><td>字典项表</td><td>省大中型信息</td></tr>
+            <tr><td><code>ods_tdld_com_project_dispatch_impl_major</code></td><td>调度主表</td><td>省大中型信息、调度</td></tr>
+            <tr><td><code>ods_tdld_dispatch_contact</code></td><td>调度联系人表</td><td>省大中型信息</td></tr>
+            <tr><td><code>ods_tdld_com_project_dispatch_impl_history_large</code></td><td>省大中型调度历史进展表</td><td>省大中型调度</td></tr>
+            <tr><td><code>ods_tdld_com_project_dispatch_impl_history_major</code></td><td>历史调度主表</td><td>省大中型调度</td></tr>
+            <tr><td><code>ods_tdld_com_dispatch_task_issued</code></td><td>调度任务下发表</td><td>省大中型调度</td></tr>
+            <tr><td><code>ods_tdld_com_dispatch_task_issued_project</code></td><td>调度项目下发表</td><td>省大中型调度</td></tr>
+            <tr><td><code>doc_structured_field_result</code></td><td>文档结构化字段结果表</td><td>建议书批复</td></tr>
+            <tr><td><code>doc_template</code></td><td>文档模板表</td><td>建议书批复</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s10">
+        <h2>10. 使用说明</h2>
+        <ul>
+          <li>本页为自包含 HTML，使用 Mermaid.js 渲染全部图表；需联网加载 CDN 脚本。</li>
+          <li><strong>ER 图</strong>：表间 JOIN 关系；<strong>血缘图</strong>：加工顺序与去重/聚合规则。</li>
+          <li>结果表命名：<code>dwd_tdld_*</code> / <code>ods_tdld_*</code>；源表多为 <code>ods_tdld_*</code>（探查平台两表除外）。</li>
+        </ul>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:1rem;">依据 99_BACKUP/投贷联动数据集-加工规则.sql 静态解析生成。</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>投贷联动数据集 · ER 与血缘图谱</footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      securityLevel: 'loose',
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis',
+        padding: 16,
+        nodeSpacing: 45,
+        rankSpacing: 55
+      },
+      themeVariables: {
+        fontSize: '14px',
+        fontFamily: '"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif'
+      },
+      er: { useMaxWidth: true }
+    });
+
+    (function initOverviewZoom() {
+      var root = document.getElementById('overview-zoom-root');
+      if (!root) return;
+      var scale = 1;
+      var bar = document.querySelector('[data-zoom-root="overview-zoom-root"]');
+      if (!bar) return;
+      function apply() {
+        root.style.transform = 'scale(' + scale + ')';
+        root.style.width = scale < 1 ? (100 / scale) + '%' : '';
+      }
+      bar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-zoom]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-zoom');
+        if (action === 'in') scale = Math.min(2, scale + 0.15);
+        else if (action === 'out') scale = Math.max(0.5, scale - 0.15);
+        else scale = 1;
+        apply();
+      });
+    })();
+  </script>
+</body>
+</html>
