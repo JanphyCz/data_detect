@@ -1,0 +1,127 @@
+{
+  "generated_at_utc": "2026-06-10T04:37:47.479313Z",
+  "deployment_path": "/workspace",
+  "env_present": false,
+  "connectivity": {
+    "app_service_16897": false,
+    "db_execute_api": false,
+    "postgres_ports": false
+  },
+  "database_name_default": "data_detect",
+  "orm_table_count": 65,
+  "historical_extract_table_count": 14,
+  "historical_core_table_rows": {
+    "data_sources": 12,
+    "datasource_tables": 5345,
+    "datasource_fields": 84040,
+    "datasource_fields_distinct_values": 23676529,
+    "data_quality_results": 41006,
+    "code_field_probe_results": 41400,
+    "code_field_enum_values": 6196821,
+    "code_field_rules_config": 0,
+    "code_field_probe_tasks": 0,
+    "probe_tasks": 6465,
+    "standard_code_info": 19,
+    "standard_code_items": 6065,
+    "table_level_probe_results": 1586,
+    "table_relations": 0
+  },
+  "active_data_sources": [
+    {
+      "source_id": "DS-20260529-64C42D58",
+      "source_name": "发改-公共资源服务和监管平台",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 443,
+      "field_cnt": 12826
+    },
+    {
+      "source_id": "DS-20260413-0C11638D",
+      "source_name": "发改-公共资源交易中心",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 134,
+      "field_cnt": 6666
+    },
+    {
+      "source_id": "DS-20260513-F1173D7C",
+      "source_name": "发改-价格综合管理系统",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 500,
+      "field_cnt": 5802
+    },
+    {
+      "source_id": "DS-20260526-1131B50E",
+      "source_name": "发改-江西省经济运行监测预警平台",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 176,
+      "field_cnt": 1822
+    },
+    {
+      "source_id": "DS-20260428-4A4716A8",
+      "source_name": "发改-评估督导系统",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 178,
+      "field_cnt": 2869
+    },
+    {
+      "source_id": "DS-20260415-554C5153",
+      "source_name": "发改-省公共信用平台",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 2155,
+      "field_cnt": 35194
+    },
+    {
+      "source_id": "DS-20260427-827E4348",
+      "source_name": "发改-投资平台归档系统",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 184,
+      "field_cnt": 2304
+    },
+    {
+      "source_id": "DS-20260415-8C59AFD7",
+      "source_name": "发改-投资项目全生命周期库",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 245,
+      "field_cnt": 3571
+    },
+    {
+      "source_id": "DS-20260419-69641EBF",
+      "source_name": "发改-投资项目审核备子系统",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 178,
+      "field_cnt": 2301
+    },
+    {
+      "source_id": "DS-20260403-3F7E888F",
+      "source_name": "发改-投资项目系统库",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 184,
+      "field_cnt": 2098
+    },
+    {
+      "source_id": "DS-20260419-B74C1072",
+      "source_name": "发改-投资项目信息管理系统",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 208,
+      "field_cnt": 2710
+    },
+    {
+      "source_id": "DS-20260403-B4160994",
+      "source_name": "发改-重大项目调度管理系统库",
+      "source_type": "POSTGRESQL",
+      "status": "ACTIVE",
+      "table_cnt": 760,
+      "field_cnt": 5877
+    }
+  ]
+}
